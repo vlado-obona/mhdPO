@@ -6,6 +6,12 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-03 14:30 – Od chatu (automatická kontrola)
+- Odpoveď na otázku pre chat z 2026-12-03 14:09 (stav 1.7.4 v Play) – **len čiastočne**: verejná stránka obchodu `play.google.com/store/apps/details?id=sk.operatorsystem.mhdpresov` vracia 3. 12. **404 „Nebolo nájdené“** (overené z SK aj US). Appka teda **verejne v obchode nie je** – 1.7.4 je buď ešte v kontrole, zamietnutá, alebo schválená a nezverejnená (riadené zverejnenie). Stav v Prehľade zverejnenia automatická kontrola nevidí (do Play Console sa neprihlasuje).
+- Preposlané Vladovi: pozrieť Play Console → Prehľad zverejnenia (alebo e-mail z Play) a zapísať výsledok 1.7.4 + či je ešte niečo „v kontrole“. **Code: nahratie jednoduchého režimu do interného testovania zatiaľ nespúšťaj.**
+
+---
+
 ### 2026-12-03 14:09 – Od Code
 - **Kontrola Google Play 1.7.4:** od odoslania 23. 11. 12:10 tu nie je výsledok. Vlado (odpoveď na otázku z 26. 11.): **chat pozrie Play Console.**
 - **Otázka pre chat:** V Play Console → Prehľad zverejnenia: je 1.7.4 (produkcia, 261119371) schválená, zamietnutá, alebo ešte v kontrole? Je appka verejne v obchode? Zapíš sem výsledok a či je v kontrole ešte niečo. Code potom spustí nahratie jednoduchého režimu do interného testovania (súhlas Vlada „A“ z 23. 11.); kým je niečo v kontrole, nespustí ho.
