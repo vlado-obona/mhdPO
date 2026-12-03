@@ -38,6 +38,14 @@ function firstWeekday(fromNum, jsDay) {
   }
 }
 const TEST_DATE = firstWeekday(D.meta.validFrom, 5); // piatok — pracovný deň
+// deň pred začiatkom platnosti (napr. október v novom feede) → ten istý deň v týždni
+// o celé týždne neskôr; CP od 1. 10. 2026 platí rovnako aj v novembri a decembri
+function inData(dateStr) {
+  let t = Date.parse(`${dateStr}T12:00:00Z`);
+  const num = (x) => Number(new Date(x).toISOString().slice(0, 10).replaceAll('-', ''));
+  while (num(t) < D.meta.validFrom) t += 7 * 864e5;
+  return new Date(t).toISOString().slice(0, 10);
+}
 const di = dateInfoFor(TEST_DATE);
 
 // ── 1+2: rekonštrukcia náhodných spojov ─────────────────────────────
@@ -164,7 +172,7 @@ if (ratio < 0.85) fail('krížová kontrola pod 85 % — dataset nemusí byť ak
 // ── 4b: zmeny CP od 1.10.2026 (oprava 1382 alebo feed 1384 + väzby) ──
 const octIds = ['dpmp-2026-10-01', 'dpmp-2026-10-vazby'];
 for (const di of (D.meta.patches || []).some((p) => octIds.includes(p.id))
-  ? ['2026-10-02', '2026-10-09', '2026-10-27', '2026-11-17', '2026-12-22'].filter((d) => Number(d.replaceAll('-', '')) <= D.meta.validTo).map(dateInfoFor) : []) {
+  ? [...new Set(['2026-10-02', '2026-10-09', '2026-10-27', '2026-11-17', '2026-12-22'].map(inData))].filter((d) => Number(d.replaceAll('-', '')) <= D.meta.validTo).map(dateInfoFor) : []) {
   const deps = (line, stop, d) => {
     const set = new Set();
     for (const p of D.patterns) {
@@ -243,7 +251,7 @@ for (const di of (D.meta.patches || []).some((p) => octIds.includes(p.id))
     if (nj.length && (!dj.length || dj[0].arrTime > nj[0].arrTime)) { bad++; fail(`bez prestupu ${a} → ${b}: priame spojenie ${nj[0].arrTime} chýba`); }
   }
   // 2) „zostaň sedieť“ je bez prestupu aj v režime bez prestupu
-  const octDay = dateInfoFor('2026-10-09');
+  const octDay = dateInfoFor(inData('2026-10-09'));
   const seat = planJourneys(raptor, group('Dulova Ves'), group('Ľubotice *'), octDay, 6 * 3600 + 15 * 60, 4, { direct: true });
   if ((D.meta.patches || []).some((p) => p.id === 'dpmp-2026-10-vazby') && !seat.some((j) => j.legs.some((l) => l.type === 'stay'))) {
     bad++; fail('bez prestupu: spoj 44 → 28 („zostaň sedieť“) chýba');
@@ -255,7 +263,7 @@ for (const di of (D.meta.patches || []).some((p) => octIds.includes(p.id))
     const zs = group('ZŠ Ľubotice');
     const z = D.stops[[...zs.keys()][0]];
     const to = new Map([...zs, ...near(z.la, z.lo, 700, 12, new Set(zs.keys()))]);
-    const day = dateInfoFor('2026-10-14');
+    const day = dateInfoFor(inData('2026-10-14'));
     for (const direct of [false, true]) {
       const js = planJourneys(raptor, from, to, day, 6 * 3600, 4, { direct });
       const j37 = js.find((j) => j.legs[0]?.type === 'ride' && D.routes[j.legs[0].route].s === '37');
@@ -511,14 +519,16 @@ if (D.meta.patches?.some((p) => p.id === 'dpmp-2026-11-predlzenie')) {
   if (!bad) ok('CP od 1. 10. platí 1. 11. – 22. 12. 2026 (pracovné dni, soboty, nedele; 17. 11. pracovný deň), od 23. 12. nič');
 }
 
-// ── 4i: predĺženie feedu 1384_1385 (do 12. 12.) do 22. 12. 2026 ──
-// Každý deň 2. 11. – 22. 12. má presne tie isté spoje ako ten istý deň v týždni
-// 30. 11. – 6. 12. (z feedu DPMP), 13. – 22. 12. teda ako feed, po 22. 12. nič.
+// ── 4i: predĺženie feedu 1384_1385 / 1385_1386 (do 12. 12.) do 22. 12. 2026 ──
+// Každý deň 2. 11. – 22. 12. má presne tie isté spoje (linka, zastávky, časy) ako ten
+// istý deň v týždni 30. 11. – 6. 12. (z feedu DPMP), 13. – 22. 12. teda ako feed, po 22. 12. nič.
 if (D.meta.patches?.some((p) => p.id === 'dpmp-2026-12-predlzenie')) {
   const active = (s) => {
+    // podľa obsahu spoja (linka, zastávky, časy) — feed môže mať tie isté spoje
+    // vo viacerých službách (napr. 1385 do 24. 11. a 1386 od 25. 11.)
     const { num, weekday } = dateInfoFor(s), ids = [];
-    D.patterns.forEach((p, pi) => p.trips.forEach((t, ti) => { if (raptor.serviceActive(t.sv, num, weekday)) ids.push(pi * 1e4 + ti); }));
-    return ids.join(',');
+    D.patterns.forEach((p) => p.trips.forEach((t) => { if (raptor.serviceActive(t.sv, num, weekday)) ids.push(`${D.routes[p.r].s}|${p.stops.join('.')}|${t.t.join('.')}`); }));
+    return ids.sort().join(',');
   };
   const ref = ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06'].map(active);
   let bad = 0;
@@ -528,7 +538,7 @@ if (D.meta.patches?.some((p) => p.id === 'dpmp-2026-12-predlzenie')) {
     if (num <= 20261222 ? got !== ref[weekday] : got !== '') { bad++; fail(`${s}: spoje nesedia s CP z feedu (${got.split(',').filter(Boolean).length})`); }
   }
   if (D.meta.validTo !== 20261222) { bad++; fail(`platnosť datasetu do ${D.meta.validTo}, čakám 20261222`); }
-  if (!bad) ok('CP z feedu 1384_1385 platí 2. 11. – 22. 12. 2026 (pracovné dni, soboty, nedele; 17. 11. pracovný deň), od 23. 12. nič');
+  if (!bad) ok(`CP z feedu ${D.meta.feedVersion} platí 2. 11. – 22. 12. 2026 (pracovné dni, soboty, nedele; 17. 11. pracovný deň), od 23. 12. nič`);
 }
 
 // ── 5: nočné spoje cez polnoc ───────────────────────────────────────
