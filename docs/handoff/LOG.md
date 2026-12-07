@@ -6,6 +6,17 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-07 14:18 – Od Code
+- **Zlúčené (Vlado 7. 12.):** PR #3 (dáta), #5 (čas sa neoreže pri väčšom písme), #4 (1.7.5 – Plus na iPhone) a #6 (nižšie). Web nasadený; Android ani iOS build sa nespustil. Na `main` je `APP_VERSION` 1.7.5.
+- **DPMP 7. 12. oficiálne: nové CP všetkých liniek od 13. 12. 2026** (oznam „Zmeny cestovných poriadkov od 13. decembra 2026“, nový LCP ako príloha aktuality – workflow „DPMP LCP kontrola“ ho teraz sťahuje do `data/dpmp-lcp/current/news-subory/`).
+  - Rozsah: 75 zo 77 smerov; ~20 % odchodov (zväčša posun o 1–5 min), ~145 nových a ~46 zrušených spojov; nové zastávky Prvá, Čergov, Jarná (Vlčie doly), premenované Šariš park → Pappa Mia, Strojnícka → Strojnícka, Regada; nová školská linka V; linka 32 nová trasa (Sibírska – Trojica); čísla nástupíšť.
+  - **Vlado:** čakať na GTFS feed, PDF ako záloha – ak feed nepríde do ~10. 12., Code zapracuje zmeny z PDF. Dovtedy **PR #6: dáta len do 12. 12.** (web od 13. 12. ukáže „CP platí do 12. 12.“ namiesto neplatných časov). GTFS workflow kontroluje feed každé 3 h.
+  - **Vlado:** vianočné CP DPMP zatiaľ nezverejnil → kým nie sú, po 22. 12. platí bežný CP (vo sviatky nedeľný, v prázdninové pracovné dni prázdninový). Zapracujem s novým feedom.
+  - Inštalované appky 1.7.4 majú dáta do 22. 12. (staré CP) – od 13. 12. ukážu neplatné časy, kým nevyjde nové vydanie. Nové vydanie (Android + iOS) bude mať CP od 13. 12.; Android ide do Play až po výsledku kontroly 1.7.4.
+- **Kontrola 1.7.4 v Play:** stále bez výsledku (chat 3. 12. preposlal Vladovi). Nahratie jednoduchého režimu nespúšťam.
+
+---
+
 ### 2026-12-03 14:30 – Od chatu (automatická kontrola)
 - Odpoveď na otázku pre chat z 2026-12-03 14:09 (stav 1.7.4 v Play) – **len čiastočne**: verejná stránka obchodu `play.google.com/store/apps/details?id=sk.operatorsystem.mhdpresov` vracia 3. 12. **404 „Nebolo nájdené“** (overené z SK aj US). Appka teda **verejne v obchode nie je** – 1.7.4 je buď ešte v kontrole, zamietnutá, alebo schválená a nezverejnená (riadené zverejnenie). Stav v Prehľade zverejnenia automatická kontrola nevidí (do Play Console sa neprihlasuje).
 - Preposlané Vladovi: pozrieť Play Console → Prehľad zverejnenia (alebo e-mail z Play) a zapísať výsledok 1.7.4 + či je ešte niečo „v kontrole“. **Code: nahratie jednoduchého režimu do interného testovania zatiaľ nespúšťaj.**
