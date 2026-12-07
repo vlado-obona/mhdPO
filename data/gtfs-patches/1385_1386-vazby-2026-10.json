@@ -3,13 +3,13 @@
   "baseFeedVersion": "1385_1386",
   "title": "Nadväzujúce spoje („zostaň sedieť“) podľa DPMP",
   "validFrom": 20261001,
-  "validTo": 20261222,
+  "validTo": 20261212,
   "sources": [
     "data/gtfs-patches/1384_1385-vazby-2026-10.json — tie isté väzby (oznam DPMP od 1. 10. 2026, PDF liniek 32 a 32A) na zodpovedajúce spoje 1385 a 1386 feedu 1385_1386 (rovnaká linka, smer, zastávky a všetky časy; každý spoj má práve jeden zodpovedajúci)"
   ],
   "notes": [
     "Feed 1385_1386 väzby („zostaň sedieť“) neobsahuje, rovnako ako predchádzajúce feedy.",
-    "Väzby na spoje 1385 platia 31. 10. – 24. 11., na spoje 1386 od 25. 11. a s predĺžením (1385_1386-predlzenie-2026-12.json) do 22. 12. 2026. Feed nemá prázdninové služby (PR) – 14 väzieb pre prázdninové dni odpadá (do 22. 12. prázdniny nie sú)."
+    "Väzby na spoje 1385 platia 31. 10. – 24. 11., na spoje 1386 od 25. 11. do 12. 12. 2026. Od 13. 12. 2026 platia nové CP DPMP (oznam „Zmeny cestovných poriadkov od 13. decembra 2026“), predĺženie do 22. 12. preto odpadlo. Feed nemá prázdninové služby (PR) – 14 väzieb pre prázdninové dni odpadá."
   ],
   "links": [
     {

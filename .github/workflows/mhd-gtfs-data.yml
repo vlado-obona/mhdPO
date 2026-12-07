@@ -18,7 +18,7 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '45 2 * * *' # denne 02:45 UTC — cestovné poriadky sa môžu meniť
+    - cron: '45 */3 * * *' # každé 3 h — pred zmenou CP 13. 12. 2026 čakáme na nový feed DPMP (potom vrátiť na denne 02:45 UTC)
 
 permissions:
   contents: write
