@@ -1,0 +1,64 @@
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk
+                            Odchody zo zastávky Sídlisko III
+ Linka       34                              smer Pod Šalgovíkom
+min.     zastávka   pásmo   h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0' Sídlisko III          1 4
+1' Prostějovská          1 5 25 55B                   25 55B
+2' Centrum               1 6 25B                      25B
+4' VUKOV                 1
+                           7 25                       25
+5' Nám. Kráľ. pokoja 1
+6' Volgogradská          1 8
+8' Levočská              1 9
+10' Obrancov mieru       1 10
+12' Duchnovičovo nám. 1 11
+13' Prešovská univerzita 1 12
+16' *Štúrova             1 13 25 55                   25 55
+17' *Priemyselné centrum1
+                           14 25B 55                  25B 55
+18' *Pekárne             1
+19' *Jilemnického        1 15  25 55B                 25 55B
+21' *Košická             1 16 25                      25
+22' *Chalupkova          1 17
+23' Švábska              1 18
+24' Lomnická             1 19
+26' Lesnícka             1 20
+27' Pavla Horova         1
+28' Martina Benku
+                           21 55A                     55A
+                         1
+30' L.Novomeského        1 22
+31' Vansovej             1 VYSVETLIVKY: A ďalej na Sibírsku            Tolerancia odchodov +-2min.
+32' Pod Šalgovíkom       1  B neobslúži zast. Levočská, Jilemnického, Košická Platnosť od 1.10.2026
+                              Odchody zo zastávky Pod Šalgovíkom
+ Linka       34                             smer Sídlisko III
+min.     zastávka   pásmo  h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0' Pod Šalgovíkom        1 4
+1' Vansovej              1 5 10HC 22EC 33C         10HC 22EC 33C
+2' L.Novomeského         1
+4' Martina Benku         1 6  03D  22EC  33C       03D 22EC 33C
+5' Pavla Horova          1 7 30EC                  03C 30EC
+6' Lesnícka              1 8
+8' Lomnická              1 9
+9' Švábska               1
+10' *Chalupkova          1 10
+13' Budovateľská         1 11
+14' *Pekárne             1 12
+15' *Priemyselné centrum1
+17' Škultétyho             13 12E                  12E
+                         1
+19' Prešovská univerzita 1 14 03 33                03 33
+20' Duchnovičovo nám. 1 15 03C 33                  03C 33
+21' *Námestie mládeže 1 16 03 33C                  03 33C
+22' Obrancov mieru       1
+24' Levočská             1
+                           17
+26' Volgogradská         1 18
+27' Nám. Kráľ. pokoja 1 19
+28' VUKOV                1 20
+30' Centrum              1
+31' Prostějovská         1 21
+32' Sídlisko III         1 22
+VYSVETLIVKY: * zastávka na znamenie; C cez zast. Clementisova; Tolerancia odchodov +-2min.
+D-po Chalupkovu a Stanicu; E-zo Sibírskej (M.Benku+5´); H-zo Sibírskej 8´skôr Platnosť od 1.10.2026
+

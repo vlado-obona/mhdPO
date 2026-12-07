@@ -1,0 +1,158 @@
+Kanaš-Stráže 38' 2
+37' *Stará škola 2
+*Medzi jarkami 36' 2
+*Pri kostole 35' 2
+*Husí hrb 34' 2
+*Kozí rožok 32' 2
+*Sordok 30' 2
+*Rázcestie Kanaš 29' 2
+28' *Šariš park 2
+1 *Dúbrava 25'
+1 *Rázcestie Šidlovec 24'
+1 *Pod Skalkou 23'
+1 *Mičurinova 22'
+1 21' Sabinovská, futbal ar.
+1 18' Trojica
+1 Na Hlavnej 16'
+1 15' Divadlo J.Záborského
+1 Čierny most 13'
+1 11' Železničná stanica
+1 *Nový Solivar 10'
+1 *Košická 9'
+*Logistické centrum 5' 1
+*Rázcestie Záborské 2' 2
+*Záborské-stred 1' 2
+2 Záborské 41'
+*Záborské-stred 40' 2
+2 *Rázcestie Záborské 39'
+1 *Logistické centrum 37'
+1 *Petrovianska 35'
+32' *Košická 1
+1 *Nový Solivar 31'
+1 Železničná stanica 30'
+1 Čierny most 28'
+1 Veľká pošta 27'
+1 Na Hlavnej 25'
+1 Trojica 23'
+1 Sabinovská, futbal ar. 20'
+1 *Mičurinova 19'
+1 *Pod Skalkou 18'
+17' *Rázcestie Šidlovec 1
+1 *Dúbrava 15'
+2 *Šariš park 11'
+2 *Rázcestie Kanaš 10'
+2 *Sordok 8'
+2 *Kozí rožok 6'
+2 *Husí hrb 4'
+2 *Pri kostole 3'
+2 *Medzi jarkami 2'
+2 *Stará škola 1'
+*Petrovianska
+smer Kanaš
+Odchody zo zastávky Záborské
+Linka 14
+min. pásmo zastávka
+h.
+školský prázdniny
+sobota,
+nedeľa,sv.
+4 43Y 43Y
+5 05 05 43Y
+6 00T04A 15JC 27A 00T 15JC 27A 08LC
+7 00T 00C 55
+8 05C 05A 00C 05A
+9 20C 20C
+10 05A 05A 10A
+11 20C 20C 55
+12 05A 55AR 05A
+13 20C 55AR 20C
+14 07 15JS 51KR 05A 15JC 51K 10A 10JT
+15 35S 51K 35S 51K 55
+16 55LC 55A 55LC
+17 01K
+18 05LC 06H 05LC 06H 10A 10JT
+19 55 55 55
+20
+21
+22 09JT 15GK 34T 09JT 15GK34T 09JT 15GK
+VYSVETLIVKY:
+* na znamenie
+A zo zastávky DJZ
+C po Čierny most
+G linka 45 cez V.Šariš
+H z D.nemoc.(DJZ+4´
+J zo zast. Garrett
+(Logis.c. +2 min.)
+K zo zast.Žel.stanica
+L zachádzka Garrett
+R zach. k ZŠ V.Šariš
+S po zast.Žel.stanica
+T po zast. Trojica
+Y zo zast. Sabinovská
+pracovný deň
+Tolerancia odchodov +-2min. Platnosť od 1.10.2026
+smer Záborské
+Odchody zo zastávky Kanaš
+Linka 14
+min. pásmo zastávka
+h.
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+0' Záborské 2
+7' 1
+školský prázdniny
+sobota,
+nedeľa,sv.
+50M 50M
+00U 33MP 00U 33MP 37ML
+00U 33UDV43ML 00UL 00E
+00RUDL 00UV 33ML 30M
+33 33 36V
+33 33 36V
+30M
+33 33 36V
+33V 33MP 33MP 30MP
+33 53V 33 36V
+33 33 30M
+33V 33V 36V
+30ML 33V 30ML 33V 30MP
+36V 36V 36V
+30M 30M 30M
+36S 36S 36S
+33MP 33MP 33MP
+19M 53B 19M 53B 53B
+VYSVETLIVKY:
+* na znamenie
+B po Sabinovskú
+D vynechá Dúbravu
+E Kanaš-Veľký Šariš,
+ďalej ako linka č.45
+L zachádzka Garrett
+M zo zast.Veľká pošta
+P po Logis.centrum a
+Garrett
+R zach. k ZŠ V.Šariš
+S po zast.Žel.stanica
+U vynechá Šarišpark
+V po Veľkú poštu
+pracovný deň
+Tolerancia odchodov +-2min. Platnosť od 1.10.2026
+0' Kanaš-Stráže 2
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk

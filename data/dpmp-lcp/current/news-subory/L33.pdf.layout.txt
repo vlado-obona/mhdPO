@@ -1,0 +1,50 @@
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764 201 - www.dpmp.sk
+                            Odchody zo zastávky Delňa
+ Linka       33                               smer Širpo
+min.     zastávka    pásmo   h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0' Delňa                1 4
+1' *Jelšová             1 5
+2' *Jesenná             1 6 03 33                     03 33
+3' *Pionierska          1 7
+4' Švábska              1 8
+5' Lomnická             1 9
+7' Lesnícka             1 10
+8' Pavla Horova         1 11
+9' Martina Benku        1 12
+11' Jurkovičova         1 13
+12' Karpatská           1 14 05                       05
+15' *Pod nadjazdom      1 15 05                       05
+18' *Ľubochnianska      1 16 05                       05
+19' *Strojnícka         1 17 40A
+20' *Družstevná         1 18 05A                      40A
+21' Širpo               1 19 40A                      40A                   40A
+                          20 40A                      40A                   40A
+                          21                                                00A
+                          22
+VYSVETLIVKY: * zastávka na znamenie; A po zast. Pod nadjazdom         Tolerancia odchodov +-2min.
+B z výstupnej zast. Sibírska (Hinrichs +5´, Pod nadjazdom +6´), čaká L38     Platnosť od 1.10.2026
+                               Odchody zo zastávky Širpo
+ Linka       33                            smer Delňa
+min.     zastávka    pásmoh. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0' Širpo                1 4
+1' *Družstevná          1 5 15B                   15B
+2' *Strojnícka          1 6 05                    05                     00
+3' *Ľubochnianska       1 7                       05                     05B
+8' Karpatská            1 8
+9' Jurkovičova          1 9
+11' Martina Benku       1 10
+12' Pavla Horova        1 11
+13' Lesnícka            1 12
+15' Lomnická            1 13
+16' Švábska             1 14 03 35                03 35
+17' *Pionierska         1 15 35                   35
+18' *Jesenná            1 16
+19' *Jelšová            1 17
+20' Delňa               1 18
+                          19
+                          20
+                          21
+                          22
+VYSVETLIVKY: * zastávka na znamenie                                  Tolerancia odchodov +-2min.
+B zo zastávky Karpatská                                                     Platnosť od 8.1.2023
+

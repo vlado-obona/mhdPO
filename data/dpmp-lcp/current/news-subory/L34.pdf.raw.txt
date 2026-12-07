@@ -1,0 +1,164 @@
+D-po Chalupkovu a Stanicu; E-zo Sibírskej (M.Benku+5´); H-zo Sibírskej 8´skôr
+Tolerancia odchodov +-2min. VYSVETLIVKY: A ďalej na Sibírsku
+smer Pod Šalgovíkom
+Odchody zo zastávky Sídlisko III
+Linka 34
+min. pásmo zastávka h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+4
+5 25 55B
+6 25B
+7 25
+8
+9
+10
+11
+12
+13 25 55
+14 25B 55
+15 25 55B
+16 25
+17
+18
+19
+20
+21 55A
+22
+B neobslúži zast. Levočská, Jilemnického, Košická Platnosť od 1.10.2026
+smer Sídlisko III
+Odchody zo zastávky Pod Šalgovíkom
+Linka 34
+min. pásmo zastávka h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+4
+5 10HC 22EC 33C
+6 03D 22EC 33C
+7 30EC
+8
+9
+10
+11
+12
+13 12E
+14 03 33
+15 03C 33
+16 03 33C
+17
+18
+19
+20
+21
+22
+VYSVETLIVKY: * zastávka na znamenie; C cez zast. Clementisova;
+Platnosť od 1.10.2026
+Tolerancia odchodov +-2min.
+Levočská 24'
+0' Sídlisko III
+Volgogradská 26'
+Nám. Kráľ. pokoja 27'
+VUKOV 28'
+Centrum 30'
+Prostějovská 31'
+Sídlisko III 32'
+1' Prostějovská
+2' Centrum
+4' VUKOV
+5' Nám. Kráľ. pokoja
+6' Volgogradská
+8' Levočská
+1' Vansovej
+2' L.Novomeského
+4' Martina Benku
+5' Pavla Horova
+6' Lesnícka
+8' Lomnická
+9' Švábska
+10' *Chalupkova
+13' Budovateľská
+14' *Pekárne
+15'*Priemyselné centrum
+17' Škultétyho
+19' Prešovská univerzita
+20' Duchnovičovo nám.
+21' *Námestie mládeže
+22' Obrancov mieru
+10' Obrancov mieru
+12' Duchnovičovo nám.
+13' Prešovská univerzita
+16' *Štúrova
+17'*Priemyselné centrum
+18' *Pekárne
+19' *Jilemnického
+21' *Košická
+22' *Chalupkova
+23' Švábska
+24' Lomnická
+0' Pod Šalgovíkom
+32' Pod Šalgovíkom
+26' Lesnícka
+27' Pavla Horova
+28' Martina Benku
+30' L.Novomeského
+31' Vansovej
+25 55B
+25B
+25
+25 55
+25B 55
+25 55B
+25
+55A
+10HC 22EC 33C
+03D 22EC 33C
+03C 30EC
+12E
+03 33
+03C 33
+03 33C
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk

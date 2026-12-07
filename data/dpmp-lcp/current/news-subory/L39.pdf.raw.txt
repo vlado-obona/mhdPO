@@ -1,0 +1,182 @@
+T po zast. Čierny most; Z po zast. Žel. stanica
+Tolerancia odchodov +-2min. VYSVETLIVKY: * zastávka na znamenie
+smer Švábska
+Odchody zo zastávky Sídlisko III
+Linka 39
+min. pásmo zastávka h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+1
+4
+5 15
+6 15
+7 15 45
+8 45
+9 45
+10 45
+11 45
+12 45
+13 15 45
+14 15 45
+15 15 45
+16 15 45
+17 45
+18 45
+19 45
+20 45
+21
+22 05V
+1
+V - zo zastávky Jazdecká po zastávku Železničná stanica Platnosť od 1.10.2026
+smer Sídlisko III
+Odchody zo zastávky Lomnická
+Linka 39
+min. pásmo zastávka h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0'
+Divadlo J.Záborského
+4
+5 29A 38
+6 38
+7 05Z 24A 38
+8 08
+9 08
+10 08
+11 08
+12 08
+13 08 38
+14 08 38
+15 08 38
+16 08 38
+17 08
+18 08
+19 08
+20 08
+21 08 29
+22 26TD
+1
+VYSVETLIVKY: * zast. na znamenie; A zo zast. DJZ; D ďalej ako l. 18
+Platnosť od 1.6.2025
+Tolerancia odchodov +-2min.
+1'
+Lomnická
+2'
+Švábska
+3'
+*Chalupkova
+4'
+*Košická
+5'
+Na Hlavnej
+9'
+*Futbal Tatran Aréna
+10'
+*Jazdecká
+12' Trojica
+29A 38
+11' Trojica
+13'
+Železničná stanica
+15'
+*Škára
+16'
+Lomnická
+18'
+0' Sídlisko III
+*Mukačevská
+15'
+*Nový Solivar
+16'
+Železničná stanica
+18'
+Centrum 20'
+Prostějovská 21'
+Sídlisko III 22'
+1' Prostějovská
+2' Centrum
+4' VUKOV
+5' *Mukačevská
+7' *Jazdecká
+8' Sabinovská, futbal aréna
+15
+15
+15 45
+45
+45
+45
+45
+45
+45
+45
+45
+45
+45
+45
+45
+45
+05V
+45
+45
+45
+45
+45
+45
+45
+38
+38
+08
+08
+08
+08
+08
+08
+08
+08
+08
+08
+08
+08
+08
+08 29
+26TD
+08T
+08
+08
+08
+08
+08
+08
+08
+29
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+7'
+Na Hlavnej
+23'
+Čierny most
+20'
+Veľká pošta
+Čierny most
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk

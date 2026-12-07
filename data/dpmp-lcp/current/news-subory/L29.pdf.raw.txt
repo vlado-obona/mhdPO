@@ -1,0 +1,156 @@
+Tolerancia odchodov +-2min. VYSVETLIVKY: * zastávka na znamenie
+smer Nemocnica
+Odchody zo zastávky Sídlisko III
+Linka 29
+min. pásmo zastávka h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+4
+5
+6 15
+7 03 18N
+8 03
+9 03
+10 03
+11 03
+12 03
+13 03
+14 03
+15 03
+16 03
+17 03
+18 03
+19 03
+20
+21
+22
+N po zastávku Detská nemocnica Platnosť od 1.10.2026
+smer Sídlisko III
+Odchody zo zastávky Fakultná nemocnica
+Linka 29
+min. pásmo zastávka h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+1'
+Divadlo J.Záborského
+4
+5
+6 33
+7 21
+8 21
+9 21
+10 21
+11 21
+12 21
+13 21
+14 21
+15 21
+16 21
+17 21
+18 21
+19 21
+20
+21
+22
+VYSVETLIVKY: * zastávka na znamenie
+Platnosť od 1.10.2026
+Tolerancia odchodov +-2min.
+2'
+Detská nemocnica
+3'
+*Dilongova
+4'
+*Sládkovičova
+6'
+*Moyzesova
+7' Na Hlavnej
+9'
+Poliklinika 11'
+Clementisova 13'
+Trojica
+11' *Floriánova
+13' *Okružná
+15' *Grešova
+18' Fakultná nemocnica
+0' Sídlisko III
+Volgogradská 14'
+Nám. Kráľ. pokoja 15'
+VUKOV 16'
+Centrum 18'
+Prostějovská 19'
+Sídlisko III 20'
+1' Prostějovská
+2' Centrum
+4' VUKOV
+5' Nám. Kráľ. pokoja
+6' Volgogradská
+8' Levočská
+15
+03
+03
+03
+03
+03
+03
+03
+03
+03
+03
+03
+03
+03
+15
+03
+03
+03
+03
+03
+03
+03
+33
+21
+21
+21
+21
+21
+21
+21
+21
+21
+21
+21
+21
+21
+33
+21
+21
+21
+21
+21
+21
+21
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+10' Poliklinika 1
+0' Fakultná nemocnica 1
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk

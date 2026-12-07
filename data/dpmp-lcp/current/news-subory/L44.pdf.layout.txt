@@ -1,0 +1,50 @@
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk
+                            Odchody zo zastávky Veľká pošta
+ Linka       44                              smer Dulova Ves
+min.     zastávka   pásmo   h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0' Veľká pošta           1 4
+1' Čierny most           1 5
+4' *Rusínska             1 6 02A                     02A
+5' Eperia                1 7 02A                     02A
+8' L. Novomeského        1 8
+9' *Kysucká              1 9
+10' *Kukučínova          1 10
+11' Solivar              1 11
+12' *Valkovská           1 12
+13' *Zlatobanská         1 13 05                     05
+15' *Vlčie doly          2 14 05                     05
+17' *Dulova Ves - kostol 2 15 05                     05
+18' Dulova Ves           2 16 05                     05
+                            17 05                    05
+                            18
+                            19
+                            20
+VYSVETLIVKY:                21
+* zastávka na znamenie      22
+A neobsluhuje zastávku Eperia (jazdný čas -2 min.)                   Tolerancia odchodov +-2min.
+                                                                            Platnosť od 12.4.2023
+                              Odchody zo zastávky Dulova Ves
+ Linka       44                            smer Kpt. Nálepku
+min.     zastávka   pásmo h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0' Dulova Ves           2 4
+1' *Dulova Ves - kostol 2 5 32CBE                 32CBE
+3' *Vlčie doly          2 6 20CF                  20C
+6' *Valkovská           1 7 20CD                  20C
+7' Solivar              1 8
+8' *Kukučínova          1 9
+9' *Kysucká             1 10
+10' L. Novomeského      1 11
+12' *Rusínska           1 12                                             40CDE
+13' *Hobby park         1 13 30                   30
+15' Čierny most         1 14 30                   30
+17' *Kpt. Nálepku       1 15 30                   30
+                          16 30C                  30                     40CDE
+                          17 30C                  30C
+                          18
+                          19
+                          20
+ VYSVETLIVKY:             21
+ * zastávka na znamenie 22
+C po Čierny most; B ďalej ako linka 41; D ďalej ako linka 18         Tolerancia odchodov +-2min.
+E zo zastávky Solivar (nástupisko na otočke); F ďalej ako linka 28          Platnosť od 1.10.2026
+

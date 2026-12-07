@@ -1,0 +1,22 @@
+Title:           
+Subject:         FastReport PDF export
+Keywords:        
+Author:          FastReport
+Creator:         FastReport (http://www.fast-report.com)
+Producer:        
+CreationDate:    Tue Sep 15 10:24:50 2026 UTC
+ModDate:         Tue Sep 15 10:24:50 2026 UTC
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       419.25 x 595.5 pts
+Page rot:        0
+File size:       23710 bytes
+Optimized:       no
+PDF version:     1.5

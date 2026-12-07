@@ -1,0 +1,67 @@
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk
+                            Odchody zo zastávky Delňa
+ Linka       28                             smer Ľubotice
+min.    zastávka     pásmo
+                                    pracovný deň             sobota,
+0' Delňa                   h.
+                         1        školský       prázdniny nedeľa, sviatok     VYSVETLIVKY:
+1' *Jelšová              1 4
+2' *Jesenná              1 5 14NA 51J                                       * zast. na znamenie
+                                               14NA 51J
+3' *Pionierska           1 6 14NA 38J          14NA 51J 33D                 A zachádza do Širpa
+4' Švábska               1 7 00J 50            50         52
+5' Lomnická              1 8 50                50         52                D zachádza do Širpa
+8' *Škára                1 9 50                50         52                 v sobotu
+10' Železničná stanica 1 10 50                 50         52                E zo zast. Duklianska
+12' Čierny most          1 11 50               50         52                (prestup z linky 1)
+14' Divadlo J.Záborského1 12                   50         52
+15' Na Hlavnej           1 13 04J 34J          50         52                J zo zastávky DJZ
+17' Trojica              1 14 00N 20 50        35Z        52
+19' *Duklianska          1 15 20 50                                         N zo zastávky
+                                               00N 35Y 52                     Železničná stanica
+21' *Rázcestie Kúty      1 16 20 50            00N 50     52
+22' *Dopravný podnik 1 17 34J 50               50         52                Y po zastávku
+25' *Nižnianska          1 18 50               50         52                  Čierny most
+26' *Kalinčiakova        1 19 52               52         52
+27' *Ľubotice                                                               Z po zastávku
+                         1 20
+                                                                              Železničná stanica
+                           21 04N              04N         04N
+                           22 51N              51N         53E
+                            Tolerancia odchodov +-2min.                     Platnosť od 1.10.2026
+                             Odchody zo zastávky Ľubotice
+ Linka       28                             smer Delňa
+min.     zastávka   pásmo
+                                                              sobota,
+                                    pracovný deň
+0' *Ľubotice             1 h.    školský       prázdniny   nedeľa,sviatok      VYSVETLIVKY:
+1' *Šalgovícka           1
+                           4 57Z         57Z
+2' *Korabinského         1                                                  * zast. na znamenie
+3' *Jána Kostru          1 5  17 37 55H  17 37
+4' *Strážnická           1 6 15Z 37B 53H 03H 37H           02               B po zast. Švábska
+5' *Bardejovská          1 7 13Z 33H     07 33H            13
+6' *Domašská             1 8 19          19                19               H po zast.Na Hlavnej
+7' *Kalinčiakova         1 9 19          19                19
+8' *Nižnianska           1 10 19                                            M po zast. Nižnianska
+                                         19                19
+11' *Dopravný podnik     1
+                           11 19         19                19               Z po zastávku
+12' *Rázcestie Kúty      1
+                           12 19         19                19                Železničná stanica
+14' *Duklianska          1
+16' Trojica              1 13 19 49H     19                19
+18' Na Hlavnej           1 14 19 49      19                19
+20' Veľká pošta          1 15 19 49      19B               19
+21' Čierny most          1 16 19B 49M    19B               19
+23' Železničná stanica   1 17 19 49M     19                19
+25' *Škára               1 18 19         19                19
+28' Lomnická             1
+                           19 19         19                19
+29' Švábska              1
+30' *Pionierska          1
+                           20 19         19                19               Platnosť
+31' *Jesenná             1 21 19         19                19               od 1.10.2026
+32' *Jelšová             1 22                                                Tolerancia odchodov
+33' Delňa                1 23 06M        06M               00M              +-2 min.
+

@@ -1,0 +1,79 @@
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk
+                            Odchody zo zastávky Záborské
+ Linka         14                                   smer Kanaš
+min.      zastávka pásmo                                                sobota,
+                                          pracovný deň
+0'    Záborské              2    h.                                    nedeľa,sv.
+                                        školský           prázdniny       VYSVETLIVKY:
+1'    *Záborské-stred       2                                          * na znamenie
+2'    *Rázcestie Záborské 2      4 43Y             43Y
+                                                                       A zo zastávky DJZ
+5'    *Logistické centrum 1      5 05              05           43Y    C po Čierny most
+7'    *Petrovianska         1    6 00T04A 15JC 27A 00T 15JC 27A 08LC   G linka 45 cez V.Šariš
+9'    *Košická              1
+                                 7 00T             00C          55     H z D.nemoc.(DJZ+4´
+10'   *Nový Solivar         1                                          J zo zast. Garrett
+11'   Železničná stanica    1
+                                 8 05C 05A         00C 05A
+                                 9 20C             20C                    (Logis.c. +2 min.)
+13'   Čierny most           1
+                                                                       K zo zast.Žel.stanica
+15'   Divadlo J.Záborského 1     10 05A            05A          10A    L zachádzka Garrett
+16'   Na Hlavnej            1    11 20C            20C          55     R zach. k ZŠ V.Šariš
+18'   Trojica               1
+                                 12 05A 55AR       05A                 S po zast.Žel.stanica
+21'   Sabinovská, futbal ar.1
+                                 13 20C 55AR       20C                 T po zast. Trojica
+22'   *Mičurinova           1
+23'   *Pod Skalkou          1    14 07 15JS 51KR 05A 15JC 51K 10A 10JT Y zo zast. Sabinovská
+24'   *Rázcestie Šidlovec 1      15 35S 51K       35S 51K      55
+25'   *Dúbrava              1    16 55LC 55A      55LC
+28'   *Šariš park           2
+                                 17               01K
+29'   *Rázcestie Kanaš      2
+30'   *Sordok               2
+                                 18 05LC 06H      05LC 06H     10A 10JT
+32'   *Kozí rožok           2    19 55            55           55
+34'   *Husí hrb             2    20
+35'   *Pri kostole          2
+36'   *Medzi jarkami        2
+                                 21
+37'   *Stará škola          2    22 09JT 15GK 34T 09JT 15GK34T 09JT 15GK
+38'   Kanaš-Stráže          2    Tolerancia odchodov +-2min.                        Platnosť od 1.10.2026
+                                      Odchody zo zastávky Kanaš
+ Linka         14                                   smer Záborské
+min.     zastávka      pásmo
+                                                                        sobota,
+                                           pracovný deň
+0'    Kanaš-Stráže           2   h.                                    nedeľa,sv.
+                                         školský           prázdniny                  VYSVETLIVKY:
+1'    *Stará škola           2                                                      * na znamenie
+2'    *Medzi jarkami         2   4 50M           50M
+                                                                                    B po Sabinovskú
+3'    *Pri kostole           2   5 00U 33MP      00U 33MP               37ML        D vynechá Dúbravu
+4'    *Husí hrb              2   6 00U 33UDV43ML 00UL                   00E         E Kanaš-Veľký Šariš,
+6'    *Kozí rožok            2   7 00RUDL        00UV 33ML              30M           ďalej ako linka č.45
+8'    *Sordok                2   8 33            33                     36V         L zachádzka Garrett
+10'   *Rázcestie Kanaš       2
+                                 9                                                  M zo zast.Veľká pošta
+11'   *Šariš park            2                                                      P po Logis.centrum a
+15'   *Dúbrava               1
+                                 10 33           33                     36V            Garrett
+17'   *Rázcestie Šidlovec 1      11                                     30M         R zach. k ZŠ V.Šariš
+18'   *Pod Skalkou           1   12 33           33                     36V         S po zast.Žel.stanica
+19'   *Mičurinova            1   13 33V 33MP     33MP                   30MP        U vynechá Šarišpark
+20'   Sabinovská, futbal ar. 1                                                      V po Veľkú poštu
+23'   Trojica                1   14 33 53V       33                     36V
+25'   Na Hlavnej             1   15 33           33                     30M
+27'   Veľká pošta            1   16 33V          33V                    36V
+28'   Čierny most            1
+30'   Železničná stanica     1
+                                 17 30ML 33V     30ML 33V               30MP
+31'   *Nový Solivar          1   18 36V          36V                    36V
+32'   *Košická               1   19 30M          30M                    30M
+35'   *Petrovianska          1   20 36S          36S                    36S
+37'   *Logistické centrum 1
+39'   *Rázcestie Záborské 2      21 33MP         33MP                   33MP
+40'   *Záborské-stred        2   22 19M 53B      19M 53B                53B
+41'   Záborské               2    Tolerancia odchodov +-2min.                       Platnosť od 1.10.2026
+

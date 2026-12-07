@@ -1,0 +1,50 @@
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk
+                            Odchody zo zastávky Sídlisko III
+ Linka       39                              smer Švábska
+min.     zastávka   pásmo   h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0' Sídlisko III            1 4
+1' Prostějovská            1 5 15                    15
+2' Centrum                 1 6 15                    15
+4' VUKOV                   1 7 15 45                 15 45                 45
+5' *Mukačevská             1 8 45                    45
+7' *Jazdecká               1 9 45                    45                    45
+8' Sabinovská, futbal aréna1 10 45                   45
+11' Trojica                1 11 45                   45                    45
+13' Na Hlavnej             1 12 45                   45
+15' Veľká pošta            1 13 15 45                45                    45
+16' Čierny most            1 14 15 45                45
+18' Železničná stanica 1 15 15 45                    45                    45
+20' *Škára                 1 16 15 45                45
+23' Lomnická               1 17 45                   45                    45
+                            18 45                    45
+                            19 45                    45                    45
+                            20 45                    45
+                            21
+                            22 05V                   05V
+VYSVETLIVKY: * zastávka na znamenie                                 Tolerancia odchodov +-2min.
+V - zo zastávky Jazdecká po zastávku Železničná stanica                    Platnosť od 1.10.2026
+                              Odchody zo zastávky Lomnická
+ Linka       39                            smer Sídlisko III
+min.     zastávka   pásmo h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0' Lomnická             1 4
+1' Švábska              1 5 29A 38                29A 38
+2' *Chalupkova          1 6 38                    38                     08T
+3' *Košická             1 7 05Z 24A 38            38
+4' *Nový Solivar        1 8 08                    08                     08
+5' Železničná stanica 1 9 08                      08
+7' Čierny most          1 10 08                   08                     08
+9' Divadlo J.Záborského1 11 08                    08
+10' Na Hlavnej          1 12 08                   08                     08
+12' Trojica             1 13 08 38                08
+15' *Futbal Tatran Aréna1 14 08 38                08                     08
+16' *Jazdecká           1 15 08 38                08
+18' *Mukačevská         1 16 08 38                08                     08
+20' Centrum             1 17 08                   08
+21' Prostějovská        1 18 08                   08                     08
+22' Sídlisko III        1 19 08                   08
+                          20 08                   08                     08
+                          21 08 29                08 29                  29
+                          22 26TD                 26TD
+VYSVETLIVKY: * zast. na znamenie; A zo zast. DJZ; D ďalej ako l. 18 Tolerancia odchodov +-2min.
+T po zast. Čierny most;   Z po zast. Žel. stanica                          Platnosť od 1.6.2025
+

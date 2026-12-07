@@ -1,0 +1,17 @@
+Producer:        pypdf
+CreationDate:    Thu Dec  3 14:13:21 2026 UTC
+ModDate:         Thu Dec  3 14:13:21 2026 UTC
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           2
+Encrypted:       no
+Page size:       595.56 x 842.04 pts (A4)
+Page rot:        0
+File size:       429874 bytes
+Optimized:       yes
+PDF version:     1.7

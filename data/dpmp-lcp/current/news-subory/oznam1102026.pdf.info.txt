@@ -1,0 +1,22 @@
+Title:           
+Subject:         
+Keywords:        
+Author:          Juraj Handzuš
+Creator:         Acrobat PDFMaker 17 pre Word
+Producer:        Adobe PDF Library 17.11.238
+CreationDate:    Thu Sep 17 10:22:50 2026 UTC
+ModDate:         Thu Sep 17 10:22:52 2026 UTC
+Custom Metadata: yes
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       595.32 x 841.92 pts (A4)
+Page rot:        0
+File size:       248477 bytes
+Optimized:       yes
+PDF version:     1.6

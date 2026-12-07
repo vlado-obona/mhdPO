@@ -1,0 +1,116 @@
+Tolerancia odchodov +-2min. VYSVETLIVKY: * zastávka na znamenie
+smer Širpo
+Odchody zo zastávky Sídlisko III
+Linka 17
+min. pásmo zastávka h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0' Sídlisko III 4
+5 12 32
+6 00
+7 00 28
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+19'
+Širpo 20'
+A po zastávku Dopravný podnik Platnosť od 1.10.2026
+smer Sídlisko III
+Odchody zo zastávky Širpo
+Linka 17
+min. pásmo zastávka h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+0' Širpo 4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14 01
+15
+16
+17
+18
+19
+20
+21
+22
+VYSVETLIVKY: * zastávka na znamenie
+Platnosť od 1.10.2026
+Tolerancia odchodov +-2min.
+1' *Družstevná
+2' *Strojnícka
+3' *Ľubochnianska
+5' *Dopravný podnik
+6' *Rázcestie Kúty
+8'
+Poliklinika 10'
+Levočská 12'
+Volgogradská 14'
+Nám. Kráľ. pokoja 15'
+VUKOV 16'
+Centrum 18'
+Prostějovská 19'
+Sídlisko III 20'
+*Duklianska
+1' Prostějovská
+2' Centrum
+4' VUKOV
+5' Nám. Kráľ. pokoja
+6' Volgogradská
+8' Levočská
+10' Poliklinika
+12' *Duklianska
+14' *Rázcestie Kúty
+15' *Dopravný podnik
+17' *Ľubochnianska
+18' *Strojnícka
+*Družstevná
+12
+00
+00
+01
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk
