@@ -102,7 +102,9 @@ main { max-width: 640px; margin: 0 auto; padding: .75rem; }
 .suggest button:hover, .suggest button.active { background: var(--soft); }
 .suggest .hint { font-size: .75rem; color: var(--muted); }
 
-.when { display: flex; gap: .4rem; margin: .6rem 0; }
+/* pri väčšom písme v telefóne (zväčšenie textu v systéme) sa nezmestí všetko do
+   riadka — dátum aj čas majú najmenšiu šírku podľa písma, „Teraz“ prejde nižšie */
+.when { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
 .direct-opt { display: flex; align-items: center; gap: .5rem; margin: -.15rem 0 .6rem; font-size: .95rem; cursor: pointer; width: fit-content; }
 .direct-opt input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--green); }
 .when input {
@@ -110,9 +112,11 @@ main { max-width: 640px; margin: 0 auto; padding: .75rem; }
   border: 1px solid var(--line); border-radius: 8px; background: var(--field);
   min-width: 0;
 }
-/* dátum potrebuje viac miesta ako čas (inak sa na úzkom displeji oreže rok) */
-.when #dateInput { flex: 1.9 1 0; padding-right: .3rem; }
-.when #timeInput { flex: 1 1 0; padding-right: .3rem; }
+/* dátum potrebuje viac miesta ako čas (inak sa na úzkom displeji oreže rok);
+   najmenšie šírky v em, aby sa „07. 12. 2026“ a „11:28“ nikdy neorezali */
+.when #dateInput { flex: 1.9 1 8.6em; min-width: 8.6em; padding-right: .3rem; }
+.when #timeInput { flex: 1 1 5.4em; min-width: 5.4em; padding-right: .3rem; }
+.when #nowBtn { flex: 0 0 auto; }
 .when input::-webkit-calendar-picker-indicator { margin-left: 2px; }
 .actions { display: flex; gap: .5rem; }
 button.primary {
