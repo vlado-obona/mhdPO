@@ -47,9 +47,23 @@ jobs:
           # odkazy na aktuality (news-*) z titulky a aktualit
           cat $OUT/index.html $OUT/aktuality.html | grep -oE 'news-[a-z0-9-]+\.html' | sort -u | head -15 > $OUT/news-odkazy.txt
           while read -r n; do c -o "$OUT/$n" "https://www.dpmp.sk/$n" && totxt "$OUT/$n"; done < $OUT/news-odkazy.txt
+          # prílohy aktualít (oznamy v PDF, nové LCP – napr. „subory/LCP“ pri CP od 13. 12. 2026)
+          mkdir -p $OUT/news-subory
+          cat $OUT/news-*.html 2>/dev/null | grep -oE "href=['\"]subory/[^'\"]+['\"]" | sed -E "s/^href=['\"]//; s/['\"]$//" \
+            | grep -vE '^subory/(kodex|organizacny-poriadok|stanovy)\.pdf$' | sort -u > $OUT/news-subory/odkazy.txt
+          cat $OUT/news-subory/odkazy.txt
+          while read -r path; do
+            name=$(basename "$path"); f="$OUT/news-subory/$name"
+            c -o "$f" -D "$f.headers" "https://www.dpmp.sk/$path" || continue
+            echo "== $path: $(file -b "$f")"; grep -iE '^(HTTP|content-type|content-disposition|location)' "$f.headers"
+            case "$(file -b --mime-type "$f")" in
+              application/pdf) pdftotext -layout "$f" "$f.layout.txt"; pdftotext -raw "$f" "$f.raw.txt"; pdfinfo "$f" > "$f.info.txt";;
+              text/html) sed 's/<[^>]*>/\n/g' "$f" | grep -v '^\s*$' | head -200 > "$f.txt"; grep -oE "href=['\"][^'\"]+['\"]" "$f" | head -100 >> "$f.txt";;
+            esac
+          done < $OUT/news-subory/odkazy.txt
           {
             echo "stiahnute: $(date -u +%FT%TZ)"
-            (cd $OUT && sha256sum *.pdf linky/*.pdf)
+            (cd $OUT && sha256sum *.pdf linky/*.pdf; find news-subory -type f ! -name '*.txt' ! -name '*.headers' -exec sha256sum {} +)
           } > $OUT/SOURCE.txt
           cat $OUT/SOURCE.txt
           echo "===== porovnanie s ulozenym LCP"
