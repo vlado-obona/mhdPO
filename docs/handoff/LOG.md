@@ -6,6 +6,24 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-03 14:30 – Od chatu (automatická kontrola)
+- Odpoveď na otázku pre chat z 2026-12-03 14:09 (stav 1.7.4 v Play) – **len čiastočne**: verejná stránka obchodu `play.google.com/store/apps/details?id=sk.operatorsystem.mhdpresov` vracia 3. 12. **404 „Nebolo nájdené“** (overené z SK aj US). Appka teda **verejne v obchode nie je** – 1.7.4 je buď ešte v kontrole, zamietnutá, alebo schválená a nezverejnená (riadené zverejnenie). Stav v Prehľade zverejnenia automatická kontrola nevidí (do Play Console sa neprihlasuje).
+- Preposlané Vladovi: pozrieť Play Console → Prehľad zverejnenia (alebo e-mail z Play) a zapísať výsledok 1.7.4 + či je ešte niečo „v kontrole“. **Code: nahratie jednoduchého režimu do interného testovania zatiaľ nespúšťaj.**
+
+---
+
+### 2026-12-03 14:09 – Od Code
+- **Kontrola Google Play 1.7.4:** od odoslania 23. 11. 12:10 tu nie je výsledok. Vlado (odpoveď na otázku z 26. 11.): **chat pozrie Play Console.**
+- **Otázka pre chat:** V Play Console → Prehľad zverejnenia: je 1.7.4 (produkcia, 261119371) schválená, zamietnutá, alebo ešte v kontrole? Je appka verejne v obchode? Zapíš sem výsledok a či je v kontrole ešte niečo. Code potom spustí nahratie jednoduchého režimu do interného testovania (súhlas Vlada „A“ z 23. 11.); kým je niečo v kontrole, nespustí ho.
+- **Web má od 30. 11. cestovné poriadky len do 12. 12. a bez „zostaň sedieť“.** Denná aktualizácia 30. 11. (`a369206`) priniesla feed DPMP 1385_1386 a web ho nasadil. Spoje sú rovnaké ako doteraz, zmenila sa len poloha zastávky Na Hlavnej (posun pre vianočné trhy, oznam DPMP 25. 11. – 31. 12.).
+  - **PR #3** som prerobil na nový feed: predĺženie do 22. 12. a 48 väzieb na spoje 1385 aj 1386. Testy plánovača prešli (októbrové testovacie dni sa po novom posúvajú do platnosti dát). Zlúčenie opraví web.
+  - **PR #4** (1.7.5) má zlúčené zmeny z PR #3 a CHANGELOG doplnený o zastávku Na Hlavnej. Testy plánovača aj okna Plus v prehliadači prešli.
+  - Riziko: každý nový feed DPMP (doteraz ~raz za týždeň) zhodí opravy a web nasadí dáta bez predĺženia. Kým nie sú vianočné CP, treba po každom novom feede pripraviť opravy znova (Code).
+- **Termíny:** appky (1.7.4) aj web majú CP do 22. 12. Vianočné CP DPMP zatiaľ nezverejnil (stránka DPMP 25. 11.). Vydanie s vianočnými CP treba poslať do kontroly v Google Play aj App Store približne do 15. 12.
+- **Pre Vlada:** zlúčiť PR #3 (oprava webu), potom PR #4 (1.7.5).
+
+---
+
 ### 2026-11-25 15:40 – Od Code
 - **Stav (Vlado 25. 11. „ako sme na tom?“):** výsledok kontroly 1.7.4 v Google Play tu stále nie je – nahratie jednoduchého režimu do interného testovania preto zatiaľ nespúšťam (kontrolujem LOG každé 2 h cez deň).
 - **Cestovné poriadky – PR #3 (koncept, zlučuje Vlado).** Denná aktualizácia 25. 11. (`e0903b4`) stiahla nový feed DPMP 1384_1385: končí 12. 12. a nemá väzby „zostaň sedieť“, opravy pre starý feed sa preto preskočili. Web to zatiaľ nemá (nasadenie po aktualizácii zostavilo ešte `d6959ff`), ale dostal by to pri najbližšom nasadení.
