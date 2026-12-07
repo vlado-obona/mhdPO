@@ -250,7 +250,7 @@ Cestovné lístky – cenník
 
 JCL a eCL – predajné miesta
 
-eCL – bezkontaktná platba vo vozidlách MHD
+eCL - elektronický CL vo vozidlách MHD.
 
 eCL – daňový doklad a výpis jázd
 
@@ -452,7 +452,7 @@ Cestovné lístky – cenník
 
 JCL a eCL – predajné miesta
 
-eCL – bezkontaktná platba vo vozidlách MHD
+eCL - elektronický CL vo vozidlách MHD.
 
 eCL – daňový doklad a výpis jázd
 
@@ -596,23 +596,6 @@ Kontakt
 
 
 
- 
-
-
- 
- 
- 
-
-
-
- 
-
- 
- 
-
- 
-
- 
  
 
 
@@ -1034,8 +1017,16 @@ Aktuálne informácie
 
 
 
-25. 11. 2026
-Mimoriadne obojsmerne neprejazdná Solivarská ulica pre linky 1 a 46.
+5. 12. 2026
+Zmeny cestovných poriadkov od 13. decembra 2026!
+
+
+
+
+
+
+5. 12. 2026
+Linkové cestovné poriadky platné od 13.12.2026.
 
 
 
@@ -1043,7 +1034,7 @@ Mimoriadne obojsmerne neprejazdná Solivarská ulica pre linky 1 a 46.
 
 
 17. 11. 2026
-Posun zastávky Na Hlavnej Na Hlavnej (smer Železničná stanica) od 25.11.-31.12.2026
+Posun zastávky Na Hlavnej (smer Železničná stanica) od 25.11.-31.12.2026
 
 
 
@@ -1052,22 +1043,6 @@ Posun zastávky Na Hlavnej Na Hlavnej (smer Železničná stanica) od 25.11.-31.
 
 24. 9. 2026
 Zmeny v cestovných poriadkoch 23 spojov MHD – od 1. októbra 2026!
-
-
-
-
-
-
-30. 8. 2026
-Neobsluhovaná zastávka Ihrisko od 1.9.2026
-
-
-
-
-
-
-8. 10. 2025
-Uzavretý most Jána Pavla II. od 13.10.2025
 
 
 
@@ -1216,6 +1191,40 @@ Všetky správy
 
 
  
+
+
+
+
+Dočasne znížené ceny cestovných lístkov na MHD končia 30.11.2026. Automaty budú v pondelok postupne mimo prevádzky
+
+Možnosť zakúpiť si cestovné lístky na prešovskú MHD za dočasne znížené ceny sa končí. Posledný deň, počas ktorého budú zľavy v platnosti bude 30. november 2026. Od utorka 1. decembra budú platiť pôvodné ceny cestovných lístkov. Cestujúci, ktorí plánujú cestovať 30.11. si môžu zakúpiť lístok v predstihu
+
+
+
+ čítať viac 
+
+
+
+
+
+
+
+
+
+
+Jazdu vo Vianočnom buse si vyskúša aj Mikuláš. Stretnúť ho môžete 6. decembra
+
+Dopravný podnik mesta Prešov aj tento rok pozýva malých aj veľkých cestujúcich na Mikulášske jazdy. V nedeľu 6.12.2026 vyrazí Mikuláš s anjelom a čertom do ulíc mesta vo sviatočne vyzdobenom trolejbuse. Tento rok ich cestujúci stretnú na vybraných pravidelných spojoch liniek č. 4 a 8.
+
+
+
+ čítať viac 
+
+
+
+
+
+
 
 
 
@@ -1512,40 +1521,6 @@ Dopravný podnik mesta Prešov pripravil interaktívnu súťaž „Veľkonočná
 DPMP zrealizoval veľkonočnú výtvarnú súťaž
 
 Dopravný podnik mesta Prešov pripravil veľkonočnú súťaž s názvom „Namaľuj si svoju jazdu“, ktorá trvala od 10. 3. do 20. 3. 2026. Súťaž bola určená pre deti, ktorých úlohou bolo nakresliť alebo namaľovať, ako si predstavovali veľkonočné tradície v spojení s mestskou hromadnou
-
-
-
- čítať viac 
-
-
-
-
-
-
-
-
-
-
-Do flotily DPMP pribudlo 5 mestských autobusov MAN
-
-Dopravný podnik mesta Prešov rozširuje svoj vozový park. Od spoločnosti MAN Truck & Bus Slovakia s.r.o. si prenajal 5 nízkopodlažných autobusov, ktoré sa už nachádzajú v depe. Aktuálne prebieha proces informačno-tarifného dovybavenia týchto vozidiel, pričom prvý z pätice autobusov bude 7.3.2026 zaradený do ostrej prevádzky.
-
-
-
- čítať viac 
-
-
-
-
-
-
-
-
-
-
-Voňavé jazdy s karafiátmi v MHD spríjemnili dámam cestovanie počas MDŽ
-
-Dopravný podnik mesta Prešov pripravil pri príležitosti Medzinárodného dňa žien voňavé prekvapenie pre dámy. V nedeľu 8. 3. 2026 mohli cestujúci na vybraných linkách MHD stretnúť džentlmena vo fraku, ktorý ženám rozdával karafiáty.
 
 
 
