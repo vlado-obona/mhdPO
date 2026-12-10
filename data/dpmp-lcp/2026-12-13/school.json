@@ -413,56 +413,56 @@
   "col": 0,
   "stops": [
    {
-    "time": "7:09",
+    "time": "7:08",
     "name": "Sibírska",
     "platform": 2,
     "request": false,
     "top": 93.3
    },
    {
-    "time": "7:13",
+    "time": "7:12",
     "name": "Karpatská",
     "platform": 1,
     "request": false,
     "top": 103.6
    },
    {
-    "time": "7:14",
+    "time": "7:13",
     "name": "Jurkovičova",
     "platform": 1,
     "request": false,
     "top": 113.9
    },
    {
-    "time": "7:17",
+    "time": "7:16",
     "name": "L. Novomeského",
     "platform": 2,
     "request": false,
     "top": 124.3
    },
    {
-    "time": "7:21",
+    "time": "7:19",
     "name": "Bohúňova",
     "platform": 1,
     "request": false,
     "top": 134.6
    },
    {
-    "time": "7:24",
+    "time": "7:22",
     "name": "Solivarská",
     "platform": 1,
     "request": false,
     "top": 144.9
    },
    {
-    "time": "7:27",
+    "time": "7:25",
     "name": "Lomnická",
     "platform": 2,
     "request": false,
     "top": 155.2
    },
    {
-    "time": "7:28",
+    "time": "7:27",
     "name": "Švábska",
     "platform": 2,
     "request": false,
@@ -476,95 +476,67 @@
     "top": 175.9
    },
    {
-    "time": "7:31",
-    "name": "Košická",
+    "time": "7:34",
+    "name": "Pod Kam. baňou",
     "platform": 1,
     "request": false,
     "top": 186.2
    },
    {
-    "time": "7:34",
-    "name": "Železničná stanica",
+    "time": "7:35",
+    "name": "Zimný štadión",
     "platform": 1,
     "request": false,
     "top": 196.5
    },
    {
-    "time": "7:37",
-    "name": "Škultétyho",
+    "time": "7:36",
+    "name": "Pod Kalváriou",
     "platform": 1,
     "request": false,
     "top": 206.8
    },
    {
-    "time": "7:38",
-    "name": "Mestská hala",
+    "time": "7:37",
+    "name": "Ostrovček",
     "platform": 1,
     "request": false,
     "top": 217.1
    },
    {
     "time": "7:39",
-    "name": "Pod Kam. baňou",
+    "name": "Obrancov mieru",
     "platform": 1,
     "request": false,
     "top": 227.5
    },
    {
-    "time": "7:40",
-    "name": "Zimný štadión",
+    "time": "7:42",
+    "name": "Volgogradská",
     "platform": 1,
     "request": false,
     "top": 237.8
    },
    {
-    "time": "7:41",
-    "name": "Pod Kalváriou",
+    "time": "7:43",
+    "name": "Nám. Kr. pokoja",
     "platform": 1,
     "request": false,
     "top": 248.1
    },
    {
-    "time": "7:42",
-    "name": "Ostrovček",
+    "time": "7:44",
+    "name": "VUKOV",
     "platform": 1,
     "request": false,
     "top": 258.4
    },
    {
-    "time": "7:44",
-    "name": "Obrancov mieru",
-    "platform": 1,
-    "request": false,
-    "top": 268.7
-   },
-   {
-    "time": "7:47",
-    "name": "Volgogradská",
-    "platform": 1,
-    "request": false,
-    "top": 279.1
-   },
-   {
-    "time": "7:48",
-    "name": "Nám. Kr. pokoja",
-    "platform": 1,
-    "request": false,
-    "top": 289.4
-   },
-   {
-    "time": "7:49",
-    "name": "VUKOV",
-    "platform": 1,
-    "request": false,
-    "top": 299.7
-   },
-   {
-    "time": "7:51",
+    "time": "7:46",
     "name": "ZŠ Prostějovská",
     "platform": 1,
     "request": false,
-    "top": 310.0
+    "top": 268.7
    }
   ],
   "notes": [
@@ -768,7 +740,8 @@
   ],
   "notes": [
    "spojov popoludní",
-   "do Malého Šariša"
+   "do Malého Šariša",
+   "P."
   ]
  },
  {
@@ -1150,7 +1123,8 @@
    "Šebastovej",
    "Šebastovej",
    "ZŠ Čsl. armáry",
-   "opačným smerom je cestujúci"
+   "opačným smerom je cestujúci",
+   "od 19.12.2026) sa ruší"
   ]
  },
  {
@@ -1301,9 +1275,7 @@
     "top": 423.5
    }
   ],
-  "notes": [
-   ","
-  ]
+  "notes": []
  },
  {
   "letter": "J",
@@ -1452,6 +1424,90 @@
   ]
  },
  {
+  "letter": "R",
+  "col": 0,
+  "stops": [
+   {
+    "time": "7:38",
+    "name": "Čierny most",
+    "platform": 2,
+    "request": false,
+    "top": 310.0
+   },
+   {
+    "time": "7:40",
+    "name": "Železničná stanica",
+    "platform": 2,
+    "request": false,
+    "top": 320.3
+   },
+   {
+    "time": "7:41",
+    "name": "Nový solivar",
+    "platform": 2,
+    "request": false,
+    "top": 330.7
+   },
+   {
+    "time": "7:43",
+    "name": "Jilemnického",
+    "platform": 2,
+    "request": false,
+    "top": 341.0
+   },
+   {
+    "time": "7:46",
+    "name": "Pod Kam. Baňou",
+    "platform": 1,
+    "request": false,
+    "top": 351.3
+   },
+   {
+    "time": "7:47",
+    "name": "Zimný štadión",
+    "platform": 1,
+    "request": false,
+    "top": 361.6
+   },
+   {
+    "time": "7:48",
+    "name": "Pod Kalváriou",
+    "platform": 1,
+    "request": false,
+    "top": 371.9
+   },
+   {
+    "time": "7:49",
+    "name": "Ostrovček",
+    "platform": 1,
+    "request": false,
+    "top": 382.3
+   },
+   {
+    "time": "7:51",
+    "name": "Malá stanica",
+    "platform": 2,
+    "request": false,
+    "top": 392.6
+   },
+   {
+    "time": "7:52",
+    "name": "Kúpeľná",
+    "platform": 2,
+    "request": false,
+    "top": 402.9
+   },
+   {
+    "time": "7:54",
+    "name": "Grešova",
+    "platform": 1,
+    "request": false,
+    "top": 413.2
+   }
+  ],
+  "notes": []
+ },
+ {
   "letter": "S",
   "col": 0,
   "stops": [
@@ -1521,6 +1577,7 @@
    "7:15 prívoz z Kanaša",
    "7:33 prívoz z Malého Šariša",
    "do II. tarifného pásma alebo",
+   "na ulici Jána Pavla II. (predpoklad",
    "Prešov, akciová spoločnosť"
   ]
  },

@@ -38,7 +38,10 @@ const VALID_FROM = '20261213';
 const VALID_TO_ARG = arg('--valid-to', null);
 const HOLIDAYS = arg('--holidays', existsSync(join(HERE, 'holidays.json')) ? join(HERE, 'holidays.json') : null);
 const HOL = HOLIDAYS ? JSON.parse(readFileSync(HOLIDAYS, 'utf8')) : null;
-const BRIDGE = arg('--bridge', 'closed');
+// --bridge pdf (predvolené od LCP aktualizovaného 10. 12. 2026): linky 27, 43 aj školské spoje P, R podľa
+// nového PDF (DPMP doň vložil CP 27/43 s obchádzkou a spoje P#, R# „do obnovenia dopravy po moste“);
+// --bridge closed = stav pred 10. 12. (27/43 zo starého LCP, P/R kópia GTFS)
+const BRIDGE = arg('--bridge', 'pdf');
 const VALID_TO = VALID_TO_ARG || HOL?.validTo || '20270131';
 
 const G = loadGtfs(join(ROOT, 'data/gtfs-presov'));
@@ -846,7 +849,7 @@ const patch = {
     'Služby: dpmp1312_PD = pracovný deň-školský, dpmp1312_PR = pracovný deň-prázdniny, dpmp1312_SN = sobota, nedeľa, sviatok (jeden stĺpec PDF).',
     `Kalendár ${VALID_FROM}–${VALID_TO}; dni pracovného pokoja (služba SN): ${hol.publicHolidays.join(', ') || 'NEZADANÉ'}; pracovné dni školských prázdnin (PR): ${hol.schoolHolidays.map(([a, z]) => a + '–' + z).join(', ')}.`,
     ...(HOL ? [`Zdroje kalendára: ${Object.values(HOL.sources).join(' | ')}`] : []),
-    `Linky 27, 43, spoje P, R: ${BRIDGE === 'closed' ? 'starý CP (most na Ul. Jána Pavla II. zatiaľ zatvorený)' : 'nový CP'}.`,
+    `Linky 27, 43, spoje P, R: ${BRIDGE === 'closed' ? 'starý CP (most na Ul. Jána Pavla II. zatiaľ zatvorený)' : BRIDGE === 'pdf' ? 'podľa LCP aktualizovaného 10. 12. 2026 (27/43 s obchádzkou cez Budovateľskú, platnosť strán 13.10.2025; P#, R# do obnovenia dopravy po moste – „predpoklad od 19.12.2026“, potom sa R ruší a P mení – nové CP pre ten stav PDF neobsahuje)' : 'nový CP (po obnovení mosta)'}.`,
     'Časy podľa PDF (odchod + posun); PDF uvádza „Kratší čas jazdy cca. o X % do 6:00, po 19:00 a cez víkend“ — skutočné časy na trase môžu byť skoršie.',
   ],
   calendar: { addDates },
