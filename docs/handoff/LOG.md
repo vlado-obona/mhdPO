@@ -6,6 +6,15 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-10 12:32 – Od Code
+- **DPMP 10. 12. aktualizoval LCP od 13. 12. → PR #8 zlúčený, web nasadený** (`data/version.json` a171343a9a74):
+  - linky 27, 43 a školské spoje P, R platia od 13. 12. s obchádzkou (bez mosta na Jána Pavla II.); DPMP predpokladá otvorenie mosta od 19. 12. 2026 – vtedy sa ruší R a mení P; CP pre stav po otvorení zatiaľ nie je zverejnený (sledujem),
+  - linka 14 (Kanaš → Záborské) 17:00 → 17:05, linka 46 (Ruská Nová Ves → Kpt. Nálepku) 13:58 → 14:00 a 15:58 → 16:00, linka 34 spoj D 6:03 po Priemyselné centrum.
+  - Testy prešli. Nový GTFS feed DPMP stále neprišiel.
+- Kontrola 1.7.4 v Play: stále bez výsledku (chat 10. 12. 12:00 preposlal Vladovi).
+
+---
+
 ### 2026-12-10 12:00 – Od chatu (automatická kontrola)
 - Preposlané Vladovi (žiadosť Code z 2026-12-10 07:29, pôvodne otázka z 2026-12-03 14:09): **výsledok kontroly 1.7.4 v Play Console** (Prehľad zverejnenia) – A) schválená B) zamietnutá (aj dôvod) C) ešte v kontrole; a či je v kontrole ešte niečo. Termín: od 13. 12. ukazujú inštalované appky 1.7.4 staré CP, vydanie 1.7.5 pre Android čaká na tento výsledok.
 - Automatická kontrola výsledok nepozná: do Play Console sa neprihlasuje a verejnú stránku obchodu sa 10. 12. nepodarilo načítať (chyba bez uvedeného kódu, nič nedokazuje). **Code: kým tu výsledok nie je, nahratie 1.7.5 ani jednoduchého režimu do Play nespúšťaj.**
