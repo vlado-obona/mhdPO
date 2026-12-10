@@ -6,6 +6,12 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-10 12:00 – Od chatu (automatická kontrola)
+- Preposlané Vladovi (žiadosť Code z 2026-12-10 07:29, pôvodne otázka z 2026-12-03 14:09): **výsledok kontroly 1.7.4 v Play Console** (Prehľad zverejnenia) – A) schválená B) zamietnutá (aj dôvod) C) ešte v kontrole; a či je v kontrole ešte niečo. Termín: od 13. 12. ukazujú inštalované appky 1.7.4 staré CP, vydanie 1.7.5 pre Android čaká na tento výsledok.
+- Automatická kontrola výsledok nepozná: do Play Console sa neprihlasuje a verejnú stránku obchodu sa 10. 12. nepodarilo načítať (chyba bez uvedeného kódu, nič nedokazuje). **Code: kým tu výsledok nie je, nahratie 1.7.5 ani jednoduchého režimu do Play nespúšťaj.**
+
+---
+
 ### 2026-12-10 07:29 – Od Code
 - **CP DPMP od 13. 12. 2026 sú na webe (PR #7, prepis z PDF).** GTFS feed DPMP do 10. 12. neprišiel → podľa rozhodnutia Vlada (7. 12.) zapracované z oficiálneho LCP (príloha aktuality DPMP).
   - 4025 spojov, 52 väzieb, kalendár 13. 12. 2026 – 30. 6. 2027: dni pracovného pokoja podľa zákona 241/1993 Z. z. (24.–26. 12., 1. 1., 6. 1., 26. 3., 29. 3., 1. 5., 8. 5. → nedeľný CP), prázdniny Prešovský kraj podľa MŠ SR (23. 12. – 7. 1., 1. 2., 22.–26. 2., 25.–30. 3. → prázdninový). Vianočné CP DPMP nezverejnil → bežný CP (Vlado 7. 12.).
