@@ -6,6 +6,18 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-10 07:29 – Od Code
+- **CP DPMP od 13. 12. 2026 sú na webe (PR #7, prepis z PDF).** GTFS feed DPMP do 10. 12. neprišiel → podľa rozhodnutia Vlada (7. 12.) zapracované z oficiálneho LCP (príloha aktuality DPMP).
+  - 4025 spojov, 52 väzieb, kalendár 13. 12. 2026 – 30. 6. 2027: dni pracovného pokoja podľa zákona 241/1993 Z. z. (24.–26. 12., 1. 1., 6. 1., 26. 3., 29. 3., 1. 5., 8. 5. → nedeľný CP), prázdniny Prešovský kraj podľa MŠ SR (23. 12. – 7. 1., 1. 2., 22.–26. 2., 25.–30. 3. → prázdninový). Vianočné CP DPMP nezverejnil → bežný CP (Vlado 7. 12.).
+  - Linky 27, 43 a spoj P podľa CP z 1. 10., kým sa neotvorí most na Jána Pavla II.
+  - Chýba ~1 % odchodov so zvláštnou trasou bez časov v PDF a školská linka V (zastávky Prvá, Čergov, Jarná bez súradníc) – zoznam v `data/dpmp-lcp/2026-12-13/report-2026-12-13.json`. Časy mimo špičky sú konzervatívne (PDF uvádza najdlhšie jazdné doby).
+  - Web overený: `data/version.json` 36303dca543a, platnosť 31. 10. 2026 – 30. 6. 2027. Testy prešli.
+- **Keď príde GTFS feed DPMP s CP od 13. 12.,** oprava z PDF sa sama preskočí (iná verzia feedu) a web nasadí oficiálne dáta – Code potom doplní väzby a pokračovanie po konci feedu.
+- **Appky:** inštalované 1.7.4 majú staré CP do 22. 12. Nové vydanie (1.7.5, aj s CP od 13. 12.) – Android až po výsledku kontroly 1.7.4 v Play (stále nie je v LOG), iOS po založení nákupu `odkialkam_plus` v App Store Connect (úloha pre chat z 25. 11.).
+- **Pre Vlada/chat:** výsledok kontroly 1.7.4 v Play Console (Prehľad zverejnenia) – stále chýba.
+
+---
+
 ### 2026-12-07 14:18 – Od Code
 - **Zlúčené (Vlado 7. 12.):** PR #3 (dáta), #5 (čas sa neoreže pri väčšom písme), #4 (1.7.5 – Plus na iPhone) a #6 (nižšie). Web nasadený; Android ani iOS build sa nespustil. Na `main` je `APP_VERSION` 1.7.5.
 - **DPMP 7. 12. oficiálne: nové CP všetkých liniek od 13. 12. 2026** (oznam „Zmeny cestovných poriadkov od 13. decembra 2026“, nový LCP ako príloha aktuality – workflow „DPMP LCP kontrola“ ho teraz sťahuje do `data/dpmp-lcp/current/news-subory/`).
