@@ -3,9 +3,7 @@ Bardejovská 7 051/7470 211
 080 06 Ľubotice dpmpo
 LINKOVÉ
 CESTOVNÉ PORIADKY
-Platné od 13.12.2026.*
-* Cestovné poriadky liniek 27, 43, P platia až dňom
-obnovenia dopravy po moste na ulici Jána Pavla II.Trojica 2
+Platné od 13.12.2026.Trojica 2
 *Duklianska 1
 *Rázcestie Kúty 2
 *Dopravný podnik 2
@@ -1572,7 +1570,7 @@ nedeľa,sv.
 14 06 15JS 36R 05A 15JC 36 10A 10JC
 15 36 36 55
 16 55LC 55LC
-17 00A 00A
+17 05A 05A
 18 05LC 10A 05LC 10A 10A 10JC
 19 55 55 55
 20
@@ -2933,135 +2931,133 @@ Veľká pošta 2
 Platnosť od 13.12.2026
 Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7470211 - www.dpmp.sk
 min. pásmo zastávka nástup.
-min. pásmo zastávka nástup.B po zastávku Veľká pošta; C zo zastávky Veľká pošta; Na linke premáva midibus.
+min. pásmo zastávka nástup.D zo zastávky Duklianska; E zo zastávky Veľká pošta; V po Veľkú poštu
+Tolerancia odchodov +-2min. VYSVETLIVKY: * zastávka na znamenie; A po DJZ; B zo zast. DJZ
 smer Hviezdna
 Odchody zo zastávky Terchovská
 Linka 27
-h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+min. pásmo zastávka h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
 4
 5 00
 6 00
 7 00
-8 00
-9 10
-10 10
-11 10
-12 10
-13 10
-14 10
-15 10
-16 10
-17 10
-18 10
-19 11
-20 13A
+8 05A 20B
+9 05
+10 05A 20B
+11 05
+12 05
+13 05
+14 05
+15 05
+16 05
+17 05
+18 05A 20B
+19 05
+20 07A
 21
 22
-A po DJZ, ďalej ako linka 11; Z zo zastávky Za Kalváriou (Slávičia +4´); Na linke premáva midibus.
+Z zo zastávky Za Kalváriou (Slávičia +4´) Na linke premáva midibus. Platnosť od 13.10.2025
 smer Terchovská
 Odchody zo zastávky Hviezdna
 Linka 27
-h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
+min. pásmo zastávka h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
 4
-5 19
-6 20
-7 20
-8 20B 56C
-9 30
-10 30
-11 30
-12 30
-13 30
-14 30
-15 30
-16 30
-17 30
-18 30
-19 30
+5 23
+6 23
+7 24V 35D
+8 28
+9 28V 46E
+10 28
+11 28
+12 28
+13 28
+14 28
+15 28
+16 28
+17 28V 46E
+18 28
+19 28
 20
 21
 22
 1
+VYSVETLIVKY: * zastávka na znamenie; Na linke premáva midibus.
+Platnosť od 13.10.2025
+Tolerancia odchodov +-2min.
 00
 00
-00
-00
-10
-10
-10
-10
-10
-10
-10
-10
-10
-10
-11
-13A
-05Z
-05Z
-05Z
-05Z
-05Z
-05Z
-05Z
-19
-20
-20
-20B 56C
-30
-30
-30
-30
-30
-30
-30
-30
-30
-30
-30
+02
+05
+05
+05A 20B
+05
+05
+05
+05
+05
+05
+05
+05A 20B
+05
+07A
+06Z
+06Z
+06Z
+06Z
+06Z
+06Z
+06Z
+23
+23
 25
-25
-25
-25
-25
-25
-25
-1' *Vodárenská 1
-2' *Dilongova 1
-4' *Vajanského 1
-7' Trojica 2
-9' Na Hlavnej 2
-11' Veľká pošta 2
-14' Škultétyho 1
-15' *Mestská hala 1
-16' *Pod Kam. baňou 1
-18' *Slávičia 2
-19' *Ku Brezinám 2
-20' *Súľovská 2
-21' Terchovská 2
-1' *Súľovská 1
-2' *Ku Brezinám 1
-3' *Slávičia 1
-5' *Pod Kam. baňou 2
-7' *Mestská hala 2
-12'
-13'
-Čierny most 1
-15'
-Divadlo Jonáša Záb.1
-17'
-Na Hlavnej 1
-18'
-Trojica 1
-19'
-*Duklianska 2
-20'
-*Šafárikova, cintorín2
-*Vodárenská 2
-Hviezdna 2
-0' Terchovská 1
-0' Hviezdna 1 1
+28
+28V 46E
+28
+28
+28
+28
+28
+28
+28
+28V 46E
+28
+28
+30
+30
+30
+30
+30
+30
+30
+1' *Vodárenská
+2' *Dilongova
+4' *Vajanského
+7' Trojica
+9' Na Hlavnej
+11' Veľká pošta
+14' *Štúrova
+15' *Priemyselné centrum
+19' *Pod Kamen. baňou
+21' *Slávičia
+22' *Ku Brezinám
+23' *Súľovská
+24' Terchovská
+1' *Súľovská
+2' *Ku Brezinám
+3' *Slávičia
+5' *Pod Kamen. baňou
+8' Budovateľská
+11' *Štúrova
+13' Čierny most
+15' Divadlo J.Záborského
+16' Na Hlavnej
+18' Trojica
+20' *Duklianska
+21' *Šafárikova - cintorín
+22' *Vodárenská
+23' Hviezdna
+0' Terchovská
+0' Hviezdna 1
 1
 1
 1
@@ -3088,15 +3084,14 @@ Hviezdna 2
 1
 1
 1
-5' *Duklianska 1 1
-8' Škultétyho 2 1
-10' 1
-12' Čierny most 2
-Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7470211 - www.dpmp.sk
-min. pásmo zastávka nástup.
-VYSVETLIVKY: * na znamenie; Kratší čas jazdy cca. o 5% do 6:00, po 19:00 a cez víkend. Platnosť od 13.12.2026
-min. pásmo zastávka nástup.
-VYSVETLIVKY: * na znamenie; Kratší čas jazdy cca. o 5% do 6:00, po 19:00 a cez víkend. Platnosť od 13.12.2026smer Ľubotice
+1
+1
+5' *Duklianska 1
+9' *Pekárne 1
+10' *Priemyselné centrum 1
+12' Čierny most
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk
+16' *Pekárne 1smer Ľubotice
 Odchody zo zastávky Delňa
 Linka 28
 h.
@@ -3674,7 +3669,7 @@ VYSVETLIVKY: * zastávka na znamenie Platnosť od 13.12.2026
 1
 Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7470211 - www.dpmp.sk
 min. pásmo zastávka nástup.
-min. pásmo zastávka nástup.D po Škultétyho, ďalej ako 43; C cez Clementisovu, vynechá Levočskú (-1´); H-zo Sibírskej 8´skôr
+min. pásmo zastávka nástup.D po Priem. cen., ďalej ako 43; C cez Clementisovu, vynechá Levočskú (-1´); H-zo Sibírskej 8´skôr
 Platnosť od 13.12.2026 VYSVETLIVKY: * zastávka na znamenie
 smer Pod Šalgovíkom
 Odchody zo zastávky Sídlisko III
@@ -4702,13 +4697,13 @@ Platnosť od 13.12.2026
 min. pásmo zastávka nástup.
 min. pásmo zastávka nástup.VYSVETLIVKY:
 * zastávka na znamenie
-B zo zast. Škultétyho
-po zast. F. nemocnica,
+B po zast. F.nemocnica,
 ďalej ako linka 12 smer
 Sibírska
-smer Nemocnica - Kpt. Nálepku
+smer Nemocnica
 Odchody zo zastávky Železničná stanica
 Linka 43
+min. pásmo zastávka
 h.
 4
 5
@@ -4732,38 +4727,38 @@ h.
 školský prázdniny
 sobota,
 nedeľa,sviatok
-17 17
-20B 20B
-14 14
+16 16
+16B 16B
+12 12
 pracovný deň
-Platnosť od 13.12.2026
-0' Železničná stanica 1 1
-24' *Mičurinova 2 1
-25' Sabinovská, fut. aréna 21
-28' *Duklianska 2 1
-29' *Šafárikova, cintorín 2 1
-30' Detská nemocnica 2 1
-31' Fakultná nemocnica 2 1
-34' *Kpt. Nálepku 1 1
-3' Škultétyho 1
-4' *Mestská hala 1
-5' *Pod Kamennou baňou 1
-6' *Zimný štadión 1
-7' *Pod Kalváriou 1
-8' *SOŠ lesnícka 1
-9' *Kollárova 1
-10' *Sázavského 1
-11' *Odborárska 1
-12' *M. Čulena 1
-14' Volgogradská 1
-15' Nám. Kráľ. pokoja 1
-16' VUKOV 1
-18' Centrum 1
-19' Prostějovská 1
-20' Bajkalská 1
-21' *Veterinár. nemocnica 1
-22' *Rázc. Šidlovec 2
-23' *Pod Skalkou 2
+Tolerancia odchodov +-2min. Platnosť od 13.10.2025
+0' Železničná stanica 1
+26' *Mičurinova 1
+27' Sabinovská, futbal aréna 1
+30' *Duklianska 1
+31' *Šafárikova, cintorín 1
+32' Detská nemocnica 1
+33' Fakultná nemocnica 1
+36' *Kpt.Nálepku 1
+2' *Štúrova
+3' *Priemyselné centrum
+7' *Pod Kamennou baňou
+8' *Zimný štadión
+9' *Pod Kalváriou
+10' *SOŠ lesnícka
+11' *Kollárova
+12' *Sázavského
+13' *Odborárska
+14' *Marka Čulena
+16' Volgogradská
+17' Námestie Kráľovnej pokoja
+18' VUKOV
+20' Centrum
+21' Prostějovská
+22' Bajkalská
+23' *Veterinárna nemocnica
+24' *Rázcestie Šidlovec
+25' *Pod Skalkou
 1
 1
 1
@@ -4783,8 +4778,8 @@ Platnosť od 13.12.2026
 1
 1
 1
-Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7470211 - www.dpmp.sk
-min. pásmo zastávka nástup.VYSVETLIVKY:
+Dopravný podnik mesta Prešov, a.s., Bardejovská 7, Ľubotice - tel.: 051 7764201 - www.dpmp.sk
+4' *Pekárne 1VYSVETLIVKY:
 * zastávka na znamenie
 A neobsluhuje zastávku Eperia (jazdný čas -2 min.)
 smer Dulova Ves
@@ -5077,10 +5072,10 @@ h. pracovný deň-školský pracovný deň-prázdniny sobota,nedeľa,sviatok
 10 54D
 11 00F
 12 54D
-13 00 58A
-14 54D
-15 00F 58A
-16 54D
+13 00
+14 00A 54D
+15 00F
+16 00A 54D
 17 00
 18 50F 54D
 19
@@ -5583,40 +5578,40 @@ min. pásmo zastávka nástup.
 min. pásmo zastávka nástup.čas zastávka nástupisko čas zastávka nástupisko čas zastávka nástupisko čas zastávka nástupisko čas zastávka nástupisko čas zastávka nástupisko čas čas zastávka nástupisko
 6:59 Za Kalváriou 1 7:07 Nám.J.Kolarčíka*2 7:02 Teriakovce 1 7:10 Záborské 1 13:39 Karpatská 1 - 13:56 Veľká pošta 2
 7:00 Hôrka * 1 7:08 Červený mostík *2 7:03 OcÚ Teriakovce *1 7:11 Záborské, stred * 1 13:40 Jurkovičova 1 - 13:57 Čierny most 2
-7:01 Záhradkár.osada*1 7:10 Gribľovec * 2 7:04 Na Kruhu * 1 7:09 Sibírska 2 7:12 Záborské, rázc. * 3 13:43 L. Novomeského 2 - 13:59 Železničná stanica2
-7:02 Horárska * 1 7:11 Za traťou * 2 7:05 Priečne * 1 7:13 Karpatská 1 7:15 Logistické centr.*1 13:44 Vansovej 2 - 14:02 Škára * 2
-7:03 Slávičia * 1 7:12 Išľa * 2 7:08 Soľnobanská * 1 7:14 Jurkovičova 1 7:19 Chalupkova * 1 13:45 Pod Šalgovíkom 2 13:04 14:04 Solivarská * 2
-7:13 Fintická * 2 7:09 Múzeum Solivar *1 7:17 L. Novomeského 2 7:20 Švábska 1 13:49 Kysucká * 2 13:05 14:05 Bohúňova * 2
-7:14 Nová * 2 7:10 Bohúňova * 1 7:21 Bohúňova * 1 7:21 Lomnická 1 13:52 Solivarská * 1 13:06 14:06 Múzeum Solivar*2
-7:04 Zimný štadión * 1 7:16 Vranovská * 2 7:12 Solivarská * 1 7:24 Solivarská * 1 7:23 Lesnícka 2 13:55 Švábska 2 13:07 14:07 Kysucká * 1
-7:05 Pod Kalváriou * 1 7:17 Šarišské Lúky * 2 7:14 Lesnícka 2 7:27 Lomnická 2 7:24 Pavla Horova 2 13:58 Petrovianska * 2 13:09 14:09 Vansovej 2
-7:06 Ostrovček * 1 7:22 Sibírska 1 7:15 Pavla Horova 2 7:28 Švábska 2 7:25 Martina Benku 2 14:00 Logistické centrum*2 13:10 14:10 Pod Šalgovíkom 2
+7:01 Záhradkár.osada*1 7:10 Gribľovec * 2 7:04 Na Kruhu * 1 7:08 Sibírska 2 7:12 Záborské, rázc. * 3 13:43 L. Novomeského 2 - 13:59 Železničná stanica2
+7:02 Horárska * 1 7:11 Za traťou * 2 7:05 Priečne * 1 7:12 Karpatská 1 7:15 Logistické centr.*1 13:44 Vansovej 2 - 14:02 Škára * 2
+7:03 Slávičia * 1 7:12 Išľa * 2 7:08 Soľnobanská * 1 7:13 Jurkovičova 1 7:19 Chalupkova * 1 13:45 Pod Šalgovíkom 2 13:04 14:04 Solivarská * 2
+7:13 Fintická * 2 7:09 Múzeum Solivar *1 7:16 L. Novomeského 2 7:20 Švábska 1 13:49 Kysucká * 2 13:05 14:05 Bohúňova * 2
+7:14 Nová * 2 7:10 Bohúňova * 1 7:19 Bohúňova * 1 7:21 Lomnická 1 13:52 Solivarská * 1 13:06 14:06 Múzeum Solivar*2
+7:04 Zimný štadión * 1 7:16 Vranovská * 2 7:12 Solivarská * 1 7:22 Solivarská * 1 7:23 Lesnícka 2 13:55 Švábska 2 13:07 14:07 Kysucká * 1
+7:05 Pod Kalváriou * 1 7:17 Šarišské Lúky * 2 7:14 Lesnícka 2 7:25 Lomnická 2 7:24 Pavla Horova 2 13:58 Petrovianska * 2 13:09 14:09 Vansovej 2
+7:06 Ostrovček * 1 7:22 Sibírska 1 7:15 Pavla Horova 2 7:27 Švábska 2 7:25 Martina Benku 2 14:00 Logistické centrum*2 13:10 14:10 Pod Šalgovíkom 2
 7:07 Nám. mládeže * 1 7:26 Karpatská 1 7:16 Martina Benku 2 7:29 Chalupkova * 2 7:27 L. Novomeského 2 14:02 Záborské, rázc.* 4 13:11 14:11 Sekčovská * 2
-7:08 Obrancov mieru 1 7:28 Jurkovičova 1 7:18 L. Novomeského 2 7:31 Košická * 1 7:28 Vansovej 2 14:03 Záborské, stred * 2 13:12 14:12 Hruny * 2
-7:11 Poliklinika 2 7:31 Pod Táborom * 1 7:19 Vansovej 2 7:34 Železničná stanica 1 7:29 Pod Šalgovíkom 2 14:04 Záborské 2 13:13 14:13 Šalgovík * 2
-7:13 Duklianska * 2 7:33 Lesík delostrelcov *1 7:20 Pod Šalgovíkom 2 7:37 Škultétyho * 1 13:14 14:14 Labutia * 2
-7:15 Rázcestie Kúty * 1 7:36 Vajanského * 1 7:38 Mestská hala * 1 13:15 14:15 Šalgovia * 2
-7:16 Dopravný podnik*1 7:38 Duklianska * 1 7:39 Pod Kam. baňou*1 13:16 14:16 Rázc. Teriakovce*2
-7:18 Šarišské Lúky * 1 7:40 Poliklinika 1 čas zastávka nástupisko 7:40 Zimný štadión * 1 čas zastávka nástupisko 13:17 14:17 Na Kruhu * 2
-7:19 Vranovská * 1 7:42 Levočská 1 7:25 Haniska 1 7:41 Pod Kalváriou * 1 7:37 Potočná 1 13:18 14:18 OcÚ Teriakovce*2
-7:21 ZŠ Ľubotice 1 7:45 Volgogradská 1 7:26 Lemešianska * 1 7:42 Ostrovček * 1 7:38 Vodná 1 13:19 14:19 Teriakovce 2
-7:46 Nám. Kr. pokoja 1 7:27 Priecestie * 3 7:44 Obrancov mieru 1 7:39 Fintická * 2
-7:47 VUKOV 1 7:29 Čistička * 1 7:47 Volgogradská 1 7:40 Nová * 2
-čas zastávka nástupisko 7:49 Centrum 1 7:30 Gemor * 1 7:48 Nám. Kr. pokoja 1 čas čas zastávka nástupisko
-7:32 Pod Šalgovíkom 1 7:50 Prostějovská 1 7:31 ZVL * 1 7:49 VUKOV 1 13:34 - Jurkovičova 2
-7:33 Vansovej 1 7:51 Sídlisko III 1 7:32 Košická * 1 7:51 ZŠ Prostějovská 1 7:44 ZŠ Ľubotice 1 13:35 - Karpatská 2
-7:35 L. Novomeského 1 7:33 Nový Solivar * 1 7:54 Sibírska 2 13:37 14:14 Sibírska 1
-7:37 Vyšné lúky * 1 7:35 Železničná stanica 1 13:40 14:17 Nižnianska * 2
-7:38 Nižné lúky * 1 čas zastávka nástupisko 7:38 Čierny most 1 13:41 14:18 Kalinčiakova * 2
-7:39 Pod Táborom * 1 7:10 Veľký Šariš 2 7:41 Okružná * 1 13:43 14:20 ZŠ Ľubotice 1
-7:41 Lesík delostrelcov *1 7:11 Varoš * 2 7:42 Floriánova * 1 13:47 14:24 Nová * 1
-7:44 Okružná * 1 7:12 Nám. sv. Jakuba*2 7:44 Poliklinika 2 13:48 14:25 Potočná 1
-7:45 Floriánova * 1 7:13 Medulienka * 2 7:46 Duklianska * 2 13:49 14:26 Vodná 1
-7:47 Poliklinika 2 7:14 Staničná * 2 7:48 Rázcestie Kúty * 1 * zastávka na znamenie 13:50 14:27 Fintická * 2
-7:49 Duklianska * 2 7:15 Pivovar * 2 7:49 Dopravný podnik*1 I. tarifné pásmo
-7:51 Rázcestie Kúty * 1 7:23 Veter. nemocnica*2
+7:08 Obrancov mieru 1 7:28 Jurkovičova 1 7:18 L. Novomeského 2 7:34 Pod Kam. baňou*1 7:28 Vansovej 2 14:03 Záborské, stred * 2 13:12 14:12 Hruny * 2
+7:11 Poliklinika 2 7:31 Pod Táborom * 1 7:19 Vansovej 2 7:35 Zimný štadión * 1 7:29 Pod Šalgovíkom 2 14:04 Záborské 2 13:13 14:13 Šalgovík * 2
+7:13 Duklianska * 2 7:33 Lesík delostrelcov *1 7:20 Pod Šalgovíkom 2 7:36 Pod Kalváriou * 1 13:14 14:14 Labutia * 2
+7:15 Rázcestie Kúty * 1 7:36 Vajanského * 1 7:37 Ostrovček * 1 13:15 14:15 Šalgovia * 2
+7:16 Dopravný podnik*1 7:38 Duklianska * 1 7:39 Obrancov mieru 1 13:16 14:16 Rázc. Teriakovce*2
+7:18 Šarišské Lúky * 1 7:40 Poliklinika 1 čas zastávka nástupisko 7:42 Volgogradská 1 čas zastávka nástupisko 13:17 14:17 Na Kruhu * 2
+7:19 Vranovská * 1 7:42 Levočská 1 7:25 Haniska 1 7:43 Nám. Kr. pokoja 1 7:37 Potočná 1 13:18 14:18 OcÚ Teriakovce*2
+7:21 ZŠ Ľubotice 1 7:45 Volgogradská 1 7:26 Lemešianska * 1 7:44 VUKOV 1 7:38 Vodná 1 13:19 14:19 Teriakovce 2
+7:46 Nám. Kr. pokoja 1 7:27 Priecestie * 3 7:46 ZŠ Prostějovská 1 7:39 Fintická * 2
+7:47 VUKOV 1 7:29 Čistička * 1 7:40 Nová * 2
+čas zastávka nástupisko 7:49 Centrum 1 7:30 Gemor * 1 čas čas zastávka nástupisko
+7:32 Pod Šalgovíkom 1 7:50 Prostějovská 1 7:31 ZVL * 1 čas zastávka nástupisko 13:34 - Jurkovičova 2
+7:33 Vansovej 1 7:51 Sídlisko III 1 7:32 Košická * 1 7:38 Čierny most 2 7:44 ZŠ Ľubotice 1 13:35 - Karpatská 2
+7:35 L. Novomeského 1 7:33 Nový Solivar * 1 7:40 Železničná stanica 2 7:54 Sibírska 2 13:37 14:14 Sibírska 1
+7:37 Vyšné lúky * 1 7:35 Železničná stanica 1 7:41 Nový solivar * 2 13:40 14:17 Nižnianska * 2
+7:38 Nižné lúky * 1 čas zastávka nástupisko 7:38 Čierny most 1 7:43 Jilemnického * 2 13:41 14:18 Kalinčiakova * 2
+7:39 Pod Táborom * 1 7:10 Veľký Šariš 2 7:41 Okružná * 1 7:46 Pod Kam. Baňou*1 13:43 14:20 ZŠ Ľubotice 1
+7:41 Lesík delostrelcov *1 7:11 Varoš * 2 7:42 Floriánova * 1 7:47 Zimný štadión * 1 13:47 14:24 Nová * 1
+7:44 Okružná * 1 7:12 Nám. sv. Jakuba*2 7:44 Poliklinika 2 7:48 Pod Kalváriou * 1 13:48 14:25 Potočná * 1
+7:45 Floriánova * 1 7:13 Medulienka * 2 7:46 Duklianska * 2 7:49 Ostrovček * 1 13:49 14:26 Vodná * 1
+7:47 Poliklinika 2 7:14 Staničná * 2 7:48 Rázcestie Kúty * 1 7:51 Malá stanica * 2 * zastávka na znamenie 13:50 14:27 Fintická * 2
+7:49 Duklianska * 2 7:15 Pivovar * 2 7:49 Dopravný podnik*1 7:52 Kúpeľná * 2 I. tarifné pásmo
+7:51 Rázcestie Kúty * 1 7:23 Veter. nemocnica*2 7:54 Grešova 1
 7:52 Dopravný podnik*1 7:25 Sídlisko III 2 - 19 19 nadväzuje na linku
-, ďalej ako linka 34 čas čas čas zastávka nástupisko
+ďalej ako linka 34 čas čas čas zastávka nástupisko
 linka čas poznámka 6:55 13:58 15:58 Solivar 4
 13:18 6:56 13:59 15:59 Valkovská * 2
 linka čas poznámka 14:13 6:57 14:00 16:00 Zlatobanská * 2
@@ -5624,28 +5619,11 @@ linka čas poznámka 14:13 6:57 14:00 16:00 Zlatobanská * 2
 13 ZŠ Ľubotice 1 7:36 prívoz z Podhradíka a Vyšnej Šebastovej 13:06 7:00 14:03 16:03 Čergov * 1
 14 ZŠ Veľký Šariš 1 7:15 prívoz z Kanaša 14:06 7:01 14:04 16:04 Jarná * 1
 23 Októbrová 2 7:33 prívoz z Malého Šariša k ZŠ Čsl. armáry 15:06 7:02 14:06 16:06 Vlčie doly * 1
-7:05 >L44 >L44 Valkovská * 1
-Pri preprave z I. tarifného pásma do II. tarifného pásma alebo opačným smerom je cestujúci povinný používať cestovné lístky platné pre celú sieť MHD. Solivar 1
+Pri preprave z I. tarifného pásma do II. tarifného pásma alebo opačným smerom je cestujúci povinný používať cestovné lístky platné pre celú sieť MHD. 7:05 >L44 >L44 Valkovská * 1
+# - obnovením dopravy po moste na ulici Jána Pavla II. (predpoklad od 19.12.2026) sa ruší školský spoj R a upravuje cestovný poriadok školského spoja P. Solivar 1
 Dopravný podnik mesta Prešov, akciová spoločnosť www.dpmp.sk
 Bardejovská 7 ☎ ️ 051/7470211
 080 06 Ľubotice www.facebook.com/dpmpo
-J
-V
-7:07, ďalej linka 19
-M
-S
-Zachádzky k základným školám, vykonávané v rámci riadnych spojov ráno
-Zachádzky k základným školám, vykonávané v rámci riadnych spojov popoludní
-14
-ŠKOLSKÉ SPOJE PLATNÉ OD 13. 12. 2026
-ŠKOLSKÉ SPOJE PREMÁVAJÚ LEN V DŇOCH ŠKOLSKÉHO VYUČOVANIA
-T E D F C P A
-23
-ZŠ Veľký Šariš 1
-Októbrová 1
-na zastávku nástupisko
-odvoz do Kanaša
-odvoz od ZŠ Čsl. armády do Malého Šariša
 nadväzuje na spoj linky č.
 13 z Podhradíka
 čaká na prestup
@@ -5653,7 +5631,25 @@ nadväzuje na spoj linky č.
 na zastávku nástupisko
 Vysvetlivky:
 II. tarifné pásmo
+23
+ZŠ Veľký Šariš 1
+Októbrová 1
+na zastávku nástupisko
+odvoz do Kanaša
+odvoz od ZŠ Čsl. armády do Malého Šariša
+ŠKOLSKÉ SPOJE PLATNÉ OD 13. 12. 2026 #
+ŠKOLSKÉ SPOJE PREMÁVAJÚ LEN V DŇOCH ŠKOLSKÉHO VYUČOVANIA
+T E D F C P # A
 čaká na prestup
 žiakov z linky 27
 K
-H
+H
+J
+V
+7:07, ďalej linka 19
+M
+S
+R #
+Zachádzky k základným školám, vykonávané v rámci riadnych spojov ráno
+Zachádzky k základným školám, vykonávané v rámci riadnych spojov popoludní
+14

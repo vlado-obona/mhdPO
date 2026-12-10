@@ -2,7 +2,7 @@ Title:           DPMP_oznamy
 Creator:         Adobe Acrobat Pro 2017 17.12.30262
 Producer:        Adobe Acrobat Pro 2017 17.12.30262
 CreationDate:    Fri Dec  4 14:55:38 2026 UTC
-ModDate:         Mon Dec  7 11:37:19 2026 UTC
+ModDate:         Thu Dec 10 10:26:54 2026 UTC
 Custom Metadata: no
 Metadata Stream: yes
 Tagged:          no
@@ -14,6 +14,6 @@ Pages:           42
 Encrypted:       no
 Page size:       595.56 x 842.04 pts (A4)
 Page rot:        0
-File size:       1272215 bytes
-Optimized:       no
+File size:       1279208 bytes
+Optimized:       yes
 PDF version:     1.7
