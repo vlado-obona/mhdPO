@@ -169,10 +169,14 @@ console.log(`krížová kontrola live odchodov: ${matched}/${observed.length} ($
 if (misses.length) console.log(`  nenájdené: ${misses.join(', ')}`);
 if (ratio < 0.85) fail('krížová kontrola pod 85 % — dataset nemusí byť aktuálny');
 
+const NEW_CP = (D.meta.patches || []).some((p) => p.id === 'dpmp-2026-12-13');
+
 // ── 4b: zmeny CP od 1.10.2026 (oprava 1382 alebo feed 1384 + väzby) ──
 const octIds = ['dpmp-2026-10-01', 'dpmp-2026-10-vazby'];
 for (const di of (D.meta.patches || []).some((p) => octIds.includes(p.id))
-  ? [...new Set(['2026-10-02', '2026-10-09', '2026-10-27', '2026-11-17', '2026-12-22'].map(inData))].filter((d) => Number(d.replaceAll('-', '')) <= D.meta.validTo).map(dateInfoFor) : []) {
+  ? [...new Set(['2026-10-02', '2026-10-09', '2026-10-27', '2026-11-17', '2026-12-22'].map(inData))].filter((d) => Number(d.replaceAll('-', '')) <= D.meta.validTo)
+    // od 13. 12. 2026 platí nový CP (oprava dpmp-2026-12-13) — októbrové kontroly len pred ním
+    .filter((d) => !NEW_CP || Number(d.replaceAll('-', '')) < 20261213).map(dateInfoFor) : []) {
   const deps = (line, stop, d) => {
     const set = new Set();
     for (const p of D.patterns) {
@@ -539,6 +543,66 @@ if (D.meta.patches?.some((p) => p.id === 'dpmp-2026-12-predlzenie')) {
   }
   if (D.meta.validTo !== 20261222) { bad++; fail(`platnosť datasetu do ${D.meta.validTo}, čakám 20261222`); }
   if (!bad) ok(`CP z feedu ${D.meta.feedVersion} platí 2. 11. – 22. 12. 2026 (pracovné dni, soboty, nedele; 17. 11. pracovný deň), od 23. 12. nič`);
+}
+
+// ── 4j: CP DPMP od 13. 12. 2026 (oprava dpmp-2026-12-13, kým nevyjde nový feed) ──
+// Kalendár: dni pracovného pokoja podľa zákona č. 241/1993 Z. z. v znení účinnom od 29. 10. 2026
+// (https://static.slov-lex.sk/static/SK/ZZ/1993/241/20261029.print.html; 1. 9., 28. 10., 17. 11. nie sú
+// dňami pracovného pokoja, § 4b ruší 8. 5. a 15. 9. len v roku 2026) → CP „sobota, nedeľa, sviatok“;
+// pracovné dni počas školských prázdnin v Prešovskom kraji 2026/2027
+// (https://www.minedu.sk/priloha-1-terminy-skolskych-prazdnin-20262027-a-20272028/) → „pracovný deň-prázdniny“.
+if (NEW_CP) {
+  const REST = ['20261224', '20261225', '20261226', '20270101', '20270106', '20270326', '20270329', '20270501', '20270508'];
+  const SCHOOL_HOL = [['20261223', '20270107'], ['20270201', '20270201'], ['20270222', '20270226'], ['20270325', '20270330']];
+  const kindOf = (num, weekday) => (weekday >= 5 || REST.includes(String(num)) ? 'SN'
+    : SCHOOL_HOL.some(([a, z]) => String(num) >= a && String(num) <= z) ? 'PR' : 'PD');
+  const active = (s) => {
+    const { num, weekday } = dateInfoFor(s), ids = [];
+    D.patterns.forEach((p) => p.trips.forEach((t) => { if (raptor.serviceActive(t.sv, num, weekday)) ids.push(`${D.routes[p.r].s}|${p.stops.join('.')}|${t.t.join('.')}`); }));
+    return ids.sort().join(',');
+  };
+  const ref = { PD: active('2026-12-14'), PR: active('2026-12-23'), SN: active('2026-12-13') };
+  let bad = 0;
+  if (!ref.PD || !ref.PR || !ref.SN || ref.PD === ref.PR || ref.PD === ref.SN || ref.PR === ref.SN) { bad++; fail('CP 13.12.: referenčné dni PD/PR/SN chýbajú alebo sú rovnaké'); }
+  if (active('2026-12-12') === ref.SN) { bad++; fail('CP 13.12.: 12. 12. už jazdí nový CP'); }
+  let n = 0;
+  for (let t = Date.UTC(2026, 11, 13), end = Date.parse(`${String(D.meta.validTo).replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3')}T00:00:00Z`); t <= end; t += 864e5) {
+    const s = new Date(t).toISOString().slice(0, 10), { num, weekday } = dateInfoFor(s), k = kindOf(num, weekday);
+    if (active(s) !== ref[k]) { bad++; fail(`CP 13.12.: ${s} nemá spoje typu ${k}`); }
+    n++;
+  }
+  // body z oznamu DPMP „Zmena cestovných poriadkov od 13. decembra 2026“ (oznam3122026.pdf) a LCP od 13.12.2026
+  const hm = (x) => { const [h, m] = x.split(':').map(Number); return h * 3600 + m * 60; };
+  const deps = (line, stop, d) => {
+    const set = new Set();
+    for (const p of D.patterns) {
+      if (D.routes[p.r].s !== line) continue;
+      p.stops.forEach((si, k) => {
+        if (D.stops[si].n !== stop || k === p.stops.length - 1) return;
+        for (const t of p.trips) if (raptor.serviceActive(t.sv, d.num, d.weekday)) set.add(t.t[2 * k + 1]);
+      });
+    }
+    return set;
+  };
+  const PD = dateInfoFor('2026-12-14'), PR = dateInfoFor('2026-12-23'), SN = dateInfoFor('2026-12-13');
+  const expect = [
+    // [linka, zastávka, deň, má byť, nemá byť, prečo]
+    ['14', 'Železničná stanica', PD, ['14:15'], [], 'oznam: nový spoj 14:15 Železničná stanica – Záborské'],
+    ['26', 'Veľká pošta', PD, ['5:17'], [], 'oznam: nový spoj 5:17 z Veľkej pošty'],
+    ['39', 'Sídlisko III', SN, ['20:45'], [], 'oznam: víkendový spoj 20:45 Sídlisko III'],
+    ['33', 'Delňa', PD, ['18:02'], ['18:05'], 'LCP 13.12.: linka 33 z Delne 18:02 (predtým 18:05)'],
+    ['J', 'Sibírska', PD, ['14:14'], [], 'oznam: školský spoj J zo Sibírskej 14:14'],
+    ['J', 'Sibírska', PR, [], ['14:14'], 'školské spoje nepremávajú cez prázdniny'],
+  ];
+  for (const [line, stop, d, yes, no, why] of expect) {
+    const s = deps(line, stop, d);
+    for (const t of yes) if (!s.has(hm(t))) { bad++; fail(`CP 13.12.: linka ${line} ${stop} ${d.num} chýba ${t} (${why})`); }
+    for (const t of no) if (s.has(hm(t))) { bad++; fail(`CP 13.12.: linka ${line} ${stop} ${d.num} ešte má ${t} (${why})`); }
+  }
+  const lineOn = (line, d) => D.patterns.some((p) => D.routes[p.r].s === line && p.trips.some((t) => raptor.serviceActive(t.sv, d.num, d.weekday)));
+  if (lineOn('44', SN)) { bad++; fail('CP 13.12.: linka 44 jazdí cez víkend (oznam: rušia sa víkendové spoje)'); }
+  if ([PD, PR, SN].some((d) => lineOn('32A', d))) { bad++; fail('CP 13.12.: linka 32A ešte jazdí (v LCP od 13.12. je súčasťou linky 32)'); }
+  if (!bad) ok(`CP DPMP od 13. 12. 2026: ${n} dní podľa kalendára (PD/PR/sobota-nedeľa-sviatok), ${expect.length + 2} bodov z oznamu sedí`);
 }
 
 // ── 5: nočné spoje cez polnoc ───────────────────────────────────────

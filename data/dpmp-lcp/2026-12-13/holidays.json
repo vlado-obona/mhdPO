@@ -1,0 +1,33 @@
+{
+ "_comment": "Overené 9. 12. 2026. Dni pracovného pokoja (okrem nedieľ) → služba sobota/nedeľa/sviatok (dpmp1312_SN); pracovné dni počas školských prázdnin (Prešovský kraj) → dpmp1312_PR. Horizont 13. 12. 2026 – 30. 6. 2027 (letné prázdniny od 1. 7. 2027 už mimo).",
+ "validFrom": "20261213",
+ "validTo": "20270630",
+ "sources": {
+  "law": "https://static.slov-lex.sk/static/SK/ZZ/1993/241/20261029.print.html (zákon č. 241/1993 Z. z., časová verzia účinná od 29. 10. 2026, posledná novela 256/2026 Z. z.; budúce časové verzie na slov-lex.sk neuvedené)",
+  "lawHistory": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/",
+  "school": "https://www.minedu.sk/priloha-1-terminy-skolskych-prazdnin-20262027-a-20272028/ (Príloha 1 – Termíny školských prázdnin 2026/2027, PDF https://www.minedu.sk/data/att/c3e/35639.e4736d.pdf)"
+ },
+ "notes": [
+  "§ 2 ods. 3: štátne sviatky 1. 9., 28. 10. a 17. 11. nie sú dňami pracovného pokoja (v horizonte aj tak nie sú).",
+  "§ 4b: 15. 9. a 8. 5. nie sú dňami pracovného pokoja LEN v roku 2026 → 8. 5. 2027 je deň pracovného pokoja (sobota).",
+  "Veľký piatok a Veľkonočný pondelok 2027: Veľkonočná nedeľa 28. 3. 2027 (gregoriánsky výpočet) → 26. 3. a 29. 3. 2027.",
+  "Pamätné dni (§ 3) nie sú dni pracovného pokoja."
+ ],
+ "publicHolidays": [
+  {"date": "20261224", "name": "Štedrý deň", "basis": "§ 2 ods. 2 písm. g)"},
+  {"date": "20261225", "name": "prvý sviatok vianočný", "basis": "§ 2 ods. 2 písm. h)"},
+  {"date": "20261226", "name": "druhý sviatok vianočný (sobota)", "basis": "§ 2 ods. 2 písm. i)"},
+  {"date": "20270101", "name": "Deň vzniku Slovenskej republiky", "basis": "§ 1 písm. a), § 2 ods. 1"},
+  {"date": "20270106", "name": "Zjavenie Pána", "basis": "§ 2 ods. 2 písm. a)"},
+  {"date": "20270326", "name": "Veľký piatok", "basis": "§ 2 ods. 2 písm. b); Veľká noc 28. 3. 2027"},
+  {"date": "20270329", "name": "Veľkonočný pondelok", "basis": "§ 2 ods. 2 písm. c)"},
+  {"date": "20270501", "name": "Sviatok práce (sobota)", "basis": "§ 2 ods. 2 písm. d)"},
+  {"date": "20270508", "name": "Deň víťazstva nad fašizmom (sobota)", "basis": "§ 2 ods. 2 písm. j); § 4b sa týka len roku 2026"}
+ ],
+ "schoolHolidays": [
+  {"from": "20261223", "to": "20270107", "name": "vianočné", "source": "minedu Príloha 1"},
+  {"from": "20270201", "to": "20270201", "name": "polročné", "source": "minedu Príloha 1"},
+  {"from": "20270222", "to": "20270226", "name": "jarné – Košický a Prešovský kraj", "source": "minedu Príloha 1"},
+  {"from": "20270325", "to": "20270330", "name": "veľkonočné", "source": "minedu Príloha 1"}
+ ]
+}
