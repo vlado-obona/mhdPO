@@ -16494,7 +16494,7 @@
     },
     {
      "h": 17,
-     "m": 0,
+     "m": 5,
      "flags": "A",
      "x": 133.2
     },
@@ -16646,7 +16646,7 @@
     },
     {
      "h": 17,
-     "m": 0,
+     "m": 5,
      "flags": "A",
      "x": 201.2
     },
@@ -27293,15 +27293,15 @@
   "line": "27",
   "smer": "Hviezdna",
   "start": "Terchovská",
-  "valid_from": "13.12.2026",
+  "valid_from": "13.10.2025",
   "stops": [
    {
     "off": 0,
     "arr": 0,
-    "name": "Terchovská 1",
+    "name": "Terchovská",
     "base": "Terchovská",
     "request": false,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 66.0,
     "after_terminal": false
@@ -27309,10 +27309,10 @@
    {
     "off": 1,
     "arr": 1,
-    "name": "*Súľovská 1",
+    "name": "*Súľovská",
     "base": "Súľovská",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 77.3,
     "after_terminal": false
@@ -27320,10 +27320,10 @@
    {
     "off": 2,
     "arr": 2,
-    "name": "*Ku Brezinám 1",
+    "name": "*Ku Brezinám",
     "base": "Ku Brezinám",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 88.6,
     "after_terminal": false
@@ -27331,10 +27331,10 @@
    {
     "off": 3,
     "arr": 3,
-    "name": "*Slávičia 1",
+    "name": "*Slávičia",
     "base": "Slávičia",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 100.0,
     "after_terminal": false
@@ -27342,32 +27342,32 @@
    {
     "off": 5,
     "arr": 5,
-    "name": "*Pod Kam. baňou 2",
-    "base": "Pod Kam. baňou",
+    "name": "*Pod Kamen. baňou",
+    "base": "Pod Kamen. baňou",
     "request": true,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
     "top": 111.3,
     "after_terminal": false
    },
    {
-    "off": 7,
-    "arr": 7,
-    "name": "*Mestská hala 2",
-    "base": "Mestská hala",
-    "request": true,
-    "platform": 2,
+    "off": 8,
+    "arr": 8,
+    "name": "Budovateľská",
+    "base": "Budovateľská",
+    "request": false,
+    "platform": null,
     "zone": 1,
     "top": 122.7,
     "after_terminal": false
    },
    {
-    "off": 8,
-    "arr": 8,
-    "name": "Škultétyho 2",
-    "base": "Škultétyho",
-    "request": false,
-    "platform": 2,
+    "off": 9,
+    "arr": 9,
+    "name": "*Pekárne",
+    "base": "Pekárne",
+    "request": true,
+    "platform": null,
     "zone": 1,
     "top": 134.0,
     "after_terminal": false
@@ -27375,21 +27375,21 @@
    {
     "off": 10,
     "arr": 10,
-    "name": "Čierny most 1",
-    "base": "Čierny most",
-    "request": false,
-    "platform": 1,
+    "name": "*Priemyselné centrum",
+    "base": "Priemyselné centrum",
+    "request": true,
+    "platform": null,
     "zone": 1,
     "top": 145.3,
     "after_terminal": false
    },
    {
-    "off": 12,
-    "arr": 12,
-    "name": "Divadlo Jonáša Záb.1",
-    "base": "Divadlo Jonáša Záb.",
-    "request": false,
-    "platform": 1,
+    "off": 11,
+    "arr": 11,
+    "name": "*Štúrova",
+    "base": "Štúrova",
+    "request": true,
+    "platform": null,
     "zone": 1,
     "top": 156.7,
     "after_terminal": false
@@ -27397,10 +27397,10 @@
    {
     "off": 13,
     "arr": 13,
-    "name": "Na Hlavnej 1",
-    "base": "Na Hlavnej",
+    "name": "Čierny most",
+    "base": "Čierny most",
     "request": false,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 168.0,
     "after_terminal": false
@@ -27408,21 +27408,21 @@
    {
     "off": 15,
     "arr": 15,
-    "name": "Trojica 1",
-    "base": "Trojica",
+    "name": "Divadlo J.Záborského",
+    "base": "Divadlo J.Záborského",
     "request": false,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 179.3,
     "after_terminal": false
    },
    {
-    "off": 17,
-    "arr": 17,
-    "name": "*Duklianska 2",
-    "base": "Duklianska",
-    "request": true,
-    "platform": 2,
+    "off": 16,
+    "arr": 16,
+    "name": "Na Hlavnej",
+    "base": "Na Hlavnej",
+    "request": false,
+    "platform": null,
     "zone": 1,
     "top": 190.7,
     "after_terminal": false
@@ -27430,34 +27430,56 @@
    {
     "off": 18,
     "arr": 18,
-    "name": "*Šafárikova, cintorín2",
-    "base": "Šafárikova, cintorín",
-    "request": true,
-    "platform": 2,
+    "name": "Trojica",
+    "base": "Trojica",
+    "request": false,
+    "platform": null,
     "zone": 1,
     "top": 202.0,
     "after_terminal": false
    },
    {
-    "off": 19,
-    "arr": 19,
-    "name": "*Vodárenská 2",
-    "base": "Vodárenská",
+    "off": 20,
+    "arr": 20,
+    "name": "*Duklianska",
+    "base": "Duklianska",
     "request": true,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
     "top": 213.4,
     "after_terminal": false
    },
    {
-    "off": 20,
-    "arr": 20,
-    "name": "Hviezdna 2",
-    "base": "Hviezdna",
-    "request": false,
-    "platform": 2,
+    "off": 21,
+    "arr": 21,
+    "name": "*Šafárikova - cintorín",
+    "base": "Šafárikova - cintorín",
+    "request": true,
+    "platform": null,
     "zone": 1,
     "top": 224.7,
+    "after_terminal": false
+   },
+   {
+    "off": 22,
+    "arr": 22,
+    "name": "*Vodárenská",
+    "base": "Vodárenská",
+    "request": true,
+    "platform": null,
+    "zone": 1,
+    "top": 236.0,
+    "after_terminal": false
+   },
+   {
+    "off": 23,
+    "arr": 23,
+    "name": "Hviezdna",
+    "base": "Hviezdna",
+    "request": false,
+    "platform": null,
+    "zone": 1,
+    "top": 247.4,
     "after_terminal": false
    }
   ],
@@ -27483,79 +27505,97 @@
     },
     {
      "h": 8,
-     "m": 0,
-     "flags": "",
+     "m": 5,
+     "flags": "A",
      "x": 141.7
     },
     {
+     "h": 8,
+     "m": 20,
+     "flags": "B",
+     "x": 159.7
+    },
+    {
      "h": 9,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 10,
-     "m": 10,
-     "flags": "",
+     "m": 5,
+     "flags": "A",
      "x": 141.7
     },
     {
+     "h": 10,
+     "m": 20,
+     "flags": "B",
+     "x": 159.7
+    },
+    {
      "h": 11,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 12,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 13,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 14,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 15,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 16,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 17,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 18,
-     "m": 10,
-     "flags": "",
+     "m": 5,
+     "flags": "A",
      "x": 141.7
     },
     {
+     "h": 18,
+     "m": 20,
+     "flags": "B",
+     "x": 159.7
+    },
+    {
      "h": 19,
-     "m": 11,
+     "m": 5,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 20,
-     "m": 13,
+     "m": 7,
      "flags": "A",
      "x": 141.7
     }
@@ -27575,85 +27615,97 @@
     },
     {
      "h": 7,
-     "m": 0,
+     "m": 2,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 8,
-     "m": 0,
+     "m": 5,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 9,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 10,
-     "m": 10,
-     "flags": "",
+     "m": 5,
+     "flags": "A",
      "x": 223.9
     },
     {
+     "h": 10,
+     "m": 20,
+     "flags": "B",
+     "x": 241.9
+    },
+    {
      "h": 11,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 12,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 13,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 14,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 15,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 16,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 17,
-     "m": 10,
+     "m": 5,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 18,
-     "m": 10,
-     "flags": "",
+     "m": 5,
+     "flags": "A",
      "x": 223.9
     },
     {
+     "h": 18,
+     "m": 20,
+     "flags": "B",
+     "x": 241.9
+    },
+    {
      "h": 19,
-     "m": 11,
+     "m": 5,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 20,
-     "m": 13,
+     "m": 7,
      "flags": "A",
      "x": 223.9
     }
@@ -27661,68 +27713,69 @@
    "weekend": [
     {
      "h": 7,
-     "m": 5,
+     "m": 6,
      "flags": "Z",
      "x": 311.7
     },
     {
      "h": 9,
-     "m": 5,
+     "m": 6,
      "flags": "Z",
      "x": 311.7
     },
     {
      "h": 11,
-     "m": 5,
+     "m": 6,
      "flags": "Z",
      "x": 311.7
     },
     {
      "h": 13,
-     "m": 5,
+     "m": 6,
      "flags": "Z",
      "x": 311.7
     },
     {
      "h": 15,
-     "m": 5,
+     "m": 6,
      "flags": "Z",
      "x": 311.7
     },
     {
      "h": 17,
-     "m": 5,
+     "m": 6,
      "flags": "Z",
      "x": 311.7
     },
     {
      "h": 19,
-     "m": 5,
+     "m": 6,
      "flags": "Z",
      "x": 311.7
     }
    ]
   },
   "legend": {
-   "A": "po DJZ, ďalej ako linka 11",
+   "A": "po DJZ",
+   "B": "zo zast. DJZ",
    "Z": "zo zastávky Za Kalváriou (Slávičia +4´)"
   },
   "legend_raw": [
    [
     "L",
-    281.2,
-    30.5,
-    "VYSVETLIVKY: * na znamenie; Kratší čas jazdy cca. o 5% do 6:00, po 19:00 a cez víkend. Platnosť od 13.12.2026"
+    281.4,
+    30.8,
+    "VYSVETLIVKY: * zastávka na znamenie; A po DJZ; B zo zast. DJZ Tolerancia odchodov +-2min."
    ],
    [
     "L",
     292.7,
-    30.8,
-    "A po DJZ, ďalej ako linka 11; Z zo zastávky Za Kalváriou (Slávičia +4´); Na linke premáva midibus."
+    28.3,
+    "Z zo zastávky Za Kalváriou (Slávičia +4´) Na linke premáva midibus. Platnosť od 13.10.2025"
    ]
   ],
   "notes": [
-   "Kratší čas jazdy cca. o 5% do 6:00, po 19:00 a cez víkend.",
+   "Tolerancia odchodov +-2min.",
    "Na linke premáva midibus."
   ],
   "single_workday": false,
@@ -27764,15 +27817,15 @@
   "line": "27",
   "smer": "Terchovská",
   "start": "Hviezdna",
-  "valid_from": "13.12.2026",
+  "valid_from": "13.10.2025",
   "stops": [
    {
     "off": 0,
     "arr": 0,
-    "name": "Hviezdna 1",
+    "name": "Hviezdna",
     "base": "Hviezdna",
     "request": false,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 343.8,
     "after_terminal": false
@@ -27780,10 +27833,10 @@
    {
     "off": 1,
     "arr": 1,
-    "name": "*Vodárenská 1",
+    "name": "*Vodárenská",
     "base": "Vodárenská",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 355.1,
     "after_terminal": false
@@ -27791,10 +27844,10 @@
    {
     "off": 2,
     "arr": 2,
-    "name": "*Dilongova 1",
+    "name": "*Dilongova",
     "base": "Dilongova",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 366.4,
     "after_terminal": false
@@ -27802,10 +27855,10 @@
    {
     "off": 4,
     "arr": 4,
-    "name": "*Vajanského 1",
+    "name": "*Vajanského",
     "base": "Vajanského",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 377.8,
     "after_terminal": false
@@ -27813,10 +27866,10 @@
    {
     "off": 5,
     "arr": 5,
-    "name": "*Duklianska 1",
+    "name": "*Duklianska",
     "base": "Duklianska",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 389.1,
     "after_terminal": false
@@ -27824,10 +27877,10 @@
    {
     "off": 7,
     "arr": 7,
-    "name": "Trojica 2",
+    "name": "Trojica",
     "base": "Trojica",
     "request": false,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
     "top": 400.4,
     "after_terminal": false
@@ -27835,10 +27888,10 @@
    {
     "off": 9,
     "arr": 9,
-    "name": "Na Hlavnej 2",
+    "name": "Na Hlavnej",
     "base": "Na Hlavnej",
     "request": false,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
     "top": 411.8,
     "after_terminal": false
@@ -27846,10 +27899,10 @@
    {
     "off": 11,
     "arr": 11,
-    "name": "Veľká pošta 2",
+    "name": "Veľká pošta",
     "base": "Veľká pošta",
     "request": false,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
     "top": 423.1,
     "after_terminal": false
@@ -27857,10 +27910,10 @@
    {
     "off": 12,
     "arr": 12,
-    "name": "Čierny most 2",
+    "name": "Čierny most",
     "base": "Čierny most",
     "request": false,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
     "top": 434.5,
     "after_terminal": false
@@ -27868,10 +27921,10 @@
    {
     "off": 14,
     "arr": 14,
-    "name": "Škultétyho 1",
-    "base": "Škultétyho",
-    "request": false,
-    "platform": 1,
+    "name": "*Štúrova",
+    "base": "Štúrova",
+    "request": true,
+    "platform": null,
     "zone": 1,
     "top": 445.8,
     "after_terminal": false
@@ -27879,10 +27932,10 @@
    {
     "off": 15,
     "arr": 15,
-    "name": "*Mestská hala 1",
-    "base": "Mestská hala",
+    "name": "*Priemyselné centrum",
+    "base": "Priemyselné centrum",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 457.1,
     "after_terminal": false
@@ -27890,56 +27943,67 @@
    {
     "off": 16,
     "arr": 16,
-    "name": "*Pod Kam. baňou 1",
-    "base": "Pod Kam. baňou",
+    "name": "*Pekárne",
+    "base": "Pekárne",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
     "top": 468.5,
     "after_terminal": false
    },
    {
-    "off": 18,
-    "arr": 18,
-    "name": "*Slávičia 2",
-    "base": "Slávičia",
+    "off": 19,
+    "arr": 19,
+    "name": "*Pod Kamen. baňou",
+    "base": "Pod Kamen. baňou",
     "request": true,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
     "top": 479.8,
     "after_terminal": false
    },
    {
-    "off": 19,
-    "arr": 19,
-    "name": "*Ku Brezinám 2",
-    "base": "Ku Brezinám",
+    "off": 21,
+    "arr": 21,
+    "name": "*Slávičia",
+    "base": "Slávičia",
     "request": true,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
     "top": 491.2,
     "after_terminal": false
    },
    {
-    "off": 20,
-    "arr": 20,
-    "name": "*Súľovská 2",
-    "base": "Súľovská",
+    "off": 22,
+    "arr": 22,
+    "name": "*Ku Brezinám",
+    "base": "Ku Brezinám",
     "request": true,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
     "top": 502.5,
     "after_terminal": false
    },
    {
-    "off": 21,
-    "arr": 21,
-    "name": "Terchovská 2",
-    "base": "Terchovská",
-    "request": false,
-    "platform": 2,
+    "off": 23,
+    "arr": 23,
+    "name": "*Súľovská",
+    "base": "Súľovská",
+    "request": true,
+    "platform": null,
     "zone": 1,
     "top": 513.8,
+    "after_terminal": false
+   },
+   {
+    "off": 24,
+    "arr": 24,
+    "name": "Terchovská",
+    "base": "Terchovská",
+    "request": false,
+    "platform": null,
+    "zone": 1,
+    "top": 525.2,
     "after_terminal": false
    }
   ],
@@ -27947,97 +28011,109 @@
    "school": [
     {
      "h": 5,
-     "m": 19,
+     "m": 23,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 6,
-     "m": 20,
+     "m": 23,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 7,
-     "m": 20,
-     "flags": "",
+     "m": 24,
+     "flags": "V",
      "x": 141.7
     },
     {
-     "h": 8,
-     "m": 20,
-     "flags": "B",
-     "x": 141.7
-    },
-    {
-     "h": 8,
-     "m": 56,
-     "flags": "C",
+     "h": 7,
+     "m": 35,
+     "flags": "D",
      "x": 160.2
     },
     {
-     "h": 9,
-     "m": 30,
+     "h": 8,
+     "m": 28,
      "flags": "",
      "x": 141.7
     },
     {
+     "h": 9,
+     "m": 28,
+     "flags": "V",
+     "x": 141.7
+    },
+    {
+     "h": 9,
+     "m": 46,
+     "flags": "E",
+     "x": 160.2
+    },
+    {
      "h": 10,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 11,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 12,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 13,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 14,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 15,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 16,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 17,
-     "m": 30,
-     "flags": "",
+     "m": 28,
+     "flags": "V",
      "x": 141.7
     },
     {
+     "h": 17,
+     "m": 46,
+     "flags": "E",
+     "x": 160.2
+    },
+    {
      "h": 18,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 141.7
     },
     {
      "h": 19,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 141.7
     }
@@ -28045,97 +28121,103 @@
    "holiday": [
     {
      "h": 5,
-     "m": 19,
+     "m": 23,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 6,
-     "m": 20,
+     "m": 23,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 7,
-     "m": 20,
+     "m": 25,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 8,
-     "m": 20,
-     "flags": "B",
+     "m": 28,
+     "flags": "",
      "x": 223.9
-    },
-    {
-     "h": 8,
-     "m": 56,
-     "flags": "C",
-     "x": 242.4
     },
     {
      "h": 9,
-     "m": 30,
-     "flags": "",
+     "m": 28,
+     "flags": "V",
      "x": 223.9
     },
     {
+     "h": 9,
+     "m": 46,
+     "flags": "E",
+     "x": 242.4
+    },
+    {
      "h": 10,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 11,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 12,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 13,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 14,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 15,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 16,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 17,
-     "m": 30,
-     "flags": "",
+     "m": 28,
+     "flags": "V",
      "x": 223.9
     },
     {
+     "h": 17,
+     "m": 46,
+     "flags": "E",
+     "x": 242.4
+    },
+    {
      "h": 18,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 223.9
     },
     {
      "h": 19,
-     "m": 30,
+     "m": 28,
      "flags": "",
      "x": 223.9
     }
@@ -28143,68 +28225,69 @@
    "weekend": [
     {
      "h": 7,
-     "m": 25,
+     "m": 30,
      "flags": "",
      "x": 311.7
     },
     {
      "h": 9,
-     "m": 25,
+     "m": 30,
      "flags": "",
      "x": 311.7
     },
     {
      "h": 11,
-     "m": 25,
+     "m": 30,
      "flags": "",
      "x": 311.7
     },
     {
      "h": 13,
-     "m": 25,
+     "m": 30,
      "flags": "",
      "x": 311.7
     },
     {
      "h": 15,
-     "m": 25,
+     "m": 30,
      "flags": "",
      "x": 311.7
     },
     {
      "h": 17,
-     "m": 25,
+     "m": 30,
      "flags": "",
      "x": 311.7
     },
     {
      "h": 19,
-     "m": 25,
+     "m": 30,
      "flags": "",
      "x": 311.7
     }
    ]
   },
   "legend": {
-   "B": "po zastávku Veľká pošta",
-   "C": "zo zastávky Veľká pošta"
+   "D": "zo zastávky Duklianska",
+   "E": "zo zastávky Veľká pošta",
+   "V": "po Veľkú poštu"
   },
   "legend_raw": [
    [
     "L",
-    559.0,
-    30.5,
-    "VYSVETLIVKY: * na znamenie; Kratší čas jazdy cca. o 5% do 6:00, po 19:00 a cez víkend. Platnosť od 13.12.2026"
+    559.2,
+    30.8,
+    "VYSVETLIVKY: * zastávka na znamenie; Na linke premáva midibus. Tolerancia odchodov +-2min."
    ],
    [
     "L",
     570.5,
     30.8,
-    "B po zastávku Veľká pošta; C zo zastávky Veľká pošta; Na linke premáva midibus."
+    "D zo zastávky Duklianska; E zo zastávky Veľká pošta; V po Veľkú poštu Platnosť od 13.10.2025"
    ]
   ],
   "notes": [
-   "Kratší čas jazdy cca. o 5% do 6:00, po 19:00 a cez víkend.",
+   "Tolerancia odchodov +-2min.",
    "Na linke premáva midibus."
   ],
   "single_workday": false,
@@ -33545,7 +33628,7 @@
   },
   "legend": {
    "E": "zo Sibírskej (M.Benku+5´)",
-   "D": "po Škultétyho, ďalej ako 43",
+   "D": "po Priem. cen., ďalej ako 43",
    "C": "cez Clementisovu, vynechá Levočskú (-1´)",
    "H": "zo Sibírskej 8´skôr"
   },
@@ -33560,7 +33643,7 @@
     "L",
     570.5,
     28.3,
-    "D po Škultétyho, ďalej ako 43; C cez Clementisovu, vynechá Levočskú (-1´); H-zo Sibírskej 8´skôr"
+    "D po Priem. cen., ďalej ako 43; C cez Clementisovu, vynechá Levočskú (-1´); H-zo Sibírskej 8´skôr"
    ]
   ],
   "notes": [],
@@ -40199,305 +40282,316 @@
  {
   "page": 35,
   "line": "43",
-  "smer": "Nemocnica - Kpt. Nálepku",
+  "smer": "Nemocnica",
   "start": "Železničná stanica",
-  "valid_from": "13.12.2026",
+  "valid_from": "13.10.2025",
   "stops": [
    {
     "off": 0,
     "arr": 0,
-    "name": "Železničná stanica 1",
+    "name": "Železničná stanica",
     "base": "Železničná stanica",
     "request": false,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 60.1,
+    "top": 60.3,
+    "after_terminal": false
+   },
+   {
+    "off": 2,
+    "arr": 2,
+    "name": "*Štúrova",
+    "base": "Štúrova",
+    "request": true,
+    "platform": null,
+    "zone": 1,
+    "top": 72.4,
     "after_terminal": false
    },
    {
     "off": 3,
     "arr": 3,
-    "name": "Škultétyho 1",
-    "base": "Škultétyho",
-    "request": false,
-    "platform": 1,
+    "name": "*Priemyselné centrum",
+    "base": "Priemyselné centrum",
+    "request": true,
+    "platform": null,
     "zone": 1,
-    "top": 70.1,
+    "top": 83.6,
     "after_terminal": false
    },
    {
     "off": 4,
     "arr": 4,
-    "name": "*Mestská hala 1",
-    "base": "Mestská hala",
+    "name": "*Pekárne",
+    "base": "Pekárne",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 79.4,
-    "after_terminal": false
-   },
-   {
-    "off": 5,
-    "arr": 5,
-    "name": "*Pod Kamennou baňou1",
-    "base": "Pod Kamennou baňou",
-    "request": true,
-    "platform": 1,
-    "zone": 1,
-    "top": 88.6,
-    "after_terminal": false
-   },
-   {
-    "off": 6,
-    "arr": 6,
-    "name": "*Zimný štadión 1",
-    "base": "Zimný štadión",
-    "request": true,
-    "platform": 1,
-    "zone": 1,
-    "top": 97.9,
+    "top": 94.3,
     "after_terminal": false
    },
    {
     "off": 7,
     "arr": 7,
-    "name": "*Pod Kalváriou 1",
-    "base": "Pod Kalváriou",
+    "name": "*Pod Kamennou baňou",
+    "base": "Pod Kamennou baňou",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 107.1,
+    "top": 106.1,
     "after_terminal": false
    },
    {
     "off": 8,
     "arr": 8,
-    "name": "*SOŠ lesnícka 1",
-    "base": "SOŠ lesnícka",
+    "name": "*Zimný štadión",
+    "base": "Zimný štadión",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 116.4,
+    "top": 117.3,
     "after_terminal": false
    },
    {
     "off": 9,
     "arr": 9,
-    "name": "*Kollárova 1",
-    "base": "Kollárova",
+    "name": "*Pod Kalváriou",
+    "base": "Pod Kalváriou",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 125.6,
+    "top": 128.5,
     "after_terminal": false
    },
    {
     "off": 10,
     "arr": 10,
-    "name": "*Sázavského 1",
-    "base": "Sázavského",
+    "name": "*SOŠ lesnícka",
+    "base": "SOŠ lesnícka",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 134.9,
+    "top": 139.5,
     "after_terminal": false
    },
    {
     "off": 11,
     "arr": 11,
-    "name": "*Odborárska 1",
-    "base": "Odborárska",
+    "name": "*Kollárova",
+    "base": "Kollárova",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 144.2,
+    "top": 150.6,
     "after_terminal": false
    },
    {
     "off": 12,
     "arr": 12,
-    "name": "*M. Čulena 1",
-    "base": "M. Čulena",
+    "name": "*Sázavského",
+    "base": "Sázavského",
     "request": true,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 153.4,
+    "top": 162.1,
+    "after_terminal": false
+   },
+   {
+    "off": 13,
+    "arr": 13,
+    "name": "*Odborárska",
+    "base": "Odborárska",
+    "request": true,
+    "platform": null,
+    "zone": 1,
+    "top": 173.2,
     "after_terminal": false
    },
    {
     "off": 14,
     "arr": 14,
-    "name": "Volgogradská 1",
-    "base": "Volgogradská",
-    "request": false,
-    "platform": 1,
+    "name": "*Marka Čulena",
+    "base": "Marka Čulena",
+    "request": true,
+    "platform": null,
     "zone": 1,
-    "top": 162.5,
-    "after_terminal": false
-   },
-   {
-    "off": 15,
-    "arr": 15,
-    "name": "Nám. Kráľ. pokoja 1",
-    "base": "Nám. Kráľ. pokoja",
-    "request": false,
-    "platform": 1,
-    "zone": 1,
-    "top": 171.6,
+    "top": 184.2,
     "after_terminal": false
    },
    {
     "off": 16,
     "arr": 16,
-    "name": "VUKOV 1",
-    "base": "VUKOV",
+    "name": "Volgogradská",
+    "base": "Volgogradská",
     "request": false,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 180.7,
+    "top": 195.2,
+    "after_terminal": false
+   },
+   {
+    "off": 17,
+    "arr": 17,
+    "name": "Námestie Kráľovnej pokoja",
+    "base": "Námestie Kráľovnej pokoja",
+    "request": false,
+    "platform": null,
+    "zone": 1,
+    "top": 206.2,
     "after_terminal": false
    },
    {
     "off": 18,
     "arr": 18,
-    "name": "Centrum 1",
-    "base": "Centrum",
+    "name": "VUKOV",
+    "base": "VUKOV",
     "request": false,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 189.8,
-    "after_terminal": false
-   },
-   {
-    "off": 19,
-    "arr": 19,
-    "name": "Prostějovská 1",
-    "base": "Prostějovská",
-    "request": false,
-    "platform": 1,
-    "zone": 1,
-    "top": 199.4,
+    "top": 217.2,
     "after_terminal": false
    },
    {
     "off": 20,
     "arr": 20,
-    "name": "Bajkalská 1",
-    "base": "Bajkalská",
+    "name": "Centrum",
+    "base": "Centrum",
     "request": false,
-    "platform": 1,
+    "platform": null,
     "zone": 1,
-    "top": 208.5,
+    "top": 228.3,
     "after_terminal": false
    },
    {
     "off": 21,
     "arr": 21,
-    "name": "*Veterinár. nemocnica1",
-    "base": "Veterinár. nemocnica",
-    "request": true,
-    "platform": 1,
+    "name": "Prostějovská",
+    "base": "Prostějovská",
+    "request": false,
+    "platform": null,
     "zone": 1,
-    "top": 217.6,
+    "top": 239.9,
     "after_terminal": false
    },
    {
     "off": 22,
     "arr": 22,
-    "name": "*Rázc. Šidlovec 2",
-    "base": "Rázc. Šidlovec",
-    "request": true,
-    "platform": 2,
+    "name": "Bajkalská",
+    "base": "Bajkalská",
+    "request": false,
+    "platform": null,
     "zone": 1,
-    "top": 226.7,
+    "top": 250.9,
     "after_terminal": false
    },
    {
     "off": 23,
     "arr": 23,
-    "name": "*Pod Skalkou 2",
-    "base": "Pod Skalkou",
+    "name": "*Veterinárna nemocnica",
+    "base": "Veterinárna nemocnica",
     "request": true,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
-    "top": 235.8,
+    "top": 261.9,
     "after_terminal": false
    },
    {
     "off": 24,
     "arr": 24,
-    "name": "*Mičurinova 2",
-    "base": "Mičurinova",
+    "name": "*Rázcestie Šidlovec",
+    "base": "Rázcestie Šidlovec",
     "request": true,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
-    "top": 244.7,
+    "top": 272.9,
     "after_terminal": false
    },
    {
     "off": 25,
     "arr": 25,
-    "name": "Sabinovská, fut. aréna2",
-    "base": "Sabinovská, fut. aréna",
+    "name": "*Pod Skalkou",
+    "base": "Pod Skalkou",
+    "request": true,
+    "platform": null,
+    "zone": 1,
+    "top": 283.9,
+    "after_terminal": false
+   },
+   {
+    "off": 26,
+    "arr": 26,
+    "name": "*Mičurinova",
+    "base": "Mičurinova",
+    "request": true,
+    "platform": null,
+    "zone": 1,
+    "top": 294.9,
+    "after_terminal": false
+   },
+   {
+    "off": 27,
+    "arr": 27,
+    "name": "Sabinovská, futbal aréna",
+    "base": "Sabinovská, futbal aréna",
     "request": false,
-    "platform": 2,
+    "platform": null,
     "zone": 1,
-    "top": 253.3,
-    "after_terminal": false
-   },
-   {
-    "off": 28,
-    "arr": 28,
-    "name": "*Duklianska 2",
-    "base": "Duklianska",
-    "request": true,
-    "platform": 2,
-    "zone": 1,
-    "top": 261.8,
-    "after_terminal": false
-   },
-   {
-    "off": 29,
-    "arr": 29,
-    "name": "*Šafárikova, cintorín 2",
-    "base": "Šafárikova, cintorín",
-    "request": true,
-    "platform": 2,
-    "zone": 1,
-    "top": 270.3,
+    "top": 305.2,
     "after_terminal": false
    },
    {
     "off": 30,
     "arr": 30,
-    "name": "Detská nemocnica 2",
-    "base": "Detská nemocnica",
-    "request": false,
-    "platform": 2,
+    "name": "*Duklianska",
+    "base": "Duklianska",
+    "request": true,
+    "platform": null,
     "zone": 1,
-    "top": 278.8,
+    "top": 315.6,
     "after_terminal": false
    },
    {
     "off": 31,
     "arr": 31,
-    "name": "Fakultná nemocnica 2",
-    "base": "Fakultná nemocnica",
-    "request": false,
-    "platform": 2,
+    "name": "*Šafárikova, cintorín",
+    "base": "Šafárikova, cintorín",
+    "request": true,
+    "platform": null,
     "zone": 1,
-    "top": 286.8,
+    "top": 325.9,
     "after_terminal": false
    },
    {
-    "off": 34,
-    "arr": 34,
-    "name": "*Kpt. Nálepku 1",
-    "base": "Kpt. Nálepku",
-    "request": true,
-    "platform": 1,
+    "off": 32,
+    "arr": 32,
+    "name": "Detská nemocnica",
+    "base": "Detská nemocnica",
+    "request": false,
+    "platform": null,
     "zone": 1,
-    "top": 294.1,
+    "top": 336.2,
+    "after_terminal": false
+   },
+   {
+    "off": 33,
+    "arr": 33,
+    "name": "Fakultná nemocnica",
+    "base": "Fakultná nemocnica",
+    "request": false,
+    "platform": null,
+    "zone": 1,
+    "top": 347.7,
+    "after_terminal": false
+   },
+   {
+    "off": 36,
+    "arr": 36,
+    "name": "*Kpt.Nálepku",
+    "base": "Kpt.Nálepku",
+    "request": true,
+    "platform": null,
+    "zone": 1,
+    "top": 357.9,
     "after_terminal": false
    }
   ],
@@ -40505,49 +40599,86 @@
    "school": [
     {
      "h": 5,
-     "m": 17,
+     "m": 16,
      "flags": "",
-     "x": 141.7
+     "x": 164.3
     },
     {
      "h": 6,
-     "m": 20,
+     "m": 16,
      "flags": "B",
-     "x": 141.7
+     "x": 164.3
     },
     {
      "h": 7,
-     "m": 14,
+     "m": 12,
      "flags": "",
-     "x": 141.7
+     "x": 164.3
     }
    ],
    "holiday": [
     {
      "h": 5,
-     "m": 17,
+     "m": 16,
      "flags": "",
-     "x": 198.4
+     "x": 164.3
     },
     {
      "h": 6,
-     "m": 20,
+     "m": 16,
      "flags": "B",
-     "x": 198.4
+     "x": 164.3
     },
     {
      "h": 7,
-     "m": 14,
+     "m": 12,
      "flags": "",
-     "x": 198.4
+     "x": 164.3
     }
    ],
-   "weekend": []
+   "weekend": [
+    {
+     "h": 5,
+     "m": 16,
+     "flags": "",
+     "x": 206.9
+    },
+    {
+     "h": 6,
+     "m": 16,
+     "flags": "B",
+     "x": 206.9
+    },
+    {
+     "h": 7,
+     "m": 12,
+     "flags": "",
+     "x": 206.9
+    }
+   ]
   },
   "legend": {
-   "B": "zo zast. Škultétyho po zast. F. nemocnica, ďalej ako linka 12 smer Sibírska"
+   "B": "po zast. F.nemocnica, ďalej ako linka 12 smer Sibírska"
   },
   "legend_raw": [
+   [
+    "L",
+    63.7,
+    168.7,
+    "školský prázdniny nedeľa,s"
+   ],
+   [
+    "L",
+    292.7,
+    155.2,
+    "Tolerancia odchodov +-2min."
+   ],
+   [
+    "R",
+    63.7,
+    279.5,
+    "viatok VYSVETLIVKY:"
+   ],
    [
     "R",
     83.2,
@@ -40557,24 +40688,18 @@
    [
     "R",
     102.3,
-    308.6,
-    "B zo zast. Škultétyho"
+    306.1,
+    "B po zast. F.nemocnica,"
    ],
    [
     "R",
     111.9,
-    311.1,
-    "po zast. F. nemocnica,"
-   ],
-   [
-    "R",
-    121.4,
     308.6,
     "ďalej ako linka 12 smer"
    ],
    [
     "R",
-    130.9,
+    121.4,
     308.6,
     "Sibírska"
    ],
@@ -40582,21 +40707,23 @@
     "R",
     292.7,
     306.1,
-    "Platnosť od 13.12.2026"
+    "Platnosť od 13.10.2025"
    ]
   ],
-  "notes": [],
-  "single_workday": false,
+  "notes": [
+   "Tolerancia odchodov +-2min."
+  ],
+  "single_workday": true,
   "edge_src": "cells",
   "cols": {
-   "h": 127.87,
-   "school": 153.14,
-   "holiday": 203.76,
+   "h": 150.54,
+   "school": 177.474,
+   "holiday": 249.1,
    "weekend": 249.1,
    "legend_right": true,
-   "b_holi": 196.0,
-   "b_week": 247.1,
-   "b_end": 303.8
+   "b_holi": 204.5,
+   "b_week": 204.5,
+   "b_end": 247.1
   },
   "hours": [
    4,
@@ -42971,10 +43098,10 @@
      "x": 141.7
     },
     {
-     "h": 13,
-     "m": 58,
+     "h": 14,
+     "m": 0,
      "flags": "A",
-     "x": 154.2
+     "x": 141.7
     },
     {
      "h": 15,
@@ -42983,10 +43110,10 @@
      "x": 141.7
     },
     {
-     "h": 15,
-     "m": 58,
+     "h": 16,
+     "m": 0,
      "flags": "A",
-     "x": 159.7
+     "x": 141.7
     },
     {
      "h": 17,

@@ -15,6 +15,6 @@ preto sa CP prepísali z PDF do opravy `data/gtfs-patches/1385_1386-dpmp-2026-12
 
 Pravidlo DPMP: čas na zastávke = odchod z prvej zastávky + posun uvedený pred názvom zastávky.
 PDF uvádza najdlhšie jazdné doby („Kratší čas jazdy … do 6:00, po 19:00 a cez víkend“).
-Linky 27 a 43 a školský spoj P: nové CP platia až po otvorení mosta na Jána Pavla II. – dovtedy podľa LCP 1.10.2026.
+Linky 27, 43 a školské spoje P, R: podľa aktualizovaného LCP z 10. 12. 2026 (obchádzka, kým sa neotvorí most na Jána Pavla II. – DPMP predpokladá od 19. 12. 2026; CP pre stav po otvorení zatiaľ nezverejnil).
 
 Generátor bol spúšťaný z pracovného adresára (cesty `--root`, `--holidays`, `--out` ako parametre).

@@ -1,36 +1,5 @@
 {
- "unmappedStops": [
-  {
-   "dir": "27|Hviezdna",
-   "i": 5,
-   "off": 7,
-   "name": "*Mestská hala 2",
-   "base": "Mestská hala",
-   "platform": 2,
-   "zone": 1,
-   "gtfsCandidates": []
-  },
-  {
-   "dir": "27|Terchovská",
-   "i": 10,
-   "off": 15,
-   "name": "*Mestská hala 1",
-   "base": "Mestská hala",
-   "platform": 1,
-   "zone": 1,
-   "gtfsCandidates": []
-  },
-  {
-   "dir": "43|Nemocnica, Kpt. Nálepku",
-   "i": 2,
-   "off": 4,
-   "name": "*Mestská hala 1",
-   "base": "Mestská hala",
-   "platform": 1,
-   "zone": 1,
-   "gtfsCandidates": []
-  }
- ],
+ "unmappedStops": [],
  "mappingConflicts": [
   {
    "dir": "1|Solivar",
@@ -393,16 +362,46 @@
    ]
   },
   {
+   "dir": "27|Hviezdna",
+   "i": 10,
+   "name": "Divadlo J.Záborského",
+   "votes": [
+    [
+     "330",
+     30
+    ],
+    [
+     "601",
+     8
+    ]
+   ]
+  },
+  {
    "dir": "27|Terchovská",
    "i": 7,
-   "name": "Veľká pošta 2",
+   "name": "Veľká pošta",
    "votes": [
+    [
+     "217",
+     67
+    ],
     [
      "474",
      4
+    ]
+   ]
+  },
+  {
+   "dir": "27|Terchovská",
+   "i": 8,
+   "name": "Čierny most",
+   "votes": [
+    [
+     "218",
+     65
     ],
     [
-     "217",
+     "458",
      2
     ]
    ]
@@ -609,20 +608,20 @@
    "467": 2
   },
   "Čierny most#1": {
-   "4": 23,
+   "4": 22,
    "457": 1
   },
   "Divadlo Jonáša Záb.#1": {
-   "330": 21
+   "330": 20
   },
   "Na Hlavnej#1": {
-   "2": 21
+   "2": 20
   },
   "Trojica#1": {
-   "1": 21
+   "1": 20
   },
   "Duklianska#2": {
-   "78": 8
+   "78": 6
   },
   "Rázcestie Kúty#1": {
    "79": 2
@@ -663,22 +662,21 @@
    "342": 1
   },
   "Duklianska#1": {
-   "214": 7
+   "214": 6
   },
   "Trojica#2": {
-   "215": 23,
+   "215": 22,
    "449": 3
   },
   "Na Hlavnej#2": {
-   "216": 23
+   "216": 22
   },
   "Veľká pošta#2": {
    "217": 23,
-   "474": 4
+   "474": 3
   },
   "Čierny most#2": {
-   "218": 23,
-   "458": 1
+   "218": 23
   },
   "Železničná stanica#2": {
    "241": 18,
@@ -759,19 +757,19 @@
    "187": 5
   },
   "Volgogradská#1": {
-   "188": 9
+   "188": 8
   },
   "Nám. Kráľ. pokoja#1": {
-   "189": 9
+   "189": 8
   },
   "VUKOV#1": {
-   "190": 9
+   "190": 8
   },
   "Centrum#1": {
-   "191": 10
+   "191": 9
   },
   "Prostějovská#1": {
-   "192": 10
+   "192": 9
   },
   "Sídlisko III#1": {
    "430": 8
@@ -818,19 +816,19 @@
    "432": 4
   },
   "Bajkalská#1": {
-   "422": 3
+   "422": 2
   },
   "Veter. nemocnica#1": {
    "511": 1
   },
   "Rázc. Šidlovec#2": {
-   "237": 5
+   "237": 4
   },
   "Pod Skalkou#2": {
-   "238": 5
+   "238": 4
   },
   "Mičurinova#2": {
-   "239": 5
+   "239": 4
   },
   "Sabinovská, fut.aréna#2": {
    "240": 2
@@ -949,7 +947,7 @@
    "212": 7
   },
   "Dilongova#1": {
-   "118": 6
+   "118": 5
   },
   "Sládkovičova#1": {
    "119": 4
@@ -1063,7 +1061,7 @@
    "121": 3
   },
   "Vajanského#1": {
-   "28": 2
+   "28": 1
   },
   "Pavlovičovo nám.#1": {
    "186": 1
@@ -1075,22 +1073,22 @@
    "184": 1
   },
   "SOŠ lesnícka#1": {
-   "182": 3
+   "182": 2
   },
   "Kollárova#1": {
-   "181": 4
+   "181": 3
   },
   "Sázavského#1": {
-   "180": 4
+   "180": 3
   },
   "Odborárska#1": {
-   "179": 4
+   "179": 3
   },
   "M. Čulena#1": {
-   "178": 3
+   "178": 2
   },
   "Veterinár. nemocnica#1": {
-   "511": 2
+   "511": 1
   },
   "Jánošíkova#1": {
    "146": 2
@@ -1150,13 +1148,13 @@
    "257": 1
   },
   "Šafárikova, cintorín#2": {
-   "115": 3
+   "115": 1
   },
   "Detská nemocnica#2": {
-   "116": 2
+   "116": 1
   },
   "Fakultná nemocnica#2": {
-   "117": 2
+   "117": 1
   },
   "Lesík delostrelcov#2": {
    "210": 1
@@ -1385,10 +1383,10 @@
    "29": 1
   },
   "Zimný štadión#1": {
-   "32": 2
+   "32": 1
   },
   "Pod Kalváriou#1": {
-   "33": 2
+   "33": 1
   },
   "Centrál#2": {
    "319": 1
@@ -1597,7 +1595,7 @@
    "284": 1
   },
   "Sabinovská, fut. aréna#2": {
-   "240": 3
+   "240": 2
   },
   "Sekčovská#2": {
    "327": 1
@@ -1720,48 +1718,6 @@
   "Spinea, Záturecká#1": {
    "420": 1
   },
-  "Terchovská#1": {
-   "515": 1
-  },
-  "Súľovská#1": {
-   "516": 1
-  },
-  "Ku Brezinám#1": {
-   "572": 1
-  },
-  "Slávičia#1": {
-   "504": 1
-  },
-  "Pod Kam. baňou#2": {
-   "27": 1
-  },
-  "Vodárenská#2": {
-   "571": 1
-  },
-  "Hviezdna#2": {
-   "570": 1
-  },
-  "Hviezdna#1": {
-   "562": 1
-  },
-  "Vodárenská#1": {
-   "563": 1
-  },
-  "Pod Kam. baňou#1": {
-   "286": 1
-  },
-  "Slávičia#2": {
-   "505": 1
-  },
-  "Ku Brezinám#2": {
-   "573": 1
-  },
-  "Súľovská#2": {
-   "569": 1
-  },
-  "Terchovská#2": {
-   "568": 1
-  },
   "Delňa#1": {
    "67": 4
   },
@@ -1815,7 +1771,7 @@
   },
   "Kpt. Nálepku#1": {
    "113": 1,
-   "269": 4
+   "269": 3
   },
   "Plzenská#2": {
    "175": 1
@@ -1919,9 +1875,6 @@
   "Borkút#2": {
    "522": 1
   },
-  "Pod Kamennou baňou#1": {
-   "286": 1
-  },
   "Solivar#4": {
    "628": 1
   },
@@ -2024,7 +1977,7 @@
   {
    "stop": "Čierny most#1",
    "stop_ids": {
-    "4": 23,
+    "4": 22,
     "457": 1
    }
   },
@@ -2045,7 +1998,7 @@
   {
    "stop": "Trojica#2",
    "stop_ids": {
-    "215": 23,
+    "215": 22,
     "449": 3
    }
   },
@@ -2053,14 +2006,7 @@
    "stop": "Veľká pošta#2",
    "stop_ids": {
     "217": 23,
-    "474": 4
-   }
-  },
-  {
-   "stop": "Čierny most#2",
-   "stop_ids": {
-    "218": 23,
-    "458": 1
+    "474": 3
    }
   },
   {
@@ -2165,7 +2111,7 @@
    "stop": "Kpt. Nálepku#1",
    "stop_ids": {
     "113": 1,
-    "269": 4
+    "269": 3
    }
   }
  ],
@@ -3029,8 +2975,14 @@
   {
    "dir": "27|Hviezdna",
    "letter": "A",
-   "text": "po DJZ, ďalej ako linka 11",
+   "text": "po DJZ",
    "kind": "trunc"
+  },
+  {
+   "dir": "27|Hviezdna",
+   "letter": "B",
+   "text": "zo zast. DJZ",
+   "kind": "start"
   },
   {
    "dir": "27|Hviezdna",
@@ -3041,13 +2993,19 @@
   },
   {
    "dir": "27|Terchovská",
-   "letter": "B",
-   "text": "po zastávku Veľká pošta",
+   "letter": "V",
+   "text": "po Veľkú poštu",
    "kind": "trunc"
   },
   {
    "dir": "27|Terchovská",
-   "letter": "C",
+   "letter": "D",
+   "text": "zo zastávky Duklianska",
+   "kind": "start"
+  },
+  {
+   "dir": "27|Terchovská",
+   "letter": "E",
    "text": "zo zastávky Veľká pošta",
    "kind": "start"
   },
@@ -3205,7 +3163,7 @@
   {
    "dir": "34|Sídlisko III",
    "letter": "D",
-   "text": "po Škultétyho, ďalej ako 43",
+   "text": "po Priem. cen., ďalej ako 43",
    "kind": "trunc"
   },
   {
@@ -3332,10 +3290,10 @@
    "kind": "trunc"
   },
   {
-   "dir": "43|Nemocnica, Kpt. Nálepku",
+   "dir": "43|Nemocnica",
    "letter": "B",
-   "text": "zo zast. Škultétyho po zast. F. nemocnica, ďalej ako linka 12 smer Sibírska",
-   "kind": "startTrunc"
+   "text": "po zast. F.nemocnica, ďalej ako linka 12 smer Sibírska",
+   "kind": "trunc"
   },
   {
    "dir": "44|Dulova Ves",
@@ -4653,6 +4611,82 @@
    "why": "koniec na stop_id 457 namiesto 4 (Čierny most; tak končia spoje linky v GTFS)"
   },
   {
+   "trip": "dpmp1312_27_Hviezdna_s0805A",
+   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_s1005A",
+   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_s1805A",
+   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_s2007A",
+   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_h1005A",
+   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_h1805A",
+   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_h2007A",
+   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_w0706Z",
+   "why": "variant zo vzoru 1386_255: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_w0906Z",
+   "why": "variant zo vzoru 1386_268: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_w1106Z",
+   "why": "variant zo vzoru 1386_272: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_w1306Z",
+   "why": "variant zo vzoru 1386_279: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_w1506Z",
+   "why": "variant zo vzoru 1386_281: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_w1706Z",
+   "why": "variant zo vzoru 1386_283: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
+  },
+  {
+   "trip": "dpmp1312_27_Hviezdna_w1906Z",
+   "why": "variant zo vzoru 1386_930: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
+  },
+  {
+   "trip": "dpmp1312_27_Terchovs_s0724V",
+   "why": "koniec na stop_id 474 namiesto 217 (Veľká pošta; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Terchovs_s0928V",
+   "why": "koniec na stop_id 474 namiesto 217 (Veľká pošta; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Terchovs_s1728V",
+   "why": "koniec na stop_id 474 namiesto 217 (Veľká pošta; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Terchovs_h0928V",
+   "why": "koniec na stop_id 474 namiesto 217 (Veľká pošta; tak končia spoje linky v GTFS)"
+  },
+  {
+   "trip": "dpmp1312_27_Terchovs_h1728V",
+   "why": "koniec na stop_id 474 namiesto 217 (Veľká pošta; tak končia spoje linky v GTFS)"
+  },
+  {
    "trip": "dpmp1312_28_Lubotice_s0514NA",
    "why": "variant zo vzoru 1386_6685: odchýlky od PDF Nižnianska:6/6 Kalinčiakova:6/6 Ľubotice:6/0 (rovnaké ako vzor voči starému PDF)"
   },
@@ -5065,7 +5099,7 @@
    "why": "koniec na stop_id 457 namiesto 4 (Čierny most; tak končia spoje linky v GTFS)"
   },
   {
-   "trip": "dpmp1312_46_KptNalep_s1358A",
+   "trip": "dpmp1312_46_KptNalep_s1400A",
    "why": "retimed: vzor 1386_1579 (14:57A) prečasovaný na nové posuny PDF; A: trasa „na Solivar“ = „po Soľnobanskú a Solivar“; zmenilo sa len pokračovanie (linka 1 → 19, väzba sa nepreberá)"
   },
   {
@@ -5073,7 +5107,7 @@
    "why": "koniec na stop_id 457 namiesto 4 (Čierny most; tak končia spoje linky v GTFS)"
   },
   {
-   "trip": "dpmp1312_46_KptNalep_s1558A",
+   "trip": "dpmp1312_46_KptNalep_s1600A",
    "why": "retimed: vzor 1386_1579 (14:57A) prečasovaný na nové posuny PDF; A: trasa „na Solivar“ = „po Soľnobanskú a Solivar“; zmenilo sa len pokračovanie (linka 1 → 19, väzba sa nepreberá)"
   },
   {
@@ -5123,101 +5157,22 @@
   {
    "trip": "dpmp1312_N1_SolivarP_h0420A",
    "why": "koniec na stop_id 450 namiesto 241 (Železničná stanica; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_s0805A",
-   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_s1005A",
-   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_s1805A",
-   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_s2007A",
-   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_h1005A",
-   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_h1805A",
-   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_h2007A",
-   "why": "koniec na stop_id 601 namiesto 330 (Divadlo J. Záborského; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_w0706Z",
-   "why": "variant zo vzoru 1386_255: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_w0906Z",
-   "why": "variant zo vzoru 1386_268: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_w1106Z",
-   "why": "variant zo vzoru 1386_272: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_w1306Z",
-   "why": "variant zo vzoru 1386_279: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_w1506Z",
-   "why": "variant zo vzoru 1386_281: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_w1706Z",
-   "why": "variant zo vzoru 1386_283: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
-  },
-  {
-   "trip": "dpmp1312_27_Hviezdna_w1906Z",
-   "why": "variant zo vzoru 1386_930: odchýlky od PDF Slávičia:1/1 Pod Kamen. baňou:1/1 Budovateľská:1/1 Pekárne:1/1 Priemyselné centrum:1/1 Štúrova:1/1 Čierny most:1/1 Divadlo J.Záborského:1/1 Na Hlavnej:1/1 Trojica:1/1 Duklianska:1/1 Šafárikova - cintorín:1/1 Vodárenská:1/1 Hviezdna:1/0 (rovnaké ako vzor voči starému PDF)"
-  },
-  {
-   "trip": "dpmp1312_27_Terchovs_s0724V",
-   "why": "koniec na stop_id 474 namiesto 217 (Veľká pošta; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Terchovs_s0928V",
-   "why": "koniec na stop_id 474 namiesto 217 (Veľká pošta; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Terchovs_s1728V",
-   "why": "koniec na stop_id 474 namiesto 217 (Veľká pošta; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Terchovs_h0928V",
-   "why": "koniec na stop_id 474 namiesto 217 (Veľká pošta; tak končia spoje linky v GTFS)"
-  },
-  {
-   "trip": "dpmp1312_27_Terchovs_h1728V",
-   "why": "koniec na stop_id 474 namiesto 217 (Veľká pošta; tak končia spoje linky v GTFS)"
   }
  ],
  "summary": {
   "counts": {
-   "new:synth": 3649,
+   "new:synth": 3737,
    "new:retimed": 70,
    "new:unhandled": 36,
-   "new:template": 173,
+   "new:template": 180,
    "new:path": 14,
    "new:explicit": 9,
-   "old:synth": 88,
-   "old:template": 7,
-   "school:pdf": 13,
-   "school:unhandled": 3,
-   "gtfsCopy:P/R": 2
+   "school:pdf": 15,
+   "school:unhandled": 3
   },
   "trips": 4025,
-  "links": 52,
-  "unresolvedLinks": 22,
+  "links": 50,
+  "unresolvedLinks": 24,
   "unhandled": 39,
   "uncertain": 357,
   "days": {
@@ -5226,17 +5181,6 @@
    "dpmp1312_SN": 63
   }
  },
- "terminalVotes": [
-  {
-   "dir": "43|Nemocnica, Kpt. Nálepku",
-   "i": 0,
-   "name": "Železničná stanica 1",
-   "chosen": "35",
-   "votes": {
-    "35": 6
-   }
-  }
- ],
  "school": [
   {
    "letter": "A",
@@ -5319,7 +5263,29 @@
   },
   {
    "letter": "P",
-   "skipped": "P: nový CP platí až po obnovení mosta — použitá kópia GTFS 1386"
+   "trip": "dpmp1312_skolsky_P_708",
+   "sameAsGtfs1386": true,
+   "stops": 18,
+   "mapping": [
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter"
+   ]
   },
   {
    "letter": "D",
@@ -5507,6 +5473,25 @@
    ]
   },
   {
+   "letter": "R",
+   "trip": "dpmp1312_skolsky_R_738",
+   "sameAsGtfs1386": true,
+   "stops": 11,
+   "mapping": [
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter",
+    "gtfs-same-letter"
+   ]
+  },
+  {
    "letter": "S",
    "trip": "dpmp1312_skolsky_S_710",
    "sameAsGtfs1386": true,
@@ -5655,6 +5640,18 @@
    "want": "linka 18",
    "candidates": [],
    "why": "v CP linky 18 nie je spoj, ktorý by na Čierny most nadväzoval do 3 min (kratší čas jazdy mimo špičky / pokračovanie mimo linkových CP)"
+  },
+  {
+   "from": "dpmp1312_46_KptNalep_s1400A",
+   "want": "linka 19",
+   "candidates": [],
+   "why": "PDF nesedí v čase/mieste: spoj končí Solivar 14:10, linka 19 tam začína 14:08 (dpmp1312_19_Nemocnic_s1408)"
+  },
+  {
+   "from": "dpmp1312_46_KptNalep_s1600A",
+   "want": "linka 19",
+   "candidates": [],
+   "why": "PDF nesedí v čase/mieste: spoj končí Solivar 16:10, linka 19 tam začína 16:08 (dpmp1312_19_Nemocnic_s1608)"
   }
  ]
 }
