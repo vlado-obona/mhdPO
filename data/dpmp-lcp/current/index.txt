@@ -678,263 +678,57 @@ Nasledujúci
  
  
  
- 
- 
- 
 
 
- 
 
 
- Odkiaľ (Štvrť): 
 
-Centrum
 
- --- Trojica
 
- --- Veľká pošta
 
-Stanica
+ <input type="text" class="form-control dp-place" name="from_txt" value=""
+ data-target="from" data-url="/ajax/ajax_search_place.php"
+ placeholder="Odkiaľ – zastávka alebo štvrť" aria-label="Odkiaľ" autocomplete="off">
 
-Sídlisko III
 
- --- Sídlisko III
 
- --- N. Kráľ. pokoja
 
-Sekčov
 
- --- L. Novomeského
 
- --- Sibírska
 
-Šváby
+ <input type="text" class="form-control dp-place" name="to_txt" value=""
+ data-target="to" data-url="/ajax/ajax_search_place.php"
+ placeholder="Kam – zastávka alebo štvrť" aria-label="Kam" autocomplete="off">
 
-17. novembra
 
-Sídlisko II
 
- --- Obr. mieru
 
- --- M. Čulena
 
- --- Levočská
 
-Nemocnica
 
-Kollárova
 
-Budovateľská
 
-Sabinovská
 
-Solivar
 
-Šebastová
 
-Dúbrava
 
-Petrovanská
 
-Šarišské Lúky
 
-Veľký Šariš
 
-Košická
 
-Delňa
 
-Šidlovec
 
-Rúrky
 
-Širpo
 
-Ľubotice
 
-Kalvária
 
-Kúty
 
-Cemjata
 
-Vydumanec
 
-Malý Šariš
 
-Šalgovík
 
-Fintice
 
-Haniska
 
-Kanaš
-
-Záborské
-
-Bzenov
-
-Teriakovce
-
-Ruská Nová Ves
-
-Surdok
-
-K Surdoku
-
- 
-
-
- 
-
-
-
--- zastávka --
-
-
- 
- 
- 
- 
-
-
- 
-
-
- Kam (Štvrť): 
-
- 
-Centrum
-
- --- Trojica
-
- --- Veľká pošta
-
-Stanica
-
-Sídlisko III
-
- --- Sídlisko III
-
- --- N. Kráľ. pokoja
-
-Sekčov
-
- --- L. Novomeského
-
- --- Sibírska
-
-Šváby
-
-17. novembra
-
-Sídlisko II
-
- --- Obr. mieru
-
- --- M. Čulena
-
- --- Levočská
-
-Nemocnica
-
-Kollárova
-
-Budovateľská
-
-Sabinovská
-
-Solivar
-
-Šebastová
-
-Dúbrava
-
-Petrovanská
-
-Šarišské Lúky
-
-Veľký Šariš
-
-Košická
-
-Delňa
-
-Šidlovec
-
-Rúrky
-
-Širpo
-
-Ľubotice
-
-Kalvária
-
-Kúty
-
-Cemjata
-
-Vydumanec
-
-Malý Šariš
-
-Šalgovík
-
-Fintice
-
-Haniska
-
-Kanaš
-
-Záborské
-
-Bzenov
-
-Teriakovce
-
-Ruská Nová Ves
-
-Surdok
-
-K Surdoku
-
- 
-
- 
- 
-
-
-
--- zastávka --
-
-
- 
- 
- 
- 
-
-
-
-Pracovný deň
-
-Prázdniny - Pracovný deň
-
-Sobota, nedeľa, sviatok
-
-
- 
- 
-
-
- 
- 
- 
- 
- 
-
- 
- 
- 
 
  
  

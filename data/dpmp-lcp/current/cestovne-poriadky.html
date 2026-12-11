@@ -511,166 +511,59 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
         <div class="tab-content">              
           <!-- Vyhľadanie spojenia -->              
           <div class="tab-pane fade show active" id="pane-spojenie" role="tabpanel" aria-labelledby="tab-spojenie">                
-            <form action="search" method="post">                  
-              <div class="row g-3 align-items-center">                    
-                <div class="col-12 col-lg">                      
-                  <div class="input-group dp-field">                        
-                    <span class="input-group-text">
-                      <i class="bi bi-flag"></i>
-                    </span>                        
-                    <select name="sfrom" id="sfrom" class="form-select" aria-label="Odkiaľ">
-					<option value="0">
-					Odkiaľ (Štvrť): 
-					</option>
-					<option value="8,10">Centrum</option>
-<option value="8"> --- Trojica</option>
-<option value="10"> --- Veľká pošta</option>
-<option value="13">Stanica</option>
-<option value="1,100">Sídlisko III</option>
-<option value="1"> --- Sídlisko III</option>
-<option value="100"> --- N. Kráľ. pokoja</option>
-<option value="97,116">Sekčov</option>
-<option value="97"> --- L. Novomeského</option>
-<option value="116"> --- Sibírska</option>
-<option value="17">Šváby</option>
-<option value="88">17. novembra</option>
-<option value="71,118,152">Sídlisko II</option>
-<option value="71"> --- Obr. mieru</option>
-<option value="118"> --- M. Čulena</option>
-<option value="152"> --- Levočská</option>
-<option value="140">Nemocnica</option>
-<option value="124">Kollárova</option>
-<option value="67">Budovateľská</option>
-<option value="7">Sabinovská</option>
-<option value="50">Solivar</option>
-<option value="30">Šebastová</option>
-<option value="79">Dúbrava</option>
-<option value="236">Petrovanská</option>
-<option value="38">Šarišské Lúky</option>
-<option value="151">Veľký Šariš</option>
-<option value="15">Košická</option>
-<option value="156">Delňa</option>
-<option value="208">Šidlovec</option>
-<option value="199">Rúrky</option>
-<option value="111">Širpo</option>
-<option value="228">Ľubotice</option>
-<option value="214">Kalvária</option>
-<option value="174">Kúty</option>
-<option value="255">Cemjata</option>
-<option value="251">Vydumanec</option>
-<option value="179">Malý Šariš</option>
-<option value="219">Šalgovík</option>
-<option value="196">Fintice</option>
-<option value="205">Haniska</option>
-<option value="243">Kanaš</option>
-<option value="232">Záborské</option>
-<option value="260">Bzenov</option>
-<option value="272">Teriakovce</option>
-<option value="269">Ruská Nová Ves</option>
-<option value="177">Surdok</option>
-<option value="172">K Surdoku</option>
-	
+            <form action="search" method="post">     
+<div class="row g-3 align-items-center">
 
-				</select>
-                  </div> 
-<div class="input-group dp-field mt-1">
-<span class="input-group-text"><i class="bi bi-flag"></i></span>
-<select name="zfrom" class="form-select" id="zfrom">
-<option value="0">--  zastávka --</option>
-</select>
-</div>                   
-                </div>                    
-                <div class="col-12 col-lg">                      
-                  <div class="input-group dp-field">                        
-                    <span class="input-group-text">
-                      <i class="bi bi-flag-fill"></i>
-                    </span>                        
-                    <select name="snach" id="snach" class="form-select"  aria-label="Kam">
-					<option value="0">
-					Kam (Štvrť): 
-					</option>
-					
-					<option value="8,10">Centrum</option>
-<option value="8"> --- Trojica</option>
-<option value="10"> --- Veľká pošta</option>
-<option value="13">Stanica</option>
-<option value="1,100">Sídlisko III</option>
-<option value="1"> --- Sídlisko III</option>
-<option value="100"> --- N. Kráľ. pokoja</option>
-<option value="97,116">Sekčov</option>
-<option value="97"> --- L. Novomeského</option>
-<option value="116"> --- Sibírska</option>
-<option value="17">Šváby</option>
-<option value="88">17. novembra</option>
-<option value="71,118,152">Sídlisko II</option>
-<option value="71"> --- Obr. mieru</option>
-<option value="118"> --- M. Čulena</option>
-<option value="152"> --- Levočská</option>
-<option value="140">Nemocnica</option>
-<option value="124">Kollárova</option>
-<option value="67">Budovateľská</option>
-<option value="7">Sabinovská</option>
-<option value="50">Solivar</option>
-<option value="30">Šebastová</option>
-<option value="79">Dúbrava</option>
-<option value="236">Petrovanská</option>
-<option value="38">Šarišské Lúky</option>
-<option value="151">Veľký Šariš</option>
-<option value="15">Košická</option>
-<option value="156">Delňa</option>
-<option value="208">Šidlovec</option>
-<option value="199">Rúrky</option>
-<option value="111">Širpo</option>
-<option value="228">Ľubotice</option>
-<option value="214">Kalvária</option>
-<option value="174">Kúty</option>
-<option value="255">Cemjata</option>
-<option value="251">Vydumanec</option>
-<option value="179">Malý Šariš</option>
-<option value="219">Šalgovík</option>
-<option value="196">Fintice</option>
-<option value="205">Haniska</option>
-<option value="243">Kanaš</option>
-<option value="232">Záborské</option>
-<option value="260">Bzenov</option>
-<option value="272">Teriakovce</option>
-<option value="269">Ruská Nová Ves</option>
-<option value="177">Surdok</option>
-<option value="172">K Surdoku</option>
-	
+  <!-- Odkiaľ / Kam pod sebou -->
+  <div class="col-12 col-lg-7">
+    <div class="d-grid gap-2">
+      <div class="position-relative dp-place-wrap">
+        <div class="input-group dp-field">
+          <span class="input-group-text"><i class="bi bi-flag"></i></span>
+          <input type="text" class="form-control dp-place" name="from_txt" value=""
+                 data-target="from" data-url="/ajax/ajax_search_place.php"
+                 placeholder="Odkiaľ – zastávka alebo štvrť" aria-label="Odkiaľ" autocomplete="off">
+        </div>
+        <input type="hidden" name="from" value="">
+      </div>
 
-				</select>                    
-                  </div>   
-<div class="input-group dp-field mt-1">
-<span class="input-group-text"><i class="bi  bi-flag-fill"></i></span>
-<select name="znach" class="form-select" id="znach">
-<option value="0">--  zastávka --</option>
-</select>
-</div>                 
-                </div> 
-      
-                <div class="col-6 col-lg-3">                
-<div class="input-group dp-field">
-<span class="input-group-text"><i class="bi  bi-calendar2-date"></i></span>
-<select name="den" class="form-select" id="den">
-<option value="1" selected>Pracovný deň</option>
-<option value="6"  >Prázdniny - Pracovný deň</option>
-<option value="7" >Sobota, nedeľa, sviatok</option>
-</select>
-</div>      
-                  <div class="input-group dp-field mt-1">                        
-                    <span class="input-group-text">
-                      <i class="bi bi-clock"></i>
-                    </span>                        
-                    <input class="form-control" type="time" name="cas" aria-label="Čas">                      
-                  </div>                    
-                </div>                    
-                <div class="col-6 col-lg-1 text-lg-end">                      
-                  <button class="btn btn-dp-ghost dp-btn-submit d-inline-flex align-items-center justify-content-center gap-3 px-4 py-3 fw-semibold" type="submit">
-                    <i class="bi bi-search"></i>                      
-                  </button>                    
-                </div>                  
-              </div>
+      <div class="position-relative dp-place-wrap">
+        <div class="input-group dp-field">
+          <span class="input-group-text"><i class="bi bi-flag-fill"></i></span>
+          <input type="text" class="form-control dp-place" name="to_txt" value=""
+                 data-target="to" data-url="/ajax/ajax_search_place.php"
+                 placeholder="Kam – zastávka alebo štvrť" aria-label="Kam" autocomplete="off">
+        </div>
+        <input type="hidden" name="to" value="">
+      </div>
+    </div>
+  </div>
+
+  <!-- Dátum / Čas pod sebou (na mobile vedľa seba) -->
+  <div class="col-12 col-lg-4">
+    <div class="row g-2">
+      <div class="col-6 col-lg-12">
+        <div class="input-group dp-field">
+          <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+          <input class="form-control" type="date" name="datum" value="" aria-label="Dátum" required>
+        </div>
+      </div>
+      <div class="col-6 col-lg-12">
+        <div class="input-group dp-field">
+          <span class="input-group-text"><i class="bi bi-clock"></i></span>
+          <input class="form-control" type="time" name="cas" value="" aria-label="Čas" required>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-1 text-lg-end">
+    <button class="btn btn-dp-ghost dp-btn-submit d-inline-flex align-items-center justify-content-center gap-3 px-4 py-3 fw-semibold" type="submit">
+      <i class="bi bi-search"></i>
+    </button>
+  </div>
+</div>
+
                    
             </form>              
           </div>              
@@ -695,7 +588,7 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
                   </div>                    
                 </div>                    
                 <div class="col-12 col-lg-3">                      
-                  <button class="btn btn-dp-ghost w-100 d-inline-flex align-items-center justify-content-between gap-3 px-4 py-3 fw-semibold" type="button" id="cpbutton">                        Zobraziť 
+                  <button class="btn btn-dp-ghost w-100 d-inline-flex align-items-center justify-content-between gap-3 px-4 py-3 fw-semibold" type="submit">                        Zobraziť 
                     <i class="bi bi-arrow-right"></i>                      
                   </button>                    
                 </div>                  
@@ -716,7 +609,7 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
                   </div>                    
                 </div>                    
                 <div class="col-12 col-lg-3">                      
-                  <button class="btn btn-dp-ghost w-100 d-inline-flex align-items-center justify-content-between gap-3 px-4 py-3 fw-semibold" type="button" id="odchod">                        Zobraziť 
+                  <button class="btn btn-dp-ghost w-100 d-inline-flex align-items-center justify-content-between gap-3 px-4 py-3 fw-semibold" type="button">                        Zobraziť 
                     <i class="bi bi-arrow-right"></i>                      
                   </button>                    
                 </div>                  
@@ -1134,6 +1027,6 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/main.js"></script>
-<script type="text/javascript" src="/script.php?script=0,39,,55,50"></script>
+<script type="text/javascript" src="/script.php?script=0,39,,55,60"></script>
 </body>
 </html>
