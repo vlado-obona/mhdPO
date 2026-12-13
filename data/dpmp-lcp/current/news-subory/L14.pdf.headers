@@ -1,11 +1,11 @@
 HTTP/2 200 
 server: nginx
-date: Sun, 13 Dec 2026 06:25:07 GMT
+date: Sun, 13 Dec 2026 10:25:04 GMT
 content-type: application/pdf
 expires: Thu, 19 Nov 1981 08:52:00 GMT
 cache-control: no-store, no-cache, must-revalidate
 pragma: no-cache
-set-cookie: PHPSESSID=6d82e612304d918b6edea70bba9039b5; path=/; HttpOnly
+set-cookie: PHPSESSID=e2597698a2d70cd08de627f74ab15e08; path=/; HttpOnly
 x-vhost-debug: 55d12fb8bb1a397498c92bacee8ba8350368eefcbf03fccac1a079a56d4c3395
 alt-svc: h3=":443"; ma=86400
 
