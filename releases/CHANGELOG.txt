@@ -12,20 +12,21 @@ Od v1.4.0 sú súbory v GitHub Releases repozitára vlado-obona/mhdPO.
 
 Dáta: oficiálne cestovné poriadky DPMP (GTFS, vydavateľ R&G PLUS),
 od v1.3.0 doplnené o zmeny vyhlásené DPMP (oznam + linkové CP v PDF).
-Aktuálne obdobie platnosti: 31. 10. 2026 – 30. 6. 2027. Do 12. 12.
-CP DPMP od 1. 10. 2026, od 13. 12. nové CP DPMP (z oficiálneho PDF;
-vianočné CP DPMP zatiaľ nezverejnil – platí bežný CP, vo sviatky
-nedeľný, cez prázdniny prázdninový). Po vydaní nových cestovných
-poriadkov treba stiahnuť novú verziu aplikácie.
+Aktuálne obdobie platnosti: 13. 12. 2026 – 30. 6. 2027. Nové CP DPMP
+od 13. 12. 2026 (GTFS DPMP 1387 do 31. 12. vrátane vianočných dní;
+od 19. 12. linky 27 a 43 opäť cez most na Jána Pavla II.), od 1. 1.
+2027 bežný CP – vo sviatky nedeľný, cez prázdniny prázdninový. Po
+vydaní nových cestovných poriadkov treba stiahnuť novú verziu
+aplikácie.
 
 ----------------------------------------------------------------
 v1.7.5  (25. 11. 2026)
 ----------------------------------------------------------------
 - Odkiaľ Kam Plus sa dá kúpiť aj v appke pre iPhone (App Store).
 - Nové cestovné poriadky DPMP od 13. 12. 2026 (všetky linky, čísla
-  nástupíšť, nové a zrušené spoje). Bez vianočných CP platí bežný CP
-  (vo sviatky nedeľný, cez prázdniny prázdninový). Zastávka Na Hlavnej
-  je počas vianočných trhov posunutá asi o 100 m.
+  nástupíšť, nové a zrušené spoje) aj cez Vianoce. Od 19. 12. linky
+  27 a 43 opäť cez most na Jána Pavla II. Zastávka Na Hlavnej je
+  počas vianočných trhov posunutá asi o 100 m.
 - Čas pri hľadaní spojenia sa neoreže ani pri väčšom písme.
 
 ----------------------------------------------------------------
