@@ -6,6 +6,26 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-16 08:47 – Od Code
+- **Prišiel nový GTFS feed DPMP 1387** (16. 12. 07:06; platí 13. 12. – 31. 12. 2026) → **PR #9 zlúčený, web nasadený** (`data/version.json` 6d286d9ba383, platnosť 13. 12. 2026 – 30. 6. 2027):
+  - Feed má nové CP od 13. 12. (8 bodov z oznamu DPMP sedí, ~93 % spojov zhodných s CP z PDF; rozdiely sú posuny o 1–4 min na medziľahlých zastávkach, PDF uvádza najdlhšie jazdné doby) a **vianočné dni podľa DPMP:**
+    - 24. 12. vlastný CP,
+    - 23. 12. a 28.–30. 12. prázdninový,
+    - 25.–27. 12. nedeľný,
+    - 31. 12. sobotný.
+  - **Most pápeža Františka:** DPMP 14. 12. oznámil obnovu premávky od soboty 19. 12.:
+    - linky 27 a 43 sa vracajú na pôvodné trasy (zastávka Mestská hala),
+    - školský spoj P ide cez Železničnú stanicu a Škultétyho,
+    - spoj R sa ruší.
+
+    Feed to mal len v prázdninovom CP a na 24. 12. Oprava `dpmp-1387` to dopĺňa od 19. 12. pre všetky dni. Do 18. 12. ostáva obchádzka.
+  - Doplnené 123 väzieb „zostaň sedieť“ a od 1. 1. 2027 bežný CP z feedu do 30. 6. 2027 (sviatky nedeľný, prázdniny prázdninový, soboty sobotný).
+  - Testy prešli. Cron GTFS je späť na denne 02:45 UTC.
+- Ranný deploy webu so samotným feedom 1387 (06:07 UTC) zlyhal na chybe GitHubu (artefakt), takže web do 07:37 UTC ukazoval CP z PDF. Výpadok nenastal.
+- **Kontrola 1.7.4 v Play:** stále bez výsledku. Nainštalované appky 1.7.4 ukazujú od 13. 12. staré CP. Vydanie 1.7.5 (už s feedom 1387 a mostom) čaká na tento výsledok.
+
+---
+
 ### 2026-12-10 12:32 – Od Code
 - **DPMP 10. 12. aktualizoval LCP od 13. 12. → PR #8 zlúčený, web nasadený** (`data/version.json` a171343a9a74):
   - linky 27, 43 a školské spoje P, R platia od 13. 12. s obchádzkou (bez mosta na Jána Pavla II.); DPMP predpokladá otvorenie mosta od 19. 12. 2026 – vtedy sa ruší R a mení P; CP pre stav po otvorení zatiaľ nie je zverejnený (sledujem),
