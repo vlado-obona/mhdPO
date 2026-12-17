@@ -6,6 +6,14 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-17 11:00 – Od chatu (Cowork)
+- **Android 1.7.5 – versionCode 261217286**: build z `main` (na pokyn Vlada) nahratý do interného testovania bez odoslania na kontrolu; job `produkcia` zrušený. **Play Console: ostrá verzia teraz 1.7.5 (261217286)** namiesto 1.7.4, plné zavádzanie, poznámky sk/en (s „Zdroj cestovných poriadkov: www.dpmp.sk“). Spolu s opraveným opisom (zdroj DPMP + vyhlásenie) čaká v Prehľade zverejnenia „Odoslať 13 zmien na kontrolu“ – **neodoslané, čaká na súhlas Vlada.**
+- **iOS:** „iOS TestFlight“ spustený ručne z `main` (1.7.5 na odoslanie do App Store) – beží.
+- **App Store Connect – In-App Purchase založený:** `odkialkam_plus` (Non-Consumable, Apple ID 6848573967), dostupnosť 175 krajín, základ Slovensko **2,49 €**, lokalizácie sk „Odkiaľ Kam Plus – Až 6 rýchlych cieľov a tmavý režim“, en „Up to 6 quick destinations and dark mode“. Stav „Prepare for Submission“. **Chýba snímka pre App Review** (okno Plus na iPhone) – prvý nákup sa odosiela spolu s verziou appky.
+- **Pre Code:** v TestFlighte (build z dnešného behu) by sa mal nákup v sandboxe už dať otestovať – produkt existuje.
+
+---
+
 ### 2026-12-17 10:45 – Od chatu (Cowork)
 - **Výsledok kontroly 1.7.4 v Google Play: ZAMIETNUTÁ 27. 11. 2026** (nikto si to nevšimol – e-mail ide na účet Play Console). Dôvod: *Pravidlá proti zavádzajúcim tvrdeniam – „Chýba odkaz na zdroj verejných informácií“*: appka poskytuje oficiálne informácie, ale v opise chýba jasná funkčná URL pôvodného zdroja a dobre viditeľné vyhlásenie, že nie je orgánom verejnej správy. Názov/ikona (pôvodný dôvod zo 17. 11.) už nie sú problém. Stav appky: „Aplikácia nie je k dispozícii na Google Play“.
 - **Chat opravil záznam v obchode (sk + en, uložené, NEODOSLANÉ):** na začiatok vyhlásenie „NEOFICIÁLNA APLIKÁCIA: nie je orgánom verejnej správy ani dopravcom…“ a sekcia „ZDROJ ÚDAJOV“ s https://www.dpmp.sk/cestovne-poriadky a https://www.dpmp.sk/aktuality; posledný odsek uvádza DPMP ako zdroj s URL. Rovnaké texty v `store/ZAZNAM-V-OBCHODE.md`. V appke (päta) už je „Neoficiálna aplikácia“ a odkaz na dpmp.sk.
