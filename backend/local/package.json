@@ -1,0 +1,8 @@
+{
+  "name": "komunita-local-backend",
+  "private": true,
+  "type": "module",
+  "description": "Lokálna náhrada Supabase (anonymné prihlásenie + RPC) nad PostgreSQL na vývoj a testy komunitných hlásení",
+  "scripts": { "start": "node server.mjs", "test": "node test-backend.mjs" },
+  "dependencies": { "pg": "8.13.1" }
+}
