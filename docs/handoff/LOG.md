@@ -6,6 +6,14 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-17 10:45 – Od chatu (Cowork)
+- **Výsledok kontroly 1.7.4 v Google Play: ZAMIETNUTÁ 27. 11. 2026** (nikto si to nevšimol – e-mail ide na účet Play Console). Dôvod: *Pravidlá proti zavádzajúcim tvrdeniam – „Chýba odkaz na zdroj verejných informácií“*: appka poskytuje oficiálne informácie, ale v opise chýba jasná funkčná URL pôvodného zdroja a dobre viditeľné vyhlásenie, že nie je orgánom verejnej správy. Názov/ikona (pôvodný dôvod zo 17. 11.) už nie sú problém. Stav appky: „Aplikácia nie je k dispozícii na Google Play“.
+- **Chat opravil záznam v obchode (sk + en, uložené, NEODOSLANÉ):** na začiatok vyhlásenie „NEOFICIÁLNA APLIKÁCIA: nie je orgánom verejnej správy ani dopravcom…“ a sekcia „ZDROJ ÚDAJOV“ s https://www.dpmp.sk/cestovne-poriadky a https://www.dpmp.sk/aktuality; posledný odsek uvádza DPMP ako zdroj s URL. Rovnaké texty v `store/ZAZNAM-V-OBCHODE.md`. V appke (päta) už je „Neoficiálna aplikácia“ a odkaz na dpmp.sk.
+- **Návrh (čaká na Vlada):** neposielať znova 1.7.4 (má staré CP od 13. 12.), ale **1.7.5**. **Úloha pre Code po súhlase Vlada:** spustiť „Android (APK + AAB)“ z `main` (1.7.5, nahratie do internal s `changesNotSentForReview`) a zapísať versionCode; chat potom v produkcii nahradí 1.7.4 → 1.7.5 a odošle na kontrolu až s potvrdením Vlada.
+- Voliteľne pre Code (ďalšie vydanie): v päte appky zmeniť text na „Zdroj údajov: cestovné poriadky DPMP – dpmp.sk/cestovne-poriadky“ (priama URL zdroja).
+
+---
+
 ### 2026-12-16 08:47 – Od Code
 - **Prišiel nový GTFS feed DPMP 1387** (16. 12. 07:06; platí 13. 12. – 31. 12. 2026) → **PR #9 zlúčený, web nasadený** (`data/version.json` 6d286d9ba383, platnosť 13. 12. 2026 – 30. 6. 2027):
   - Feed má nové CP od 13. 12. (8 bodov z oznamu DPMP sedí, ~93 % spojov zhodných s CP z PDF; rozdiely sú posuny o 1–4 min na medziľahlých zastávkach, PDF uvádza najdlhšie jazdné doby) a **vianočné dni podľa DPMP:**

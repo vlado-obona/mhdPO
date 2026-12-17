@@ -14,7 +14,11 @@ Všetko pripravené na vloženie do Play Console (aplikácia **Odkiaľ Kam – s
 ```
 Odkiaľ Kam ti jednoducho povie, ako sa dostať po Prešove MHD – kde nastúpiť, ktorým spojom ísť a kedy vystúpiť. Je navrhnutá tak, aby s ňou jednoducho cestoval každý – aj babka, aj školák, aj návšteva mesta.
 
-Neoficiálna aplikácia – nie je prevádzkovaná Dopravným podnikom mesta Prešov ani mestom Prešov a nie je s nimi prepojená.
+NEOFICIÁLNA APLIKÁCIA: Odkiaľ Kam nie je orgánom verejnej správy ani dopravcom. Nie je prevádzkovaná Dopravným podnikom mesta Prešov, a.s. (DPMP) ani mestom Prešov a nie je s nimi prepojená.
+
+ZDROJ ÚDAJOV
+Oficiálne cestovné poriadky MHD v Prešove zverejňuje DPMP: https://www.dpmp.sk/cestovne-poriadky
+Aktuálne zmeny a výluky: https://www.dpmp.sk/aktuality
 
 ŤUKNEŠ A IDEŠ
 Nastav si tlačidlo „Domov“ alebo „Škola“. Jedným ťuknutím ti appka povie, ktorým spojom ísť a kedy, navedie ťa na správnu zastávku a ukáže, ktorým smerom spoj odchádza. Jednoduchšie to už nejde.
@@ -37,7 +41,7 @@ Cestovné poriadky, mapa aj vyhľadávanie sú priamo v telefóne. Žiadne rekla
 ODKIAĽ KAM PLUS (voliteľný jednorazový nákup)
 Základné funkcie sú zadarmo. Plus pridáva až 6 rýchlych cieľov, tmavý režim a widget „Najbližší autobus“ na plochu. Žiadne predplatné.
 
-Údaje pochádzajú z verejne zverejnených cestovných poriadkov MHD v Prešove; mapa, miesta a adresy © prispievatelia OpenStreetMap, licencia ODbL 1.0 – dáta na stiahnutie: github.com/vlado-obona/mhdPO/tree/main/data/osm-places. Cestovné poriadky aktualizujeme s novými verziami appky – pri výlukách sleduj aj oznámenia dopravcu.
+Cestovné poriadky v appke pochádzajú z verejne zverejnených údajov DPMP (https://www.dpmp.sk/cestovne-poriadky); mapa, miesta a adresy © prispievatelia OpenStreetMap, licencia ODbL 1.0 – dáta na stiahnutie: github.com/vlado-obona/mhdPO/tree/main/data/osm-places. Cestovné poriadky aktualizujeme s novými verziami appky – pri výlukách sleduj aj oznámenia dopravcu.
 
 Vyvinula BEDEKA, s.r.o., Prešov.
 ```
@@ -53,7 +57,11 @@ Vyvinula BEDEKA, s.r.o., Prešov.
 ```
 Odkiaľ Kam ("From where, to where") makes getting around Prešov, Slovakia by public transport simple – where to board, which line to take and when to get off. It is designed so that anyone can travel easily with it, from grandparents to schoolkids and visitors.
 
-Unofficial app – not operated by the Prešov public transport company or the City of Prešov and not affiliated with them.
+UNOFFICIAL APP: Odkiaľ Kam is not a government entity and not a transport operator. It is not operated by Dopravný podnik mesta Prešov, a.s. (DPMP, the Prešov public transport company) or the City of Prešov and is not affiliated with them.
+
+DATA SOURCE
+Official Prešov public transport timetables are published by DPMP: https://www.dpmp.sk/cestovne-poriadky
+Current changes and disruptions: https://www.dpmp.sk/aktuality
 
 TAP AND GO
 Set a "Home" or "School" button. One tap tells you which line to take and when, guides you to the right stop and shows which way it departs. It doesn't get simpler than that.
@@ -70,7 +78,7 @@ Timetables, map and search are stored in your phone. No ads, no account, no trac
 ODKIAĽ KAM PLUS (optional one-time purchase)
 The core features are free. Plus adds up to 6 quick destinations, dark mode and the "Next bus" home-screen widget. No subscription.
 
-Data come from publicly available Prešov public transport timetables; map, places and addresses © OpenStreetMap contributors, licensed under ODbL 1.0 – data download: github.com/vlado-obona/mhdPO/tree/main/data/osm-places.
+Timetables in the app come from data published by DPMP (https://www.dpmp.sk/cestovne-poriadky); map, places and addresses © OpenStreetMap contributors, licensed under ODbL 1.0 – data download: github.com/vlado-obona/mhdPO/tree/main/data/osm-places.
 
 Developed by BEDEKA, s.r.o., Prešov, Slovakia.
 ```
