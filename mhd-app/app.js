@@ -1,5 +1,6 @@
 // Odkiaľ Kam — plánovač spojení MHD v Prešove nad oficiálnymi GTFS dátami DPMP.
 import { Raptor, planJourneys, leaveTime, totalWalk, walkOnlySecs } from './raptor.js';
+import { initCommunity } from './community.js';
 
 // Verzia aplikácie — zobrazuje sa v názve; build-release.mjs a workflowy
 // ju kontrolujú, takže nová verzia = zmeniť tu + zavolať build s tým istým číslom.
@@ -13,6 +14,8 @@ const POINT_RADIUS = 700; // m — okruh hľadania zastávok od bodu na mape
 
 let D = null;        // dataset
 let raptor = null;
+let community = null; // komunitné hlásenia (community.js)
+let lastSearchDate = null; // dátum posledného hľadania (identita spojov vo výsledkoch)
 let groups = [];     // [{name, norm, stops:[idx], lat, lon}]
 let sel = { from: null, to: null };
 let map = null, markersLayer = null, journeyLayer = null;
@@ -717,6 +720,7 @@ function search() {
   const dateStr = $('dateInput').value;
   const timeStr = $('timeInput').value;
   const di = dateInfoFor(dateStr);
+  lastSearchDate = dateStr;
   const ymd = (n) => `${n % 100}. ${Math.floor(n / 100) % 100}. ${Math.floor(n / 10000)}`;
   if (D.meta.validTo && di.num > D.meta.validTo) {
     setStatus(`Cestovné poriadky v tejto verzii appky platia len do ${ymd(D.meta.validTo)} — na neskorší dátum stiahni novšiu verziu.`, true);
@@ -781,6 +785,7 @@ function renderResults(journeys) {
     for (const l of j.legs) {
       const div = document.createElement('div');
       div.className = 'leg';
+      if (l.type === 'ride') { div.dataset.kj = String(ji); div.dataset.kl = String(j.legs.indexOf(l)); }
       if (l.type === 'walk') {
         div.innerHTML = `
           <div class="t">${fmtTime(l.dep)}</div>
@@ -838,6 +843,8 @@ function renderResults(journeys) {
   });
   if (journeys[0]) drawJourney(journeys[0]);
   wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // komunitné hlásenia pri konkrétnych spojoch (len zapnuté a online; chyba nič nepokazí)
+  if (lastSearchDate) community?.results(journeys, lastSearchDate).catch?.(() => {});
 }
 
 let lastJourney = null;
@@ -1187,9 +1194,11 @@ let popSilently = 0; // history.back() po zatvorení dialógu tlačidlom — nie
 function setInertBehind() {
   const dlg = !$('favDlg').hidden, tk = !$('tktDlg').hidden, gm = !$('gmDlg').hidden, tr = !$('trip').hidden, al = !$('tripAlert').hidden;
   const pl = !$('plusDlg').hidden;
-  for (const el of document.querySelectorAll('body > header, body > main, body > footer, #navBar')) el.inert = dlg || tk || gm || tr || al || pl;
-  $('plusDlg').inert = al;
-  $('trip').inert = al || tk || gm;
+  const km = !!$('komLayer') && !$('komLayer').hidden; // dialógy komunitných hlásení
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer, #navBar')) el.inert = dlg || tk || gm || tr || al || pl || km;
+  $('plusDlg').inert = al || km;
+  $('trip').inert = al || tk || gm || km;
+  if ($('komLayer')) $('komLayer').inert = al;
   $('favDlg').inert = al || tr;
   $('tktDlg').inert = al;
   $('gmDlg').inert = al;
@@ -2044,6 +2053,7 @@ function planFromHere(reason) {
   t.error = null;
   t.info = reason || null;
   const today = nowInSk();
+  t.searchDate = today.date; // dátum prevádzky spojov (komunitné hlásenia)
   const di = dateInfoFor(today.date);
   if (D.meta.validTo && di.num > D.meta.validTo) {
     const f = (n) => `${n % 100}. ${Math.floor(n / 100) % 100}. ${Math.floor(n / 10000)}`;
@@ -2622,6 +2632,7 @@ function endTrip(silent) {
   if (t.timer) clearInterval(t.timer);
   dismissAlert();
   trip = null;
+  community?.tripEnd();
   keepAwake(false);
   compassStop();
   $('trip').hidden = true;
@@ -2826,6 +2837,7 @@ function renderTrip() {
   $('tripReplan').hidden = t.phase === 'done' || t.phase === 'locating';
   $('tripExact').hidden = t.exactOk !== false || t.phase === 'done';
   renderTripLive();
+  community?.tripRender();
 }
 
 // živá časť: hlavný pokyn, odpočet, poloha v autobuse (každú sekundu)
@@ -3071,6 +3083,15 @@ async function main() {
   loadFavs();
   loadWidgetCfg();
   initPlus(); // načíta stav Plus a nakreslí rýchle ciele
+  try {
+    community = initCommunity({
+      $, esc, D: () => D, trip: () => trip, buzz, goodFix, routeProgress, haversine, dateInfoFor, nowInSk, nowSecsSk,
+      serviceActive: (sv, num, wd) => raptor.serviceActive(sv, num, wd),
+      layerChanged: setInertBehind, notifChannel: NOTIF_CHANNEL,
+      announce: (msg) => { const el = $('tripSr'); if (el) el.textContent = msg; },
+    });
+    $('komLink')?.addEventListener('click', () => community.openSettings()); // ?. – stará index.html z cache
+  } catch (e) { console.warn('komunitné hlásenia sa nenačítali', e); }
   // „Bez prestupu“ (uložené v telefóne, platí aj pre rýchle ciele)
   $('directChk').checked = !!prefs.direct;
   $('directChk').addEventListener('change', (e) => {
@@ -3195,6 +3216,7 @@ async function main() {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!$('tripAlert').hidden) dismissAlert();
+    else if (community?.isOpen()) community.closeTop();
     else if (!$('gmDlg').hidden) closeGmDlg();
     else if (!$('tktDlg').hidden) closeTktDlg();
     else if (!$('plusDlg').hidden) closePlusDlg();
@@ -3212,6 +3234,7 @@ async function main() {
   if (CapApp) {
     CapApp.addListener('backButton', ({ canGoBack }) => {
       if (!$('tripAlert').hidden) dismissAlert();
+      else if (community?.isOpen()) community.closeTop();
       else if (!$('gmDlg').hidden) closeGmDlg();
       else if (!$('tktDlg').hidden) closeTktDlg();
       else if (!$('plusDlg').hidden) closePlusDlg();

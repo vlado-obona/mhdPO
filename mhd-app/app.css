@@ -480,3 +480,75 @@ body.trip-open { overflow: hidden; }
 .w-mode label { display: flex !important; align-items: center; gap: .45rem; margin: 0 !important; font-size: .95rem !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink) !important; cursor: pointer; }
 .w-mode input { width: 1.15rem; height: 1.15rem; accent-color: var(--green); }
 .w-mode small { color: var(--muted); }
+
+/* ── komunitné hlásenia (community.js) ─────────────────────────────── */
+:root { --kom-or: #c25e00; --kom-or-bg: #fff1e0; --kom-red: #b3261e; --kom-red-bg: #fde7e5; --kom-gray-bg: #eef0ee; }
+:root[data-theme="dark"] { --kom-or: #ffb066; --kom-or-bg: #3a2a16; --kom-red: #ff8a80; --kom-red-bg: #3d1f1d; --kom-gray-bg: #262d28; }
+.kom-layer { position: fixed; inset: 0; z-index: 2600; background: rgb(0 0 0 / 45%); display: flex; flex-direction: column; align-items: center; padding: .75rem; padding-top: calc(.75rem + env(safe-area-inset-top)); overflow-y: auto; }
+.kom-layer[hidden] { display: none; }
+.kom-box h2 { font-size: 1.15rem; }
+.kom-box p { margin: .3rem 0 .6rem; }
+.kom-fab {
+  position: fixed; z-index: 2100; right: max(.9rem, env(safe-area-inset-right)); bottom: calc(5.2rem + env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: .45rem; padding: .95rem 1.25rem; min-height: 3.4rem;
+  border: 0; border-radius: 999px; background: var(--kom-or); color: #fff; font: inherit; font-size: 1.1rem; font-weight: 800;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 30%); cursor: pointer;
+}
+:root[data-theme="dark"] .kom-fab { color: #1b211d; }
+.kom-fab[hidden] { display: none; }
+.kom-fab-demo { position: static; width: 100%; justify-content: center; margin-top: .6rem; }
+.kom-id { padding: .5rem .65rem; border-radius: 10px; background: var(--soft2); font-size: .95rem; }
+.kom-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: .5rem 0; }
+.kom-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; min-height: 6.2rem; padding: .7rem .5rem;
+  border: 2px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 700; text-align: center; cursor: pointer;
+}
+.kom-tile span { font-size: 2.1rem; line-height: 1; }
+.kom-tile small { font-weight: 500; color: var(--muted); font-size: .75rem; }
+.kom-tile:not([disabled]):active { transform: scale(.97); }
+.kom-tile[disabled] { opacity: .45; cursor: default; }
+.kom-wide { width: 100%; margin-top: .45rem; min-height: 2.8rem; }
+.kom-note { color: var(--muted); font-size: .82rem; }
+.kom-warn { padding: .45rem .6rem; border-radius: 8px; background: var(--kom-or-bg); color: var(--kom-or); font-weight: 600; font-size: .9rem; }
+.kom-rules { padding-left: 1.2rem; font-size: .92rem; }
+.kom-rules li { margin: .3rem 0; }
+.kom-fs { border: 1px solid var(--line); border-radius: 10px; margin: .7rem 0 0; padding: .3rem .7rem .6rem; }
+.kom-fs legend { font-size: .78rem; color: var(--muted); padding: 0 .3rem; }
+.kom-fs .plus-switch { margin: .45rem 0; }
+.kom-sim { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.kom-trip { margin: .4rem 0; }
+.kom-trip[hidden] { display: none; }
+.kom-intro { width: 100%; text-align: left; padding: .55rem .7rem; border: 1px dashed var(--line); border-radius: 10px; background: var(--soft2); color: var(--ink); font: inherit; font-size: .88rem; cursor: pointer; }
+.kom-off, .kom-none { margin: .3rem 0; font-size: .88rem; color: var(--muted); }
+.kom-grp { margin: .4rem 0; }
+.kom-grp-h { font-size: .78rem; color: var(--muted); margin-bottom: .25rem; }
+.kom-ev { border-radius: 12px; padding: .55rem .7rem; margin: .35rem 0; border-left: 6px solid var(--kom-or); background: var(--kom-or-bg); }
+.kom-ev.kom-st-confirmed { border-left-color: var(--kom-red); background: var(--kom-red-bg); }
+.kom-ev.kom-st-disputed { border-left-color: var(--muted); background: repeating-linear-gradient(135deg, var(--kom-gray-bg) 0 10px, transparent 10px 20px); }
+.kom-ev-top { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; font-size: 1rem; }
+.kom-ico { font-size: 1.4rem; }
+.kom-badge { margin-left: auto; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--kom-or); }
+.kom-st-confirmed .kom-badge { color: var(--kom-red); }
+.kom-st-disputed .kom-badge { color: var(--muted); }
+.kom-ev-meta { font-size: .85rem; color: var(--muted); margin: .15rem 0 .4rem; }
+.kom-ev-act { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.kom-ev-act button { min-height: 2.6rem; font-size: .95rem; }
+.kom-yes { border: 0; border-radius: 8px; padding: .5rem .8rem; background: var(--green); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.kom-more { margin-left: auto; border: 0; background: transparent; color: var(--ink); font-size: 1.3rem; padding: .2rem .6rem; cursor: pointer; }
+.kom-alert { display: flex; gap: .6rem; align-items: flex-start; padding: .7rem .8rem; border-radius: 12px; background: var(--kom-red-bg); border: 2px solid var(--kom-red); margin: .4rem 0; font-size: .95rem; }
+.kom-alert-ico { font-size: 1.8rem; line-height: 1; }
+.kom-alert .trip-close { margin-left: auto; flex: none; }
+.kom-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.kom-chip { font-size: .78rem; font-weight: 700; padding: .15rem .5rem; border-radius: 999px; background: var(--kom-or-bg); color: var(--kom-or); }
+.kom-chip.kom-st-confirmed { background: var(--kom-red-bg); color: var(--kom-red); }
+.kom-chip.kom-st-disputed { background: var(--kom-gray-bg); color: var(--muted); }
+.kom-toast {
+  position: fixed; z-index: 3100; left: 50%; transform: translateX(-50%); top: calc(.8rem + env(safe-area-inset-top));
+  display: flex; gap: .7rem; align-items: center; justify-content: space-between; width: min(92vw, 480px); padding: .7rem .9rem; border-radius: 12px;
+  background: #1b211d; color: #fff; box-shadow: 0 6px 20px rgb(0 0 0 / 35%); font-size: .95rem;
+}
+.kom-toast[hidden] { display: none; }
+.kom-toast.err { background: var(--kom-red); }
+.kom-undo { border: 0; background: #fff; color: #1b211d; border-radius: 8px; padding: .5rem .8rem; font: inherit; font-weight: 800; cursor: pointer; min-height: 2.6rem; }
+.kom-srv { display: block; margin-top: .6rem; font-size: .9rem; }
+.kom-srv input { display: block; width: 100%; margin-top: .25rem; font: inherit; padding: .5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: inherit; box-sizing: border-box; }

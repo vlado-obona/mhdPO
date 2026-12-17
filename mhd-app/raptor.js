@@ -304,6 +304,7 @@ export class Raptor {
       times: t.t.slice(2 * b, 2 * a + 2).map((x) => x + shift),
       pattern: pi, day,
       boardPos: b, alightPos: a,
+      tid: t.id ?? null, // GTFS trip_id (dataset od 1.7.6; staršie dáta ho nemajú)
     };
   }
 

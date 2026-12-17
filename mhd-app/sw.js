@@ -3,7 +3,7 @@
 const SHELL = 'mhd-shell-v1';
 const DATA = 'mhd-data-v1';
 const SHELL_FILES = [
-  './', 'index.html', 'app.css', 'app.js', 'raptor.js',
+  './', 'index.html', 'app.css', 'app.js', 'raptor.js', 'community.js',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'build-info.js',
 ];

@@ -38,9 +38,10 @@ Cestovné poriadky sú z verejne zverejnených dát dopravného podniku.</p>
 
 <h2>Stručne</h2>
 <ul>
-  <li>Nezbierame žiadne osobné údaje. Aplikácia nemá registráciu ani prihlásenie, nemá reklamy ani analytické či sledovacie nástroje.</li>
+  <li>Nezbierame žiadne osobné údaje (výnimka: dobrovoľné <a href="#komunita">komunitné hlásenia</a> s pseudonymným účtom). Aplikácia nemá registráciu ani prihlásenie, nemá reklamy ani analytické či sledovacie nástroje.</li>
   <li>Všetko (cestovné poriadky, zastávky, miesta a adresy) je uložené v aplikácii a vyhľadávanie spojení prebieha priamo v telefóne.</li>
-  <li>Žiadne údaje neposielame na náš server — žiadny server na to nemáme.</li>
+  <li>Žiadne údaje neposielame na náš server. Jedinou výnimkou sú <a href="#komunita">komunitné hlásenia</a> —
+  dobrovoľná funkcia, ktorá je predvolene vypnutá.</li>
 </ul>
 
 <h2>Poloha</h2>
@@ -90,8 +91,29 @@ nikam sa neposiela a neukladá sa. Sledovanie skončí príchodom do cieľa, uko
 v aplikácii alebo tlačidlom „Ukončiť sledovanie“ v notifikácii. Povolenie „poloha vždy“
 aplikácia nežiada.</p>
 
+<h2 id="komunita">Komunitné hlásenia (dobrovoľné)</h2>
+<p>Ak komunitné hlásenia zapneš (dialógom súhlasu), môžeš počas cesty nahlásiť udalosť v spoji
+(napr. meškanie, preplnený spoj, poruchu) a vidieť hlásenia iných cestujúcich z toho istého spoja.
+Bez zapnutia appka na server nič neposiela.</p>
+<table>
+  <tr><th>Čo sa posiela na server</th><th>Na čo</th></tr>
+  <tr><td>Náhodný identifikátor účtu (bez registrácie — bez mena, e-mailu či telefónu)</td><td>aby sa dalo hlásenie potvrdiť len raz a chrániť funkciu pred zneužitím</td></tr>
+  <tr><td>Druh hlásenia, spoj z cestovného poriadku (linka, smer, dátum, plánovaný odchod), čas</td><td>zobrazenie hlásenia cestujúcim v tom istom spoji</td></tr>
+  <tr><td>Tvoje potvrdenia, vyvrátenia a nahlásenia zneužitia</td><td>určenie, či hlásenie platí; ochrana pred falošnými hláseniami</td></tr>
+  <tr><td>Údaj áno/nie/neznáme, či si podľa GPS pri spoji</td><td>dôveryhodnosť hlásenia — tvoja poloha (súradnice) sa neposiela</td></tr>
+</table>
+<p>Neposiela sa poloha, história pohybu, meno, fotky ani žiadny text. Hlásenia sa mažú po 48 hodinách,
+účet po 180 dňoch nečinnosti; zmazať ho môžeš kedykoľvek v appke (pätička → Komunitné hlásenia →
+Zmazať môj komunitný účet). Server prevádzkuje Supabase v Európskej únii ako sprostredkovateľ;
+pri spojení vidí IP adresu zariadenia, v databáze hlásení sa neukladá. Právnym základom je tvoj súhlas,
+ktorý odvoláš vypnutím funkcie.</p>
+<p><b>Podmienky:</b> hlásenia sú informatívne a pochádzajú od iných cestujúcich, nie od dopravcu.
+Hlás len to, čo práve vidíš v spoji, ktorým cestuješ; vymyslené hlásenia sa odstránia a účet sa môže
+dočasne zablokovať. Platný cestovný lístok je vždy povinný. Nevhodné hlásenie nahlásiš cez ⋯ pri
+hlásení. Kontakt: <a href="mailto:info@operatorsystem.sk">info@operatorsystem.sk</a>.</p>
+
 <h2>Mapa a internet</h2>
-<p>Aplikácia pre Android a iOS <b>nekomunikuje so žiadnym serverom</b>: cestovné poriadky, miesta aj mapa
+<p>Aplikácia pre Android a iOS <b>nekomunikuje so žiadnym serverom</b> (okrem zapnutých <a href="#komunita">komunitných hlásení</a>): cestovné poriadky, miesta aj mapa
 (ulice, rieky, parky — z dát OpenStreetMap) sú uložené priamo v aplikácii a mapa sa kreslí v telefóne.
 Funguje aj bez internetu. Výnimkou je len kontrola a nákup Plus, ktoré cez systém telefónu robí
 obchod (Google Play alebo App Store), nie aplikácia.</p>
@@ -123,7 +145,8 @@ na kúpu lístka alebo obchod s aplikáciami na kúpu lístka. Čo sa deje v nic
 <p><b>Odkiaľ Kam – trips in Prešov</b> (until 17 Nov 2026 “Odkiaľ Kam – MHD Prešov”) is an unofficial public-transport journey planner for Prešov, Slovakia, operated by
 BEDEKA, s.r.o., Hlavná 2894/47, 080 01 Prešov, Slovakia (contact: <a href="mailto:info@operatorsystem.sk">info@operatorsystem.sk</a>).</p>
 <ul>
-  <li>We do not collect any personal data. No accounts, no ads, no analytics or tracking SDKs, no server of ours.</li>
+  <li>We do not collect any personal data. No accounts, no ads, no analytics or tracking SDKs. The only exception is the optional, off-by-default community reports feature (below).</li>
+  <li id="community-en">Community reports (optional, consent required): you can report an event in the bus you are riding (e.g. delay, crowding, breakdown) and see reports from other riders of the same trip. The server (Supabase, EU) receives a random pseudonymous account ID, the report type, the trip from the timetable (line, direction, date, planned departure), the time, your confirmations/denials/abuse reports and a yes/no/unknown flag whether GPS on your phone places you at that trip — never coordinates, movement history, names, photos or text. Reports are deleted after 48 hours, inactive accounts after 180 days; you can delete your account in the app at any time. Legal basis: your consent.</li>
   <li>Location (if you allow it) is used only on the device to find the nearest stop and to alert you before your stop. It is never sent anywhere or stored.</li>
   <li>Saved quick destinations stay in the app's local storage on your device.</li>
   <li>The optional one-time “Plus” purchase is processed entirely by Google Play (Android) or the App Store (iPhone); the app only checks on the device whether the purchase is active and sends nothing anywhere.</li>
