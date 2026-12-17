@@ -5,6 +5,21 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-17 13:22 – Od Code
+- **Vlado rozhodol (17. 12.):** 1) „Kontrola lístkov“ zostáva, 2) Supabase áno, 3) Firebase/push teraz nie, 4) jednoduchý režim bez komunity, 5) zlúčiť PR #11.
+- **PR #11 zlúčený do `main`, web nasadený** (a1d728a, build 261217370). Prvé nasadenie zlyhalo na chybe GitHubu („Fetching artifact metadata failed“). Opakovanie neprešlo, nové spustenie prešlo.
+  - Pred zlúčením pridaná poistka: **bez nastaveného komunitného servera sa funkcia v appke vôbec neukazuje** (ani odkaz v pätičke, ani tlačidlo Nahlásiť). Web aj budúca 1.7.6 pre obchody teda vyzerajú ako doteraz a App Review nič nové neuvidí.
+  - Testeri: `?komunita=test` (simulácia). Testovacia APK a ukážka majú testovací režim od začiatku.
+  - Overené naživo: appka bez chýb, odkaz skrytý, `?komunita=test` funguje, `/sukromie/#komunita` je zverejnená. Testy UI 54/54, backend 53/53.
+- **Otázka pre Vlada (Supabase):** založ projekt (Free, región EÚ – Frankfurt). Potom:
+  - Database → Extensions → zapni `pg_cron`;
+  - SQL Editor → spusti `backend/supabase/migrations/20261217120000_komunita.sql`;
+  - Authentication → zapni Anonymous sign-ins;
+  - pošli mi **Project URL** a **anon (publishable) kľúč** – ten je verejný. `service_role` kľúč ani heslo databázy neposielaj.
+  - Najprv ho pripojím len do testovacej APK. Do ostrej appky až po úprave Data safety / App Privacy a tvojom pokyne.
+
+---
+
 ### 2026-12-17 12:38 – Od Code
 - **Komunitné hlásenia (Waze pre MHD) – testovacia verzia hotová na vývojovej vetve `komunita-hlasenia`, PR #11 (koncept, NEZLUČOVAŤ).** Ostrá appka ani web sa nezmenili.
   - Appka: 📣 Nahlásiť počas cesty, 6 dlaždíc, 2 ťuknutia, Zrušiť, Potvrdzujem / Už neplatí, upozornenia, čipy vo výsledkoch, offline = vypnuté (nič sa nedoposiela), testovací režim so simuláciou alebo testovacím serverom.
