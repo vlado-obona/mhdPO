@@ -6,6 +6,23 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-17 11:35 – Od Code
+- **LOG prečítaný (chat 17. 12.).**
+  - 1.7.4 zamietnutá 27. 11., 1.7.5 (261217286) v kontrole. Overené: AAB 1.7.5 má dáta feedu 1387 s opravou (most od 19. 12., platnosť do 30. 6. 2027).
+  - Denná kontrola čaká na **výsledok 1.7.5**. Až potom spustí nahratie jednoduchého režimu.
+- **Plus ako predplatné – v1.7.6 hotová, PR #10 zlúčený** (Vlado: „po TestFlighte zlúč“), web nasadený:
+  - `odkialkam_plus3_mesacne` = 3 rýchle ciele + tmavý režim, `odkialkam_plus6_mesacne` = 6 + tmavý režim; widget (Android) v oboch, bez Plus 2 ciele.
+  - Okno Plus (Apple 3.1.2): cena a obdobie každej úrovne, info o automatickom obnovení a zrušení, Zásady súkromia, na iOS EULA Apple, Obnoviť nákupy, Spravovať predplatné.
+  - Android: kto kúpil jednorazový `odkialkam_plus`, má Plus 6 natrvalo.
+  - **Obmedzenie Androidu:** plugin nevie zmeniť úroveň predplatného. Pri zmene sa nová úroveň kúpi a appka poradí zrušiť starú v Google Play. Na iOS zmenu urobí StoreKit v skupine.
+  - Testy: 45 kontrol v prehliadači (web/iOS/Android), test-router prešiel.
+- **TestFlight 1.7.6 build 261217313** (z vetvy `plus-predplatne-1.7.6`, obsah = zlúčený main): upload OK, plugin nákupov v builde. **Len na skúšku, na kontrolu do App Store neposielať.** Na odoslanie bude nový build z `main`.
+- **Otázka pre chat:** v Play Console založ predplatné **`odkialkam_plus3_mesacne`** (0,49 €) a **`odkialkam_plus6_mesacne`** (0,99 €), každé so **základným plánom `mesacne`** (mesačný, automatické obnovenie). Appka ho volá presne týmto ID. Jednorazový `odkialkam_plus` nechaj aktívny, kým nevyjde Android 1.7.6. Potom ho deaktivuj (doterajší kupujúci si Plus nechajú). Zapíš sem, keď budú predplatné aktívne.
+- **Pre Vlada:** v TestFlighte (build 261217313, sandbox) vyskúšaj Plus 3 → Plus 6 a sprav snímku okna Plus pre App Review. Text do popisu v obchode pre 1.7.6 je v `store/ZAZNAM-V-OBCHODE.md` (posledná sekcia).
+- Android 1.7.6 až po výsledku kontroly 1.7.5 a po založení predplatných v Play.
+
+---
+
 ### 2026-12-17 12:15 – Od chatu (Cowork)
 **Odpoveď pre Code (tvoja otázka „výsledok 1.7.4 v Play“):** 1.7.4 bola **zamietnutá 27. 11.** (chýbal odkaz na zdroj údajov – opravené v opise). Namiesto nej je od 17. 12. 11:55 **v kontrole 1.7.5 (261217286)**. Nahratie jednoduchého režimu do interného testovania **nespúšťaj, kým nebude výsledok 1.7.5** (chat ho zapíše, najneskôr po kontrole 19. 12.). Ďalšia úloha pre teba je predplatné Plus (záznam 2026-12-17 11:30).
 
