@@ -14,7 +14,8 @@ name: iOS TestFlight
 # spustenie z inej vetvy (napr. PR pred zlúčením) zostaví tú vetvu —
 # taký build sa na kontrolu v App Store neodosiela (po zlúčení nový z main).
 # Od 1.7.5 Capacitor 8 (ako Android) a nákup Plus cez StoreKit
-# (@capgo/native-purchases, produkt odkialkam_plus, Non-Consumable).
+# (@capgo/native-purchases); od 1.7.6 Plus ako mesačné predplatné (skupina „Odkiaľ Kam Plus“:
+# odkialkam_plus3_mesacne, odkialkam_plus6_mesacne).
 on:
   workflow_dispatch:
     inputs:

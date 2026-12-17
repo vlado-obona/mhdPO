@@ -20,6 +20,15 @@ vydaní nových cestovných poriadkov treba stiahnuť novú verziu
 aplikácie.
 
 ----------------------------------------------------------------
+v1.7.6  (17. 12. 2026)
+----------------------------------------------------------------
+- Odkiaľ Kam Plus je mesačné predplatné v dvoch úrovniach: Plus 3
+  (3 rýchle ciele a tmavý režim) a Plus 6 (6 rýchlych cieľov a tmavý
+  režim). Kto si Plus kúpil jednorazovo, má ho naďalej natrvalo.
+- V okne Plus je cena a obdobie každej úrovne, Obnoviť nákupy
+  a Spravovať predplatné.
+
+----------------------------------------------------------------
 v1.7.5  (25. 11. 2026)
 ----------------------------------------------------------------
 - Odkiaľ Kam Plus sa dá kúpiť aj v appke pre iPhone (App Store).

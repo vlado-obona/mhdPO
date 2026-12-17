@@ -3,7 +3,7 @@ import { Raptor, planJourneys, leaveTime, totalWalk, walkOnlySecs } from './rapt
 
 // Verzia aplikácie — zobrazuje sa v názve; build-release.mjs a workflowy
 // ju kontrolujú, takže nová verzia = zmeniť tu + zavolať build s tým istým číslom.
-const APP_VERSION = '1.7.5';
+const APP_VERSION = '1.7.6';
 
 const $ = (id) => document.getElementById(id);
 const statusEl = $('status');
@@ -1108,9 +1108,10 @@ function resolveTarget(t) {
 }
 const targetLabel = (t) => !t ? '' : t.kind === 'group' ? t.name : (t.label || 'uložené miesto');
 
-// tlačidlá sa kreslia nanovo (počet závisí od Plus); bez Plus vidno len prvé dve,
-// ďalšie ostávajú uložené a vrátia sa po obnovení nákupu
-const favVisible = () => (plus ? favs.length : Math.min(favs.length, FAV_FREE));
+// tlačidlá sa kreslia nanovo (počet závisí od Plus): bez Plus prvé dve, s Plus 3 tri,
+// s Plus 6 všetky; ďalšie ostávajú uložené a vrátia sa po obnovení predplatného
+const favLimit = () => (plus ? plusTiles : FAV_FREE);
+const favVisible = () => Math.min(favs.length, favLimit());
 function renderFavs() {
   const box = $('favs');
   const focusedIdx = document.activeElement?.dataset?.fav;
@@ -1136,9 +1137,11 @@ function renderFavs() {
     add.type = 'button';
     add.className = 'fav-add';
     add.dataset.fav = 'add';
-    add.innerHTML = plus ? '➕ Pridať ďalší cieľ' : '➕ Ďalší cieľ <span>⭐ Plus</span>';
+    // nový cieľ, kým to úroveň dovolí (a nie sú skryté uložené ciele); inak ponuka Plus
+    const canAdd = favs.length < favLimit();
+    add.innerHTML = canAdd ? '➕ Pridať ďalší cieľ' : `➕ Ďalší cieľ <span>⭐ ${plus ? 'Plus 6' : 'Plus'}</span>`;
     add.addEventListener('click', () => {
-      if (!plus) { openPlusDlg(); return; }
+      if (favs.length >= favLimit()) { openPlusDlg(); return; }
       favs.push({ icon: FAV_ICONS[favs.length % FAV_ICONS.length], label: `Cieľ ${favs.length + 1}`, target: null });
       saveFavs();
       renderFavs();
@@ -1268,35 +1271,50 @@ function saveFavDlg() {
 }
 
 // ── Odkiaľ Kam Plus ─────────────────────────────────────────────────
-// Jednorazový nákup (plugin NativePurchases): na Androide cez Google Play
-// Billing, na iPhone cez App Store (StoreKit 2, typ Non-Consumable).
-// Jadro appky (vyhľadávanie, navigácia, upozornenie na výstup) je zadarmo;
-// Plus odomyká pohodlie navyše. Stav sa overuje priamo v obchode pri
-// každom spustení — appka nič neposiela na žiadny vlastný server. Na webe
-// sa Plus kúpiť nedá.
-const PLUS_ID = 'odkialkam_plus';
-const PLUS_KEY = 'mhd-presov.plus.v1';
+// Mesačné predplatné v dvoch úrovniach (plugin NativePurchases: Google Play
+// Billing, na iPhone App Store StoreKit 2 – skupina predplatných „Odkiaľ Kam Plus“):
+// Plus 3 = 3 rýchle ciele a tmavý režim, Plus 6 = 6 rýchlych cieľov a tmavý režim
+// (widget na Androide v oboch). Na Androide, kto kúpil jednorazový Plus (do verzie
+// 1.7.5), má Plus 6 natrvalo. Jadro appky (vyhľadávanie, navigácia, upozornenie
+// na výstup) je zadarmo. Stav sa overuje priamo v obchode pri spustení a po návrate
+// do appky — appka nič neposiela na žiadny vlastný server. Na webe sa Plus kúpiť nedá.
+const PLUS_TIERS = [
+  { id: 'odkialkam_plus3_mesacne', tiles: 3 },
+  { id: 'odkialkam_plus6_mesacne', tiles: 6 },
+];
+const PLUS_BASE_PLAN = 'mesacne'; // základný plán predplatného v Google Play
+const PLUS_LEGACY_ID = 'odkialkam_plus'; // Android: jednorazový nákup do verzie 1.7.5
+const PLUS_KEY = 'mhd-presov.plus.v2';
+const PLUS_KEY_V1 = 'mhd-presov.plus.v1';
 const PREFS_KEY = 'mhd-presov.prefs.v1';
 let plus = false;
-let plusProduct = null;
+let plusTiles = 0; // 0 = bez Plus, inak 3 alebo 6 rýchlych cieľov
+let plusLegacy = false; // Android: jednorazový nákup (natrvalo)
+let plusSubs = []; // aktívne predplatné (ID produktov)
+let plusProducts = {}; // ID produktu → produkt z obchodu (cena)
+let plusChecked = 0;
 let prefs = { dark: false };
 const purchasesApi = () => window.Capacitor?.Plugins?.NativePurchases;
 const plusPlatform = () => (window.Capacitor?.isNativePlatform?.() ? window.Capacitor.getPlatform() : 'web');
 const canBuyPlus = () => ['android', 'ios'].includes(plusPlatform()) && !!purchasesApi();
 // texty podľa obchodu — v appke pre iPhone sa nespomína Google ani Android (App Store 2.3.10)
 const plusStore = () => (plusPlatform() === 'ios'
-  ? { name: 'App Store', acct: 'Apple účet' }
-  : { name: 'Google Play', acct: 'Google účet' });
-// Android: stav nákupu z Google Play; iOS: aktuálne nároky zo StoreKit (bez stavu,
-// vrátený nákup má revocationDate)
-const isPlusPurchase = (p) => p && p.productIdentifier === PLUS_ID && (plusPlatform() === 'ios'
-  ? !p.revocationDate
+  ? { name: 'App Store', acct: 'Apple účet', acct2: 'Apple účtu' }
+  : { name: 'Google Play', acct: 'Google účet', acct2: 'Google účtu' });
+const tierOf = (id) => PLUS_TIERS.find((t) => t.id === id)?.tiles || 0;
+// iOS: aktuálne nároky zo StoreKit (predplatné s dátumom konca, vrátený nákup má
+// revocationDate); Android: stav nákupu z Google Play (aktívne predplatné vracia Play)
+const isActivePurchase = (p) => !!p && (plusPlatform() === 'ios'
+  ? !p.revocationDate && p.isActive !== false && (!p.expirationDate || Date.parse(p.expirationDate) > Date.now())
   : (p.purchaseState === 'PURCHASED' || p.purchaseState === '1'));
 
 function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {} }
-function setPlus(v) {
-  plus = !!v;
-  try { localStorage.setItem(PLUS_KEY, JSON.stringify({ owned: plus })); } catch {}
+function setPlus(tiles, { legacy = false, subs = [] } = {}) {
+  plusTiles = tiles === 3 || tiles === 6 ? tiles : 0;
+  plus = plusTiles > 0;
+  plusLegacy = plus && legacy;
+  plusSubs = subs;
+  try { localStorage.setItem(PLUS_KEY, JSON.stringify({ tiles: plusTiles, legacy: plusLegacy })); } catch {}
   applyPlus();
 }
 function applyPlus() {
@@ -1307,70 +1325,116 @@ function applyPlus() {
   renderWidgetCfg();
   updateWidget(true);
 }
+const priceOf = (t) => plusProducts[t.id]?.priceString || '';
 function renderPlusDlg() {
   if (!$('plusDlg')) return;
+  const ios = plusPlatform() === 'ios', can = canBuyPlus(), st = plusStore();
   $('plusOwned').hidden = !plus;
   $('plusDark').checked = !!prefs.dark;
-  const buy = $('plusBuy'), restore = $('plusRestore');
-  buy.hidden = plus;
-  restore.hidden = plus || !canBuyPlus();
-  // widget je len na Androide (appka pre iPhone ho nespomína); účet podľa obchodu.
-  // ?. — stará index.html z cache webu tieto prvky nemá
-  const wli = $('plusWidgetLi'), acct = $('plusAcct');
-  if (wli) wli.hidden = plusPlatform() === 'ios';
-  if (acct) acct.textContent = canBuyPlus() ? ` Platí natrvalo pre tvoj ${plusStore().acct}.` : '';
-  if (!canBuyPlus()) {
-    buy.disabled = true;
-    buy.textContent = 'Kúpiť Plus';
-    if (!plus) $('plusMsg').textContent = 'Plus sa dá kúpiť v mobilnej aplikácii Odkiaľ Kam.';
-  } else {
-    buy.disabled = false;
-    buy.textContent = plusProduct?.priceString ? `Kúpiť Plus · ${plusProduct.priceString}` : 'Kúpiť Plus';
+  // ?. — stará index.html z cache webu nové prvky nemá
+  const ownedTxt = $('plusOwnedTxt');
+  if (ownedTxt) ownedTxt.textContent = !plus ? ''
+    : plusLegacy ? '✅ Plus máš natrvalo (jednorazový nákup): 6 rýchlych cieľov a tmavý režim. Ďakujeme!'
+    : `✅ Máš Plus ${plusTiles}: ${plusTiles === 6 ? '6 rýchlych cieľov' : '3 rýchle ciele'} a tmavý režim. Ďakujeme!`;
+  const wli = $('plusWidgetLi');
+  if (wli) wli.hidden = ios;
+  // stará index.html z cache (do 1.7.5) má jedno tlačidlo jednorazového nákupu — nepoužíva sa
+  const oldBuy = $('plusBuy');
+  if (oldBuy) oldBuy.hidden = true;
+  // ponuka: bez Plus obe úrovne, s predplatným druhá úroveň (zmena), pri jednorazovom nákupe nič
+  for (const t of PLUS_TIERS) {
+    const b = $(`plusBuy${t.tiles}`);
+    if (!b) continue;
+    b.hidden = plusLegacy || plusTiles === t.tiles;
+    const price = priceOf(t);
+    b.querySelector('.plus-price').textContent = !can ? '' : price ? `${price} / mesiac` : 'načítavam cenu…';
+    b.querySelector('.plus-act').textContent = plus ? `Zmeniť na Plus ${t.tiles}` : `Predplatiť Plus ${t.tiles}`;
+    b.disabled = !can || !price;
   }
+  const offers = $('plusOffers');
+  if (offers) offers.hidden = plusLegacy;
+  const terms = $('plusTerms');
+  if (terms) {
+    terms.hidden = plusLegacy;
+    terms.textContent = !can
+      ? 'Plus je mesačné predplatné v mobilnej aplikácii Odkiaľ Kam.'
+      : ios
+        ? `Mesačné predplatné sa automaticky obnovuje, kým ho nezrušíš najneskôr 24 hodín pred koncom obdobia. Platba sa strhne z ${st.acct2} pri potvrdení nákupu, obnovenie do 24 hodín pred koncom obdobia. Zrušíš ho v nastaveniach ${st.acct2} (Spravovať predplatné); Plus potom platí do konca zaplateného mesiaca. Pri zmene úrovne sa predplatné upraví automaticky.`
+        : `Mesačné predplatné sa automaticky obnovuje, kým ho nezrušíš. Platba sa strhne z ${st.acct2} pri potvrdení nákupu a potom každý mesiac. Zrušíš ho v ${st.name} (Spravovať predplatné); Plus potom platí do konca zaplateného mesiaca. Pri zmene úrovne pôvodné predplatné v ${st.name} zruš, aby si neplatil dvakrát.`;
+  }
+  const eula = $('plusEulaSep');
+  if (eula) eula.hidden = !ios;
+  const restore = $('plusRestore'), manage = $('plusManage');
+  if (restore) restore.hidden = !can;
+  if (manage) manage.hidden = !can || plusLegacy;
+  if (!can && !plus && !$('plusMsg').textContent) $('plusMsg').textContent = 'Plus sa dá predplatiť v mobilnej aplikácii Odkiaľ Kam.';
 }
-// overenie nákupu v obchode (funguje aj bez internetu z vyrovnávacej pamäte Play / StoreKit)
+// overenie v obchode (funguje aj bez internetu z vyrovnávacej pamäte Play / StoreKit)
 async function refreshPlus() {
   const P = purchasesApi();
   if (!canBuyPlus()) return;
+  const ios = plusPlatform() === 'ios';
+  plusChecked = Date.now();
   try {
     const { isBillingSupported } = await P.isBillingSupported();
     if (!isBillingSupported) return;
-    const { purchases } = await P.getPurchases(plusPlatform() === 'ios'
-      ? { productType: 'inapp', onlyCurrentEntitlements: true }
-      : { productType: 'inapp' });
-    const own = (purchases || []).filter(isPlusPurchase);
-    setPlus(own.length > 0);
-    // Android: nákup dokončený mimo appky (napr. odložená platba) treba potvrdiť
-    // do 3 dní, inak ho Google Play automaticky vráti (iOS dokončí plugin sám)
-    for (const p of plusPlatform() === 'android' ? own : []) {
+    let list;
+    if (ios) list = (await P.getPurchases({ onlyCurrentEntitlements: true })).purchases || [];
+    else {
+      list = (await P.getPurchases({ productType: 'subs' })).purchases || [];
+      list = list.concat(((await P.getPurchases({ productType: 'inapp' })).purchases || []).filter((p) => p?.productIdentifier === PLUS_LEGACY_ID));
+    }
+    const own = list.filter((p) => isActivePurchase(p) && (tierOf(p.productIdentifier) || (!ios && p.productIdentifier === PLUS_LEGACY_ID)));
+    const legacy = own.some((p) => p.productIdentifier === PLUS_LEGACY_ID);
+    const subs = [...new Set(own.map((p) => p.productIdentifier).filter(tierOf))];
+    setPlus(legacy ? 6 : Math.max(0, ...subs.map(tierOf)), { legacy, subs });
+    // Android: nákup dokončený mimo appky treba potvrdiť do 3 dní, inak ho Google Play
+    // automaticky vráti (iOS dokončí plugin sám)
+    for (const p of ios ? [] : own) {
       if (p.isAcknowledged === false && p.purchaseToken) {
         try { await P.acknowledgePurchase({ purchaseToken: p.purchaseToken }); } catch {}
       }
     }
-  } catch { /* obchod nedostupný — ostáva posledný známy stav */ }
+  } catch { /* obchod nedostupný — ostáva posledný overený stav */ }
   try {
-    const { products } = await P.getProducts({ productIdentifiers: [PLUS_ID], productType: 'inapp' });
-    plusProduct = (products || []).find((p) => p.identifier === PLUS_ID) || null;
+    const { products } = await P.getProducts({ productIdentifiers: PLUS_TIERS.map((t) => t.id), productType: 'subs' });
+    const next = {};
+    // Android: identifier = základný plán, planIdentifier = ID predplatného
+    for (const p of products || []) {
+      const id = ios ? p.identifier : (p.planIdentifier || p.identifier);
+      if (!tierOf(id)) continue;
+      if (!next[id] || (!ios && p.identifier === PLUS_BASE_PLAN)) next[id] = p;
+    }
+    plusProducts = next;
     renderPlusDlg();
   } catch {}
 }
-async function buyPlus() {
+async function buyPlus(tiles) {
   const P = purchasesApi();
-  if (!canBuyPlus()) return;
-  const msg = $('plusMsg');
+  const tier = PLUS_TIERS.find((t) => t.tiles === tiles);
+  if (!canBuyPlus() || !tier) return;
+  const st = plusStore(), msg = $('plusMsg');
+  const before = [...plusSubs];
   msg.classList.remove('err');
-  msg.textContent = `Otváram ${plusStore().name}…`;
-  $('plusBuy').disabled = true;
+  msg.textContent = `Otváram ${st.name}…`;
+  PLUS_TIERS.forEach((t) => { const b = $(`plusBuy${t.tiles}`); if (b) b.disabled = true; });
   try {
-    const t = await P.purchaseProduct({ productIdentifier: PLUS_ID, productType: 'inapp' });
-    if (isPlusPurchase(t) || t?.purchaseState == null) await refreshPlus();
-    if (plus) { msg.textContent = 'Hotovo — Plus je aktivovaný. Ďakujeme!'; buzz([30, 60, 30]); }
-    else if (t?.purchaseState === 'PENDING' || t?.purchaseState === '2') msg.textContent = `Platba čaká na dokončenie. Plus sa zapne, keď ju ${plusStore().name} potvrdí.`;
+    const opts = { productIdentifier: tier.id, productType: 'subs' };
+    if (plusPlatform() === 'android') opts.planIdentifier = PLUS_BASE_PLAN;
+    const t = await P.purchaseProduct(opts);
+    await refreshPlus();
+    if (plusSubs.includes(tier.id)) {
+      const old = plusPlatform() === 'android' ? before.filter((id) => id !== tier.id) : [];
+      msg.textContent = `Hotovo — Plus ${tiles} je aktívny. Ďakujeme!` + (old.length
+        ? ` Predplatné Plus ${tierOf(old[0])} zruš v ${st.name} (Spravovať predplatné), aby si neplatil dvakrát.` : '');
+      buzz([30, 60, 30]);
+    } else if (t?.purchaseState === 'PENDING' || t?.purchaseState === '2') msg.textContent = `Platba čaká na dokončenie. Plus sa zapne, keď ju ${st.name} potvrdí.`;
+    else if (plusPlatform() === 'ios' && plus) msg.textContent = `Zmena na Plus ${tiles} sa prejaví podľa pravidiel ${st.name} (zvyčajne od ďalšieho obdobia).`;
     else msg.textContent = '';
   } catch (e) {
     const s = String(e?.message || e || '');
     // zrušenie používateľom nie je chyba; iOS: „Ask to Buy“ / odložená platba → pending
-    if (/pending/i.test(s)) msg.textContent = `Nákup čaká na schválenie. Plus sa zapne, keď ho ${plusStore().name} potvrdí.`;
+    if (/pending/i.test(s)) msg.textContent = `Nákup čaká na schválenie. Plus sa zapne, keď ho ${st.name} potvrdí.`;
     else msg.textContent = /cancel/i.test(s) ? '' : 'Nákup sa nepodaril. Skús to znova neskôr.';
     msg.classList.toggle('err', !/cancel|pending/i.test(s));
   } finally {
@@ -1382,10 +1446,17 @@ async function restorePlus() {
   if (!canBuyPlus()) return;
   const msg = $('plusMsg');
   msg.classList.remove('err');
-  msg.textContent = `Overujem nákup v ${plusStore().name}…`;
+  msg.textContent = `Overujem nákupy v ${plusStore().name}…`;
   try { await P.restorePurchases(); } catch {}
   await refreshPlus();
-  msg.textContent = plus ? 'Plus je obnovený.' : `Pre tento ${plusStore().acct} sme nákup Plus nenašli.`;
+  msg.textContent = plus ? (plusLegacy ? 'Plus je obnovený (natrvalo).' : `Plus ${plusTiles} je obnovený.`)
+    : `Pre tento ${plusStore().acct} sme aktívne predplatné Plus nenašli.`;
+}
+async function managePlus() {
+  const P = purchasesApi();
+  if (!canBuyPlus()) return;
+  try { await P.manageSubscriptions(); }
+  catch { $('plusMsg').textContent = `Predplatné spravuješ v ${plusStore().name} → Predplatné.`; }
 }
 function openPlusDlg() {
   $('plusMsg').textContent = '';
@@ -1393,7 +1464,8 @@ function openPlusDlg() {
   renderPlusDlg();
   $('plusDlg').hidden = false;
   try { history.pushState({ plus: 1 }, ''); } catch {}
-  layerOpened(plus ? $('plusDark') : $('plusBuy').disabled ? $('plusClose') : $('plusBuy'));
+  const offer = PLUS_TIERS.map((t) => $(`plusBuy${t.tiles}`)).find((b) => b && !b.hidden && !b.disabled);
+  layerOpened(plus ? $('plusDark') : offer || $('plusClose'));
   refreshPlus();
 }
 function closePlusDlg(fromHistory = false) {
@@ -1405,16 +1477,28 @@ function closePlusDlg(fromHistory = false) {
 function initPlus() {
   // appka pre iPhone nespomína iné mobilné platformy (App Store 2.3.10)
   if (plusPlatform() === 'ios') document.querySelectorAll('.not-ios').forEach((e) => e.remove());
-  try { plus = JSON.parse(localStorage.getItem(PLUS_KEY) || 'null')?.owned === true; } catch {}
+  try {
+    const v = JSON.parse(localStorage.getItem(PLUS_KEY) || 'null');
+    if (v) { plusTiles = v.tiles === 3 || v.tiles === 6 ? v.tiles : 0; plusLegacy = plusTiles === 6 && v.legacy === true; }
+    // do 1.7.5: jednorazový Plus (overí sa v Google Play pri spustení)
+    else if (JSON.parse(localStorage.getItem(PLUS_KEY_V1) || 'null')?.owned === true) { plusTiles = 6; plusLegacy = true; }
+  } catch {}
   try { prefs = { ...prefs, ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') }; } catch {}
   // mimo Androidu a iPhonu sa Plus neoveruje ani nepredáva — uložený stav by tam nebol overený
-  if (!canBuyPlus()) plus = false;
-  // iOS: nákup schválený neskôr („Ask to Buy“) alebo vrátený príde ako transakcia mimo nákupu
+  if (!canBuyPlus()) { plusTiles = 0; plusLegacy = false; }
+  plus = plusTiles > 0;
+  // iOS: nákup schválený neskôr („Ask to Buy“), obnovenie, zmena úrovne alebo vrátenie
+  // príde ako transakcia mimo nákupu
   if (canBuyPlus() && plusPlatform() === 'ios') {
     try { Promise.resolve(purchasesApi().addListener?.('transactionUpdated', () => refreshPlus())).catch(() => {}); } catch {}
   }
-  $('plusBuy').addEventListener('click', buyPlus);
+  // predplatné sa mohlo medzitým skončiť alebo zmeniť — over po návrate do appky
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - plusChecked > 60 * 1000) refreshPlus();
+  });
+  for (const t of PLUS_TIERS) $(`plusBuy${t.tiles}`)?.addEventListener('click', () => buyPlus(t.tiles));
   $('plusRestore').addEventListener('click', restorePlus);
+  $('plusManage')?.addEventListener('click', managePlus);
   $('plusClose').addEventListener('click', () => closePlusDlg());
   $('plusLink').addEventListener('click', openPlusDlg);
   $('plusDark').addEventListener('change', (e) => { prefs.dark = e.target.checked; savePrefs(); applyPlus(); });
@@ -1530,7 +1614,7 @@ async function updateWidget(force = false, pos = null) {
   if (!force && Date.now() - widgetLast < (widgetCfg.mode === 'gps' ? 5 : 20) * 60 * 1000) return;
   widgetBusy = true;
   try {
-    const fav = favs[widgetCfg.fav] || favs[0];
+    const fav = favs[Math.min(widgetCfg.fav, favVisible() - 1)] || favs[0];
     const out = { v: 2, plus, mode: widgetCfg.mode, title: fav ? `${fav.icon} ${fav.label}` : 'Odkiaľ Kam' };
     if (plus && fav?.target) {
       const dest = resolveTarget(fav.target);
@@ -1577,13 +1661,13 @@ function renderWidgetCfg() {
     : 'Náhradná zastávka (keď poloha nie je k dispozícii) — nepovinné';
   const sel = $('wFav');
   sel.innerHTML = '';
-  favs.forEach((f, i) => {
+  favs.slice(0, Math.max(1, favVisible())).forEach((f, i) => {
     const o = document.createElement('option');
     o.value = String(i);
     o.textContent = `${f.icon} ${f.label}${f.target ? '' : ' (nenastavený)'}`;
     sel.appendChild(o);
   });
-  sel.value = String(Math.min(widgetCfg.fav, favs.length - 1));
+  sel.value = String(Math.min(widgetCfg.fav, Math.max(1, favVisible()) - 1));
   $('wFrom').value = widgetCfg.from ? targetLabel(widgetCfg.from) : '';
 }
 let widgetFromPick = null;
@@ -1624,7 +1708,7 @@ function initWidget() {
     if (url.startsWith('odkialkam://plus')) { if ($('plusDlg').hidden) openPlusDlg(); return; }
     if (url.startsWith('odkialkam://widget-refresh')) { if (plus) refreshWidgetFromHere(); else if ($('plusDlg').hidden) openPlusDlg(); return; }
     const i = widgetCfg.fav;
-    if (plus && favs[i]?.target) startTrip(i);
+    if (plus && i < favVisible() && favs[i]?.target) startTrip(i);
     else if ($('plusDlg').hidden) openPlusDlg();
   };
   if (CapApp) {
