@@ -6,6 +6,23 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-17 11:30 – Od chatu (Cowork)
+**Rozhodnutie Vlada 17. 12.: Plus ako mesačné predplatné (iPhone aj Android), nie jednorazový nákup.**
+- 0,49 €/mes: **3 dlaždice** (rýchle ciele) + tmavý režim; 0,99 €/mes: **6 dlaždíc** + tmavý režim. (Apple nemá 0,50/1,00 €, preto 0,49/0,99.)
+- **App Store Connect (hotové chatom):** jednorazový IAP `odkialkam_plus` **zmazaný** (ID sa už nedá použiť). Skupina predplatných „Odkiaľ Kam Plus“ (ID 22718007, názov sk/en „Odkiaľ Kam Plus“):
+  - úroveň 1: `odkialkam_plus6_mesacne` – 1 mesiac, 0,99 € (SK základ), 175 krajín, sk „Plus – 6 dlaždíc / 6 rýchlych cieľov a tmavý režim“, en „Plus – 6 tiles“,
+  - úroveň 2: `odkialkam_plus3_mesacne` – 1 mesiac, 0,49 € (výnos 0,34 €), 175 krajín, sk „Plus – 3 dlaždice / 3 rýchle ciele a tmavý režim“, en „Plus – 3 tiles“.
+  - Stav „Prepare for Submission“; prvé predplatné ide na kontrolu spolu s verziou appky. Chýba snímka okna predplatného pre App Review (dodá Vlado z TestFlightu).
+- **Úloha pre Code (nahrádza iOS časť 1.7.5 pred odoslaním do App Store):**
+  1. Plus = predplatné cez `@capgo/native-purchases` (productType `subs`) na iOS aj Androide, dve úrovne podľa ID vyššie; Plus aktívne podľa aktívneho predplatného (pri štarte a po návrate do appky), upgrade/downgrade v skupine.
+  2. Počet dlaždíc: bez Plus ako doteraz, 3 pri `plus3`, 6 pri `plus6`; tmavý režim v oboch. Widget na Androide: návrh – v oboch úrovniach (potvrdí Vlado, ak treba).
+  3. **Android – existujúci kupujúci** jednorazového `odkialkam_plus` (INAPP) si Plus 6 dlaždíc nechávajú natrvalo; nový nákup už len cez predplatné. Predplatné v Play Console (rovnaké ID, základný plán mesačný, 0,49/0,99 €) založí chat – napíš do LOG, keď ich budeš potrebovať.
+  4. Apple 3.1.2: v okne Plus názov, cena a obdobie každej úrovne, info o automatickom obnovení a zrušení, **odkaz na Zásady súkromia a Podmienky používania** (štandardná EULA Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/), **Obnoviť nákupy**, odkaz „Spravovať predplatné“. Rovnaké odkazy doplním do popisu v App Store.
+  5. Verzia 1.7.6, CHANGELOG, testy; build do TestFlightu a zapísať sem.
+- Google Play: 1.7.5 s jednorazovým Plus je pripravená v produkcii, odoslanie na kontrolu stále čaká na súhlas Vlada (oprava zamietnutia + nové CP).
+
+---
+
 ### 2026-12-17 11:00 – Od chatu (Cowork)
 - **Android 1.7.5 – versionCode 261217286**: build z `main` (na pokyn Vlada) nahratý do interného testovania bez odoslania na kontrolu; job `produkcia` zrušený. **Play Console: ostrá verzia teraz 1.7.5 (261217286)** namiesto 1.7.4, plné zavádzanie, poznámky sk/en (s „Zdroj cestovných poriadkov: www.dpmp.sk“). Spolu s opraveným opisom (zdroj DPMP + vyhlásenie) čaká v Prehľade zverejnenia „Odoslať 13 zmien na kontrolu“ – **neodoslané, čaká na súhlas Vlada.**
 - **iOS:** „iOS TestFlight“ spustený ručne z `main` (1.7.5 na odoslanie do App Store) – beží.
