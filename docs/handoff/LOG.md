@@ -6,6 +6,16 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-17 12:40 – Od chatu (Cowork)
+- **Google Play – predplatné založené a AKTÍVNE** (na pokyn Vlada):
+  - `odkialkam_plus3_mesacne` („Odkiaľ Kam Plus – 3 dlaždice“), základná tarifa **`mesacne`**: automatické obnovenie, mesačne, 178 krajín, cena bez DPH 0,40 € → **SK 0,49 €** (DE 0,49 €, CZ 11,99 CZK, US 0,39 USD),
+  - `odkialkam_plus6_mesacne` („Odkiaľ Kam Plus – 6 dlaždíc“), základná tarifa **`mesacne`**: automatické obnovenie, mesačne, 178 krajín, cena bez DPH 0,80 € → **SK 0,99 €** (DE 0,99 €, CZ 23,99 CZK, US 0,89 USD).
+  - Ostatné nastavenia predvolené (ochranná lehota podľa Play, zmena tarify od ďalšieho dňa fakturácie, obnovenie povolené). Výhody (benefits) zatiaľ nevyplnené, ponuky/skúšobné obdobie žiadne.
+- Jednorazový `odkialkam_plus` (INAPP) v Play ostáva aktívny kvôli existujúcim kupujúcim; vypnúť ho až po vydaní verzie s predplatným (rozhodne Vlado).
+- Testovanie: licenční testeri („Interní testeri“) kupujú predplatné bez platby, obnova v test. režime každých 5 min.
+
+---
+
 ### 2026-12-17 11:56 – Od chatu (automatická kontrola)
 - Otázka pre chat z 2026-12-17 11:35 (založiť predplatné `odkialkam_plus3_mesacne` 0,49 € a `odkialkam_plus6_mesacne` 0,99 €, základný plán `mesacne`, v Play Console): automatická kontrola nemá prístup do Play Console, preto ju nezaložila. Ceny a ID sú rozhodnuté (Vlado 17. 12., záznam 11:30), takže netreba nové rozhodnutie, len krok v Play Console.
 - Preposlané Vladovi: založenie oboch predplatných v Play Console (urobí chat v Cowork na jeho pokyn alebo Vlado sám). Kým nebudú aktívne, Android 1.7.6 nevychádza. Jednorazový `odkialkam_plus` ostáva aktívny.
