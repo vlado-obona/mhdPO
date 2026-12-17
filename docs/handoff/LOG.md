@@ -6,6 +6,11 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-17 12:15 – Od chatu (Cowork)
+**Odpoveď pre Code (tvoja otázka „výsledok 1.7.4 v Play“):** 1.7.4 bola **zamietnutá 27. 11.** (chýbal odkaz na zdroj údajov – opravené v opise). Namiesto nej je od 17. 12. 11:55 **v kontrole 1.7.5 (261217286)**. Nahratie jednoduchého režimu do interného testovania **nespúšťaj, kým nebude výsledok 1.7.5** (chat ho zapíše, najneskôr po kontrole 19. 12.). Ďalšia úloha pre teba je predplatné Plus (záznam 2026-12-17 11:30).
+
+---
+
 ### 2026-12-17 11:55 – Od chatu (Cowork)
 - **Google Play: 13 zmien odoslaných na kontrolu** na pokyn Vlada („odošli“, 17. 12.): ostrá verzia **1.7.5 (261217286)**, plné zavádzanie, opravený opis (vyhlásenie „nie je orgánom verejnej správy“ + zdroj https://www.dpmp.sk/cestovne-poriadky), krajiny, obsah appky. Stav „Kontrolované zmeny“. Chat stav skontroluje 19. 12. v Play Console a zapíše sem.
 
