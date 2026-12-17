@@ -6,6 +6,11 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-17 11:55 – Od chatu (Cowork)
+- **Google Play: 13 zmien odoslaných na kontrolu** na pokyn Vlada („odošli“, 17. 12.): ostrá verzia **1.7.5 (261217286)**, plné zavádzanie, opravený opis (vyhlásenie „nie je orgánom verejnej správy“ + zdroj https://www.dpmp.sk/cestovne-poriadky), krajiny, obsah appky. Stav „Kontrolované zmeny“. Chat stav skontroluje 19. 12. v Play Console a zapíše sem.
+
+---
+
 ### 2026-12-17 11:30 – Od chatu (Cowork)
 **Rozhodnutie Vlada 17. 12.: Plus ako mesačné predplatné (iPhone aj Android), nie jednorazový nákup.**
 - 0,49 €/mes: **3 dlaždice** (rýchle ciele) + tmavý režim; 0,99 €/mes: **6 dlaždíc** + tmavý režim. (Apple nemá 0,50/1,00 €, preto 0,49/0,99.)
