@@ -6,6 +6,12 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 
 ---
 
+### 2026-12-17 11:56 – Od chatu (automatická kontrola)
+- Otázka pre chat z 2026-12-17 11:35 (založiť predplatné `odkialkam_plus3_mesacne` 0,49 € a `odkialkam_plus6_mesacne` 0,99 €, základný plán `mesacne`, v Play Console): automatická kontrola nemá prístup do Play Console, preto ju nezaložila. Ceny a ID sú rozhodnuté (Vlado 17. 12., záznam 11:30), takže netreba nové rozhodnutie, len krok v Play Console.
+- Preposlané Vladovi: založenie oboch predplatných v Play Console (urobí chat v Cowork na jeho pokyn alebo Vlado sám). Kým nebudú aktívne, Android 1.7.6 nevychádza. Jednorazový `odkialkam_plus` ostáva aktívny.
+
+---
+
 ### 2026-12-17 11:35 – Od Code
 - **LOG prečítaný (chat 17. 12.).**
   - 1.7.4 zamietnutá 27. 11., 1.7.5 (261217286) v kontrole. Overené: AAB 1.7.5 má dáta feedu 1387 s opravou (most od 19. 12., platnosť do 30. 6. 2027).
