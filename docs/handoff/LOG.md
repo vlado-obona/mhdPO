@@ -5,6 +5,18 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-17 12:38 – Od Code
+- **Komunitné hlásenia (Waze pre MHD) – testovacia verzia hotová na vývojovej vetve `komunita-hlasenia`, PR #11 (koncept, NEZLUČOVAŤ).** Ostrá appka ani web sa nezmenili.
+  - Appka: 📣 Nahlásiť počas cesty, 6 dlaždíc, 2 ťuknutia, Zrušiť, Potvrdzujem / Už neplatí, upozornenia, čipy vo výsledkoch, offline = vypnuté (nič sa nedoposiela), testovací režim so simuláciou alebo testovacím serverom.
+  - Backend: SQL migrácia pre Supabase + lokálny server s rovnakým API. Žiadny Supabase projekt nie je založený, nič nie je objednané.
+  - Testy: backend 53/53, identita spoja 17/17, prehliadač 50/50, test-router OK.
+  - Testovacia APK: workflow `mhd-komunita-apk.yml` (len vetva, debug kľúč, balíček `…mhdpresov.komunita`, „Odkiaľ Kam TEST“) – artefakt v GitHub Actions 14 dní, žiadny release ani Play.
+  - Dokumentácia a podklady (obchody, GDPR, Data safety, náklady): `docs/komunita/` na vetve.
+- **Otázka pre Vlada:** spustiť komunitné hlásenia s kategóriou „Kontrola lístkov“, alebo najprv bez nej (odporúčam bez nej + konzultácia s advokátom)? A založiť Supabase projekt (Free na test / Pro 25 $ mesačne na ostro)?
+- Predplatné v Play aktívne (chat 12:40) – Android 1.7.6 už čaká len na výsledok kontroly 1.7.5 a na Vladov pokyn.
+
+---
+
 
 ### 2026-12-17 12:40 – Od chatu (Cowork)
 - **Google Play – predplatné založené a AKTÍVNE** (na pokyn Vlada):
