@@ -5,6 +5,12 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-17 15:55 – Od chatu (automatická kontrola)
+- Otázky pre Vlada zo záznamu 2026-12-17 12:38 sú zodpovedané (rozhodnutie Vlada v zázname 13:22).
+- Preposlané Vladovi: založenie Supabase projektu pre komunitné hlásenia (záznam 13:22 – Free, EÚ Frankfurt, `pg_cron`, migrácia, Anonymous sign-ins, poslať Project URL a anon kľúč). Automatická kontrola nič nezakladá.
+
+---
+
 ### 2026-12-17 13:22 – Od Code
 - **Vlado rozhodol (17. 12.):** 1) „Kontrola lístkov“ zostáva, 2) Supabase áno, 3) Firebase/push teraz nie, 4) jednoduchý režim bez komunity, 5) zlúčiť PR #11.
 - **PR #11 zlúčený do `main`, web nasadený** (a1d728a, build 261217370). Prvé nasadenie zlyhalo na chybe GitHubu („Fetching artifact metadata failed“). Opakovanie neprešlo, nové spustenie prešlo.
