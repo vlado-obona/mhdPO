@@ -2,6 +2,9 @@
 
 Stav: **vývojová vetva `komunita-hlasenia`** – nič z tohto nie je v ostrej appke ani na webe.
 Funkcia je dobrovoľná (predvolene vypnutá) a appka bez nej funguje presne ako doteraz.
+**Kým nie je nastavený server** (`window.KOMUNITA_BACKEND`), sa v appke vôbec neukazuje
+(ani odkaz v pätičke, ani tlačidlo Nahlásiť). Testeri ju zapnú adresou `?komunita=test`
+(vypnú `?komunita=off`); testovacia APK a ukážka majú testovací režim zapnutý od začiatku.
 
 ## 1. Čo funkcia robí
 
@@ -72,7 +75,7 @@ internetu sa nič zastarané neodošle. Výpadok servera = rovnaké správanie (
 | `backend/local/test-backend.mjs` | 53 scenárov nad databázou |
 | `mhd-app/community.js` | celý klient (UI, identita spoja, upozornenia, simulácia, testovací server) |
 | `scripts/mhd/test-komunita-id.mjs` | testy identity spoja (node, 17) |
-| `scripts/mhd/test-komunita-ui.cjs` | testy v prehliadači (Playwright, 50) – simulácia aj skutočný server |
+| `scripts/mhd/test-komunita-ui.cjs` | testy v prehliadači (Playwright, 54) – simulácia aj skutočný server |
 | `.github/workflows/mhd-komunita-apk.yml` | testovacia APK (len vývojová vetva, debug kľúč, artefakt) |
 
 ## 4. Spustenie lokálne
@@ -94,7 +97,7 @@ Po zadaní adresy `http://127.0.0.1:8787` ide všetko na lokálny server – via
 
 Testy: `node scripts/mhd/test-komunita-id.mjs`, `node backend/local/test-backend.mjs`
 (ako používateľ s prístupom k databáze), `node scripts/mhd/test-komunita-ui.cjs`
-(premenné `ONLY=0..6`, `FAST=1` preskočí 62 s meranie batérie).
+(54 kontrol; premenné `ONLY=0..6`, `FAST=1` preskočí 62 s meranie batérie).
 
 ## 5. Nasadenie na Supabase (keď Vlado rozhodne)
 

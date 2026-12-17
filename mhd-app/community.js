@@ -51,6 +51,19 @@ export function initCommunity(A) {
   const backendKey = () => (storedBackend() ? storedKey() : '') || window.KOMUNITA_BACKEND?.anonKey || '';
   // testovací režim bez servera = lokálna simulácia
   const mode = () => (cfg.test && !backendUrl() ? 'sim' : backendUrl() ? 'server' : 'none');
+  // testeri: ?komunita=test zapne testovací režim (simulácia), ?komunita=off ho vypne
+  try {
+    const q = new URLSearchParams(location.search).get('komunita');
+    if (q === 'test' || q === 'off') { cfg.test = q === 'test'; save(); }
+  } catch {}
+  // bez servera a mimo testovacieho režimu sa funkcia v appke vôbec neukazuje
+  const available = () => mode() !== 'none';
+  const syncLink = () => {
+    const l = document.getElementById?.('komLink');
+    if (!l) return;
+    l.hidden = !available();
+    if (l.parentElement?.tagName === 'P') l.parentElement.hidden = l.hidden;
+  };
 
   // ── čas a dátumy (Europe/Bratislava) ────────────────────────────────
   const fmtParts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bratislava', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -530,10 +543,11 @@ export function initCommunity(A) {
     const c = ctx();
     const tripOpen = !!A.trip() && !$('trip')?.hidden;
     mountTrip();
-    fab.hidden = !tripOpen || !c;
+    syncLink();
+    fab.hidden = !available() || !tripOpen || !c;
     if (panel) {
-      panel.hidden = !tripOpen;
-      if (tripOpen) panel.innerHTML = panelHtml(c);
+      panel.hidden = !available() || !tripOpen;
+      if (tripOpen && available()) panel.innerHTML = panelHtml(c);
     }
     if (demo && layerKind === 'demo') renderDemo();
   }
@@ -865,6 +879,7 @@ export function initCommunity(A) {
     // len testy/ladenie
     _debug: { identity, ctx, near, poll, api, events: () => events, polls: () => polls, cfg: () => cfg, unambiguousAtStop, simAction, startDemo, skEpoch, lastResults: () => lastResults, shown: () => shownAlert, alerted: () => [...alerted] },
   };
+  syncLink();
   // testy a ladenie: len v testovacom režime
   if (cfg.test) window.__komunita = api0;
   return api0;

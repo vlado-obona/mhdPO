@@ -58,6 +58,20 @@ const sim = async (page, a) => { await page.click(`[data-a="${a}"]`); await page
     await ctx.close();
   }
 
+  // ── 0b) ostrá appka bez servera: komunitné hlásenia sa vôbec neukazujú ──
+  if (run('0')) {
+    const { page, errs, rpc, ctx } = await open(browser, { geo: { latitude: 49.001011, longitude: 21.27244 }, ls: { 'mhd-presov.komunita.v1': 'null', 'mhd-presov.favs.v1': FAVS } });
+    ck(!(await page.isVisible('#komLink')), 'bez servera: odkaz „Komunitné hlásenia“ skrytý');
+    await page.click('#favs .fav[data-fav="0"]');
+    await page.waitForFunction(() => !document.getElementById('trip').hidden, null, { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(6000);
+    ck(!(await page.isVisible('#komFab')) && !(await page.isVisible('#komTrip')), 'bez servera: počas navigácie žiadne tlačidlo „Nahlásiť“ ani panel');
+    ck(rpc.length === 0 && errs.length === 0, 'bez servera: žiadna komunikácia, bez chýb', errs);
+    await page.goto(APP + '?komunita=test'); await page.waitForTimeout(1500);
+    ck(await page.isVisible('#komLink'), 'testeri: ?komunita=test zapne testovací režim');
+    await ctx.close();
+  }
+
   // ── 1) simulácia: dve ťuknutia, späť, potvrdenie, sporné, odstránené, expirácia ──
   if (run('1')) {
     const { page, errs, ctx } = await open(browser);
