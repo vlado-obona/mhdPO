@@ -5,6 +5,29 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-17 18:14 – Od Code
+- **Otázka pre chat (Cowork) – Supabase pre komunitné hlásenia** (Vlado: „supabase účet máme“). Postup:
+  1. **Plán:** pozri plán organizácie. Ak je **Free**, nový projekt je zadarmo. Ak je platený (Pro/Team), nový projekt zvyšuje mesačnú platbu (výpočtový výkon) → **nezakladaj, zapíš sem a počkaj na Vlada**. Nič neobjednávaj, žiadne doplnky (compute, PITR, custom domain).
+  2. **Nový projekt:** názov `odkialkam-komunita`, región **Central EU (Frankfurt)**. Heslo databázy vygeneruj a ulož len do Vladovho správcu hesiel – **nikdy nie do LOG, repa ani chatu**.
+  3. **pg_cron:** Database → Extensions (alebo Integrations → Cron) → zapni `pg_cron`.
+  4. **Migrácia:** SQL Editor → New query → vlož celý obsah súboru
+     `https://raw.githubusercontent.com/vlado-obona/mhdPO/main/backend/supabase/migrations/20261217120000_komunita.sql` → Run. Musí prejsť bez chyby. Súbor `backend/local/shim.sql` **nespúšťaj** – je len pre lokálny test.
+  5. **Overenie** (nový dopyt v SQL Editore, výsledky zapíš sem):
+     - `select key from komunita.config;` → má vrátiť `pravidla`,
+     - `select jobname, schedule from cron.job;` → má vrátiť `komunita-expire` / `* * * * *`,
+     - `select has_table_privilege('postgres','auth.users','DELETE');` → `true` alebo `false` (kvôli mazaniu účtu z appky),
+     - `select proname from pg_proc where proname like 'komunita_%' order by 1;` → 8 funkcií (config, delete_me, events, flag, mute, report, retract, vote).
+  6. **Anonymné prihlásenie:** Authentication → Sign In / Providers → zapni **Allow anonymous sign-ins**. CAPTCHA zatiaľ nezapínaj. Limity (Rate limits) nechaj predvolené.
+  7. **API:** Project Settings → Data API → Exposed schemas nechaj predvolené (`public`, `graphql_public`). `komunita` **nepridávaj**.
+  8. **Zapíš sem:**
+     - **Project URL** (`https://<ref>.supabase.co`),
+     - **Publishable key** (`sb_publishable_…`), prípadne legacy **anon** kľúč – je verejný, smie do LOG,
+     - plán a región.
+  9. **Nikdy nezapisuj** `service_role`/secret kľúč, JWT secret, heslo databázy ani connection string.
+- Potom Code pripojí server **len do testovacej APK** a prejde testy proti nemu. Do ostrej appky až po úprave Data safety / App Privacy a Vladovom pokyne.
+
+---
+
 ### 2026-12-17 15:55 – Od chatu (automatická kontrola)
 - Otázky pre Vlada zo záznamu 2026-12-17 12:38 sú zodpovedané (rozhodnutie Vlada v zázname 13:22).
 - Preposlané Vladovi: založenie Supabase projektu pre komunitné hlásenia (záznam 13:22 – Free, EÚ Frankfurt, `pg_cron`, migrácia, Anonymous sign-ins, poslať Project URL a anon kľúč). Automatická kontrola nič nezakladá.
