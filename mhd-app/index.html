@@ -116,16 +116,21 @@
       </div>
       <p class="plus-lead">Vyhľadávanie spojení, navigácia aj upozornenie na výstup ostávajú <b>zadarmo</b>. Plus pridáva pohodlie navyše a podporí ďalší vývoj appky.</p>
       <ul class="plus-list">
-        <li><b>Až 6 rýchlych cieľov</b> — Domov, Škola, Práca, Babka, Lekár… každý jedným ťuknutím.</li>
+        <li><b>Viac rýchlych cieľov</b> — s Plus 3 tri, s Plus 6 šesť (Domov, Škola, Práca, Babka, Lekár…), každý jedným ťuknutím. Bez Plus dva.</li>
         <li><b>Tmavý režim</b> — šetrí oči večer aj batériu.</li>
         <li id="plusWidgetLi"><b>Widget „Najbližší autobus“</b> na plochu (Android) — bez otvorenia appky vidíš, kedy ti odtiaľto ide autobus domov; ťuknutím ťa appka navedie.</li>
         <li><b>Ďalšie doplnky</b> pribudnú v aktualizáciách bez príplatku.</li>
       </ul>
-      <p class="plus-once">Jednorazová platba, žiadne predplatné.<span id="plusAcct"></span></p>
       <div id="plusOwned" class="plus-owned" hidden>
-        <p>✅ Plus máš aktivovaný. Ďakujeme!</p>
+        <p id="plusOwnedTxt">✅ Plus máš aktivovaný. Ďakujeme!</p>
         <label class="plus-switch"><input id="plusDark" type="checkbox"> Tmavý režim</label>
       </div>
+      <div id="plusOffers" class="plus-offers">
+        <button id="plusBuy3" class="plus-offer" type="button"><b>Plus 3</b><span>3 rýchle ciele a tmavý režim</span><span class="plus-price"></span><span class="plus-act">Predplatiť Plus 3</span></button>
+        <button id="plusBuy6" class="plus-offer" type="button"><b>Plus 6</b><span>6 rýchlych cieľov a tmavý režim</span><span class="plus-price"></span><span class="plus-act">Predplatiť Plus 6</span></button>
+      </div>
+      <p id="plusTerms" class="plus-once">Plus je mesačné predplatné v mobilnej aplikácii Odkiaľ Kam.</p>
+      <p class="plus-once plus-legal"><a href="https://vlado-obona.github.io/mhdPO/sukromie/" target="_blank" rel="noopener">Zásady súkromia</a><span id="plusEulaSep" hidden> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Podmienky používania (EULA)</a></span></p>
       <div id="plusWidget" class="plus-widget" hidden>
         <h3>📱 Widget „Najbližší autobus“</h3>
         <div class="w-mode" role="radiogroup" aria-label="Odkiaľ počítať spoje">
@@ -144,8 +149,8 @@
       </div>
       <p id="plusMsg" class="status" role="status"></p>
       <div class="dlg-actions">
-        <button id="plusRestore" class="ghost" type="button">Obnoviť nákup</button>
-        <button id="plusBuy" class="primary" type="button">Kúpiť Plus</button>
+        <button id="plusManage" class="ghost" type="button" hidden>Spravovať predplatné</button>
+        <button id="plusRestore" class="ghost" type="button" hidden>Obnoviť nákupy</button>
       </div>
     </div>
   </div>

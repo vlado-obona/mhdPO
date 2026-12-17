@@ -119,3 +119,15 @@ Od 1.7.4 (18. 11. 2026) sú ikona, hlavná grafika a snímky 1 a 6 bez nápisu �
 | Povolenie polohy (ak sa formulár zobrazí) | len **pri používaní** (žiadne „vždy“ / ACCESS_BACKGROUND_LOCATION); účel: nájdenie najbližšej zastávky a upozornenie na výstup počas cesty; poloha sa nikam neposiela |
 | Povolenia služieb v popredí (Foreground service) | typ **Poloha** (FOREGROUND_SERVICE_LOCATION); úloha: **Navigácia / sledovanie cesty spustené používateľom**. Popis: „Keď používateľ ťukne na cieľ (napr. Domov), spustí sa režim cesty. Kým trvá, služba v popredí s trvalou notifikáciou „Odkiaľ Kam sleduje tvoju cestu – Tvoja poloha sa nikam neposiela“ zisťuje GPS polohu aj pri zamknutom displeji, aby používateľa upozornila pred zastávkou, kde má vystúpiť alebo prestúpiť – podľa skutočnej polohy autobusu (zápchy, meškania). Služba sa končí príchodom do cieľa, ukončením cesty v appke alebo tlačidlom „Ukončiť sledovanie“ v notifikácii. Poloha sa spracúva len v telefóne a nikam sa neposiela.“ Video: pozri docs/GOOGLE-PLAY.md |
 | Povolenie presných budíkov (ak sa zobrazí) | appka nepožaduje USE_EXACT_ALARM; SCHEDULE_EXACT_ALARM len voliteľne pre presné upozornenie na výstup, používateľ ho povoľuje sám |
+
+## Od verzie 1.7.6 – Plus ako predplatné (nahradí odsek „ODKIAĽ KAM PLUS“ v popise sk)
+
+Použiť až s vydaním 1.7.6 (verzia 1.7.5 v kontrole má ešte jednorazový Plus):
+
+```
+ODKIAĽ KAM PLUS (voliteľné mesačné predplatné)
+Základné funkcie sú zadarmo. Plus 3 (0,49 €/mesiac) pridáva 3 rýchle ciele a tmavý režim, Plus 6 (0,99 €/mesiac) 6 rýchlych cieľov a tmavý režim; na Androide v oboch aj widget „Najbližší autobus“ na plochu. Predplatné sa automaticky obnovuje, kým ho nezrušíš v nastaveniach účtu (Spravovať predplatné). Kto kúpil jednorazový Plus do verzie 1.7.5, má ho naďalej.
+Zásady súkromia: https://vlado-obona.github.io/mhdPO/sukromie/
+```
+
+V App Store (iPhone) bez zmienky o Androide a widgete; k popisu odkaz na Podmienky používania (štandardná EULA Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) a Zásady súkromia.

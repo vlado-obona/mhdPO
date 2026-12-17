@@ -267,6 +267,15 @@ button.ghost {
 .plus-list { margin: 0 0 .6rem; padding-left: 1.2rem; font-size: .92rem; }
 .plus-list li { margin: .3rem 0; }
 .plus-once { font-size: .8rem; color: var(--muted); margin: 0 0 .6rem; }
+.plus-offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; margin: 0 0 .6rem; }
+.plus-offer { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; text-align: left; padding: .6rem .7rem; border: 2px solid var(--green); border-radius: 12px; background: var(--field); color: var(--ink); font: inherit; cursor: pointer; }
+.plus-offer b { font-size: 1.05rem; }
+.plus-offer span { font-size: .85rem; }
+.plus-offer .plus-price { font-weight: 700; font-size: .95rem; }
+.plus-offer .plus-act { margin-top: .25rem; padding: .3rem .6rem; border-radius: 8px; background: var(--green); color: #fff; font-weight: 700; }
+.plus-offer:disabled { opacity: .55; cursor: default; }
+.plus-offer[hidden] { display: none; }
+.plus-legal a { color: inherit; }
 .plus-owned { padding: .6rem .7rem; border-radius: 10px; background: var(--soft); margin-bottom: .4rem; }
 .plus-owned p { margin: 0 0 .4rem; font-weight: 700; }
 .plus-switch { display: flex !important; align-items: center; gap: .5rem; font-size: 1rem !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink) !important; cursor: pointer; }
