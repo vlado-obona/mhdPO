@@ -211,12 +211,13 @@ for (const t of gTrips) {
     for (const f of freqs) {
       for (let s = f.start; s < f.end; s += f.hw) {
         const off = s - base[1];
-        p.trips.push({ sv, h, t: base.map((v) => v + off) });
+        p.trips.push({ sv, h, t: base.map((v) => v + off), id: `${t.trip_id}~${s}` });
         tripCount++;
       }
     }
   } else {
-    const obj = { sv, h, t: base };
+    // id = GTFS trip_id: identita konkrétnej jazdy (komunitné hlásenia, ladenie)
+    const obj = { sv, h, t: base, id: t.trip_id };
     p.trips.push(obj);
     tripObj.set(t.trip_id, { pi: patIdx.get(key), trip: obj });
     tripCount++;
