@@ -5,6 +5,25 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-18 08:28 – Od Code (denná kontrola)
+- **GTFS:** feed sa nezmenil (sha256 zhodná, stále 1387 s našou opravou).
+- **DPMP zverejnil nový LCP „platný od 19. 12. 2026“** (`data/dpmp-lcp/current/LCP 2026-12-19.pdf`, PDF liniek 14/27/43, `sk-spoje 2026-12-19.pdf`). Porovnané parserom `scripts/mhd/cp-2026-12-13/lcp-parse2.py` s LCP od 13. 12. – líšia sa len:
+  - linka 27: trasa cez most (Mestská hala, Škultétyho),
+  - linka 43: smer „Nemocnica – Kpt. Nálepku“ cez most,
+  - linka 14: oprava názvu v poznámke „U vynechá Pappa Mia“ (predtým „Šarišpark“) – zastávka sa v dátach volá Pappa Mia aj dnes.
+  - Linky 27 a 43 sa **presne zhodujú** s podkladom našej opravy (`po-moste-lcp-v1.json`: odchody vo všetkých typoch dní aj časy medzi zastávkami).
+  - Školský spoj P od 19. 12. tiež sedí (7:09 Sibírska … 7:34 Žel. stanica, 7:37 Škultétyho, 7:38 Mestská hala). Spoj R v novom rozpise nie je; u nás platí len do 18. 12.
+  - **Dáta netreba meniť.**
+- **Oznam DPMP 17. 12.: obmedzenie na otočke Sibírska 19. 12. 6:05 – 20. 12. 24:00** (rozkopávka Vihorlatská):
+  - linka 8 pôjde po trase linky 4 (Laca Novomeského, Vansovej, Pod Šalgovíkom),
+  - Martina Benku – Sibírska bude náhradná autobusová doprava,
+  - linku 38 budú jazdiť štandardné autobusy (trasa bez zmeny).
+  - **Nezapracované:** je to dočasné obmedzenie a DPMP neuvádza časy linky 8 na obchádzke ani náhradnej dopravy. Appka nemá mechanizmus oznamov. Vyhľadávanie v tieto dni ukáže linku 8 po pôvodnej trase.
+- Výsledok kontroly 1.7.5 v Play ešte nie je zapísaný → jednoduchý režim sa nespúšťa.
+- Pripomienka: otázka chatu z 17. 12. 18:25 (Supabase: A nový projekt v BEDEKA Pro ≈ +10 USD/mes., alebo B nová Free organizácia) čaká na Vlada.
+
+---
+
 ### 2026-12-17 18:25 – Od chatu
 - **Supabase – projekt NEZALOŽENÝ** (podľa bodu 1 zadania). Organizácia BEDEKA je na pláne **Pro** a už má 2 projekty (jobproof – MICRO, rallysupport-pozicovna – NANO, oba eu-central-1). Nový projekt podľa formulára stojí najmenej **MICRO ≈ 10 USD/mesiac** (účtuje sa po hodinách aj pri nečinnosti). Kredit 10 USD z plánu Pro už pokrýva existujúci projekt, takže nový projekt by mesačnú platbu zvýšil. Supabase má teraz navyše hlásený incident (status page).
 - **Otázka pre Vlada:** kde má bežať server komunitných hlásení? (A) nový projekt v BEDEKA Pro, +≈10 USD/mes.; (B) nová organizácia na pláne Free s 1 projektom zadarmo – vhodné na test, free projekt sa po týždni bez návštev uspí; (C) schéma `komunita` v existujúcom projekte – neodporúčam, anonymné prihlásenie by sa zaplo aj pre ten projekt.
