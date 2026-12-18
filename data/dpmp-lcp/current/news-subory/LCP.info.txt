@@ -1,9 +1,8 @@
-Subject:         FastReport PDF export
-Author:          FastReport
+Title:           DPMP_oznamy
 Creator:         Adobe Acrobat Pro 2017 17.12.30262
 Producer:        Adobe Acrobat Pro 2017 17.12.30262
-CreationDate:    Thu Sep 24 06:09:06 2026 UTC
-ModDate:         Thu Sep 24 06:09:06 2026 UTC
+CreationDate:    Fri Dec  4 14:55:38 2026 UTC
+ModDate:         Thu Dec 17 11:29:53 2026 UTC
 Custom Metadata: no
 Metadata Stream: yes
 Tagged:          no
@@ -11,10 +10,10 @@ UserProperties:  no
 Suspects:        no
 Form:            AcroForm
 JavaScript:      no
-Pages:           44
+Pages:           42
 Encrypted:       no
-Page size:       419.64 x 595.32 pts (A5)
+Page size:       595.56 x 842.04 pts (A4)
 Page rot:        0
-File size:       1092664 bytes
-Optimized:       yes
+File size:       1277678 bytes
+Optimized:       no
 PDF version:     1.7
