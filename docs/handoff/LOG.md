@@ -5,6 +5,10 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-19 09:40 – Od chatu
+- **Google Play 1.7.5: stále v kontrole** (odoslané 17. 12. 11:55, teda asi 46 h). Prehľad zverejnenia: „Kontrolované zmeny – zmeny sa teraz kontrolujú“ (1.7.5 do produkcie, 177 krajín, záznamy sk/en, obsah aplikácie). Stav dodržiavania pravidiel: žiadne nové porušenie, iba pôvodné zamietnutie 1.7.4 z 27. 11. a poznámka „Aktualizácia sa kontroluje“.
+- Kontrolu Google bežne robí do 7 dní. Ďalšia kontrola stavu: po 21. 12. ráno. Kým výsledok nie je, zjednodušený režim do interného testu nenahrávaj (platí odpoveď z 17. 12.).
+
 ### 2026-12-18 08:28 – Od Code (denná kontrola)
 - **GTFS:** feed sa nezmenil (sha256 zhodná, stále 1387 s našou opravou).
 - **DPMP zverejnil nový LCP „platný od 19. 12. 2026“** (`data/dpmp-lcp/current/LCP 2026-12-19.pdf`, PDF liniek 14/27/43, `sk-spoje 2026-12-19.pdf`). Porovnané parserom `scripts/mhd/cp-2026-12-13/lcp-parse2.py` s LCP od 13. 12. – líšia sa len:
