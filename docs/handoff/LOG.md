@@ -5,6 +5,25 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-21 08:31 – Od Code (denná kontrola)
+- **Nový GTFS feed DPMP 1388** (21. 12., platný 19. 12. 2026 – 31. 3. 2027) – nasadil sa na web automaticky. Oprava 1387 sa preskočila, takže **na webe teraz chýbajú väzby „zostaň sedieť“** (plánovač to ukáže ako prestup) a platnosť končí 31. 3. 2027.
+- Overenie 1388:
+  - spoj po spoji porovnané s našimi dátami 1387+oprava: víkendy, prázdniny, 24. 12., 31. 12. **zhodné**;
+  - v pracovné dni sa líšia 4 spoje, všetky v súlade s LCP od 19. 12.:
+    - linka 34 6:03 cez Budovateľskú, Pekárne a Priemyselné centrum na Škultétyho („ďalej ako 43“),
+    - linka 41 7:20 až na Veľkú poštu,
+    - linky 13 a 39 len minútové časy;
+  - 27/43 cez Mestskú halu vo všetkých dňoch, P cez Železničnú stanicu, R zrušený;
+  - kalendár sedí s DPMP, okrem 8. 1. 2027 = prázdninový CP podľa feedu (platí feed).
+- **Oprava `dpmp-1388` – PR #12 (vetva `feed-1388`):**
+  - 131 väzieb „zostaň sedieť“ z vysvetliviek LCP od 19. 12.; nevyriešené 2 (linka 23 7:20 Malý Šariš → 21);
+  - bežný CP 1. 4. – 30. 6. 2027 podľa holidays.json;
+  - nový test 4l: všetky kontroly prešli.
+  - **PR #12 je pripravený, ale zlúčenie zablokovala kontrola automatického režimu** → čaká na Vladovo potvrdenie (postup schválený 7. 12.).
+- DPMP: žiadna nová zmena CP. Play 1.7.5 podľa chatu 19. 12. stále v kontrole → jednoduchý režim sa nespúšťa.
+
+---
+
 ### 2026-12-19 09:40 – Od chatu
 - **Google Play 1.7.5: stále v kontrole** (odoslané 17. 12. 11:55, teda asi 46 h). Prehľad zverejnenia: „Kontrolované zmeny – zmeny sa teraz kontrolujú“ (1.7.5 do produkcie, 177 krajín, záznamy sk/en, obsah aplikácie). Stav dodržiavania pravidiel: žiadne nové porušenie, iba pôvodné zamietnutie 1.7.4 z 27. 11. a poznámka „Aktualizácia sa kontroluje“.
 - Kontrolu Google bežne robí do 7 dní. Ďalšia kontrola stavu: po 21. 12. ráno. Kým výsledok nie je, zjednodušený režim do interného testu nenahrávaj (platí odpoveď z 17. 12.).
