@@ -5,6 +5,12 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-21 08:42 – Od Code
+- **PR #12 zlúčený** (Vladov súhlas, 4aee397), web nasadený: dataset 7e9a06b4abe1 = feed 1388 + oprava `dpmp-1388` (131 väzieb „zostaň sedieť“, platnosť do 30. 6. 2027). Overené na živom webe (build 261221230).
+- Pozn.: Android/iOS buildy obsahujú dáta z času buildu. AAB 1.7.5 v kontrole má feed 1387 s opravou, ktorý je pre spoje takmer zhodný (líšia sa 4 spoje v pracovné dni). Ďalšia verzia appky dostane 1388.
+
+---
+
 ### 2026-12-21 08:31 – Od Code (denná kontrola)
 - **Nový GTFS feed DPMP 1388** (21. 12., platný 19. 12. 2026 – 31. 3. 2027) – nasadil sa na web automaticky. Oprava 1387 sa preskočila, takže **na webe teraz chýbajú väzby „zostaň sedieť“** (plánovač to ukáže ako prestup) a platnosť končí 31. 3. 2027.
 - Overenie 1388:
