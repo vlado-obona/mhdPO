@@ -1,0 +1,776 @@
+{
+ "id": "dpmp-1388",
+ "baseFeedVersion": "1388",
+ "title": "Feed DPMP 1388: „zostaň sedieť“, bežný CP do 30. 6. 2027",
+ "validFrom": "20261219",
+ "validTo": "20270630",
+ "sources": [
+  "GTFS DPMP 1388 (data/gtfs-presov/, 20261219 – 20270331)",
+  "LCP DPMP platný od 19. 12. 2026 — vysvetlivky „ďalej ako linka“ (data/dpmp-lcp/current/LCP 2026-12-19.pdf, data/dpmp-lcp/2026-12-13/lcp-2026-12-19.json)",
+  "kalendár 2027: data/dpmp-lcp/2026-12-13/holidays.json (zákon 241/1993 Z. z., školské prázdniny MŠ SR, Prešovský kraj)"
+ ],
+ "notes": [
+  "Spoje a kalendár do 20270331 podľa feedu 1388 (most pápeža Františka, vianočné dni, prázdniny a sviatky už vo feede).",
+  "Po 20270331 bežný CP z feedu 1388 (PD/PR/SO/NE) podľa kalendára, kým DPMP nezverejní iný."
+ ],
+ "calendar": {
+  "addDates": {
+   "1388_PD": [
+    "20270401",
+    "20270402",
+    "20270405",
+    "20270406",
+    "20270407",
+    "20270408",
+    "20270409",
+    "20270412",
+    "20270413",
+    "20270414",
+    "20270415",
+    "20270416",
+    "20270419",
+    "20270420",
+    "20270421",
+    "20270422",
+    "20270423",
+    "20270426",
+    "20270427",
+    "20270428",
+    "20270429",
+    "20270430",
+    "20270503",
+    "20270504",
+    "20270505",
+    "20270506",
+    "20270507",
+    "20270510",
+    "20270511",
+    "20270512",
+    "20270513",
+    "20270514",
+    "20270517",
+    "20270518",
+    "20270519",
+    "20270520",
+    "20270521",
+    "20270524",
+    "20270525",
+    "20270526",
+    "20270527",
+    "20270528",
+    "20270531",
+    "20270601",
+    "20270602",
+    "20270603",
+    "20270604",
+    "20270607",
+    "20270608",
+    "20270609",
+    "20270610",
+    "20270611",
+    "20270614",
+    "20270615",
+    "20270616",
+    "20270617",
+    "20270618",
+    "20270621",
+    "20270622",
+    "20270623",
+    "20270624",
+    "20270625",
+    "20270628",
+    "20270629",
+    "20270630"
+   ],
+   "1388_SO": [
+    "20270403",
+    "20270410",
+    "20270417",
+    "20270424",
+    "20270515",
+    "20270522",
+    "20270529",
+    "20270605",
+    "20270612",
+    "20270619",
+    "20270626"
+   ],
+   "1388_NE": [
+    "20270404",
+    "20270411",
+    "20270418",
+    "20270425",
+    "20270501",
+    "20270502",
+    "20270508",
+    "20270509",
+    "20270516",
+    "20270523",
+    "20270530",
+    "20270606",
+    "20270613",
+    "20270620",
+    "20270627"
+   ]
+  }
+ },
+ "removeTrips": [],
+ "addTrips": [],
+ "links": [
+  {
+   "from": "1388_5492",
+   "to": "1388_4832",
+   "note": "LCP 19. 12.: linka 14 6:00 „Kanaš-Veľký Šariš, ďalej ako linka č.45“ → linka 45 6:15 (Veľký Šariš, iné nástupište 93 m)"
+  },
+  {
+   "from": "1388_4368",
+   "to": "1388_4369",
+   "note": "LCP 19. 12.: linka 14 6:00 „Kanaš-Veľký Šariš, ďalej ako linka č.45“ → linka 45 6:15 (Veľký Šariš, iné nástupište 93 m)"
+  },
+  {
+   "from": "1388_188",
+   "to": "1388_1148",
+   "note": "LCP 19. 12.: linka 21 7:40 „ďalej ako linka 23“ → linka 23 8:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4747",
+   "to": "1388_4748",
+   "note": "LCP 19. 12.: linka 21 7:40 „ďalej ako linka 23“ → linka 23 8:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_203",
+   "to": "1388_1151",
+   "note": "LCP 19. 12.: linka 21 9:40 „ďalej ako linka 23“ → linka 23 10:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4751",
+   "to": "1388_4752",
+   "note": "LCP 19. 12.: linka 21 9:40 „ďalej ako linka 23“ → linka 23 10:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_212",
+   "to": "1388_1153",
+   "note": "LCP 19. 12.: linka 21 11:40 „ďalej ako linka 23“ → linka 23 12:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4755",
+   "to": "1388_4756",
+   "note": "LCP 19. 12.: linka 21 11:40 „ďalej ako linka 23“ → linka 23 12:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_632",
+   "to": "1388_1155",
+   "note": "LCP 19. 12.: linka 21 13:40 „ďalej ako linka 23“ → linka 23 14:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4759",
+   "to": "1388_4760",
+   "note": "LCP 19. 12.: linka 21 13:40 „ďalej ako linka 23“ → linka 23 14:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_640",
+   "to": "1388_1157",
+   "note": "LCP 19. 12.: linka 21 15:40 „ďalej ako linka 23“ → linka 23 16:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4763",
+   "to": "1388_4764",
+   "note": "LCP 19. 12.: linka 21 15:40 „ďalej ako linka 23“ → linka 23 16:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_923",
+   "to": "1388_1159",
+   "note": "LCP 19. 12.: linka 21 17:40 „ďalej ako linka 23“ → linka 23 18:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4769",
+   "to": "1388_4770",
+   "note": "LCP 19. 12.: linka 21 17:40 „ďalej ako linka 23“ → linka 23 18:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_939",
+   "to": "1388_1161",
+   "note": "LCP 19. 12.: linka 21 19:40 „ďalej ako linka 23“ → linka 23 20:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4773",
+   "to": "1388_4774",
+   "note": "LCP 19. 12.: linka 21 19:40 „ďalej ako linka 23“ → linka 23 20:00 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_7131",
+   "to": "1388_3691",
+   "note": "LCP 19. 12.: linka 22 22:35 „ďalej ako N2 na Sibírsku“ → linka N2 22:45 (Trojica)"
+  },
+  {
+   "from": "1388_10394",
+   "to": "1388_3692",
+   "note": "LCP 19. 12.: linka 22 22:35 „ďalej ako N2 na Sibírsku“ → linka N2 22:45 (Trojica)"
+  },
+  {
+   "from": "1388_2179",
+   "to": "1388_3693",
+   "note": "LCP 19. 12.: linka 22 22:35 „ďalej ako N2 na Sibírsku“ → linka N2 22:45 (Trojica)"
+  },
+  {
+   "from": "1388_5352",
+   "to": "1388_5353",
+   "note": "LCP 19. 12.: linka 22 22:35 „ďalej ako N2 na Sibírsku“ → linka N2 22:45 (Trojica)"
+  },
+  {
+   "from": "1388_1149",
+   "to": "1388_190",
+   "note": "LCP 19. 12.: linka 23 8:30 „ďalej ako linka 21“ → linka 21 8:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4749",
+   "to": "1388_4750",
+   "note": "LCP 19. 12.: linka 23 8:30 „ďalej ako linka 21“ → linka 21 8:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_1152",
+   "to": "1388_208",
+   "note": "LCP 19. 12.: linka 23 10:30 „ďalej ako linka 21“ → linka 21 10:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4753",
+   "to": "1388_4754",
+   "note": "LCP 19. 12.: linka 23 10:30 „ďalej ako linka 21“ → linka 21 10:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_1154",
+   "to": "1388_612",
+   "note": "LCP 19. 12.: linka 23 12:30 „ďalej ako linka 21“ → linka 21 12:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4757",
+   "to": "1388_4758",
+   "note": "LCP 19. 12.: linka 23 12:30 „ďalej ako linka 21“ → linka 21 12:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_1156",
+   "to": "1388_635",
+   "note": "LCP 19. 12.: linka 23 14:30 „ďalej ako linka 21“ → linka 21 14:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4761",
+   "to": "1388_4762",
+   "note": "LCP 19. 12.: linka 23 14:30 „ďalej ako linka 21“ → linka 21 14:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_1158",
+   "to": "1388_642",
+   "note": "LCP 19. 12.: linka 23 16:30 „ďalej ako linka 21“ → linka 21 16:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4765",
+   "to": "1388_4767",
+   "note": "LCP 19. 12.: linka 23 16:30 „ďalej ako linka 21“ → linka 21 16:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_1160",
+   "to": "1388_938",
+   "note": "LCP 19. 12.: linka 23 18:30 „ďalej ako linka 21“ → linka 21 18:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4771",
+   "to": "1388_4772",
+   "note": "LCP 19. 12.: linka 23 18:30 „ďalej ako linka 21“ → linka 21 18:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_1162",
+   "to": "1388_940",
+   "note": "LCP 19. 12.: linka 23 20:30 „ďalej ako linka 21“ → linka 21 20:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_4775",
+   "to": "1388_4776",
+   "note": "LCP 19. 12.: linka 23 20:30 „ďalej ako linka 21“ → linka 21 20:45 (Trojica, iné nástupište 20 m)"
+  },
+  {
+   "from": "1388_5682",
+   "to": "1388_4263",
+   "note": "LCP 19. 12.: linka 26 8:07 „ďalej ako linka 41“ → linka 41 8:20 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5671",
+   "to": "1388_251",
+   "note": "LCP 19. 12.: linka 26 6:17 „ďalej ako linka 15“ → linka 15 6:28 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_3948",
+   "to": "1388_3951",
+   "note": "LCP 19. 12.: linka 26 6:17 „ďalej ako linka 15“ → linka 15 6:28 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5672",
+   "to": "1388_44",
+   "note": "LCP 19. 12.: linka 26 14:11 „ďalej ako linka 41“ → linka 41 14:20 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5631",
+   "to": "1388_5632",
+   "note": "LCP 19. 12.: linka 26 14:11 „ďalej ako linka 41“ → linka 41 14:20 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5673",
+   "to": "1388_4039",
+   "note": "LCP 19. 12.: linka 26 18:09 „ďalej ako linka 41“ → linka 41 18:20 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5643",
+   "to": "1388_5644",
+   "note": "LCP 19. 12.: linka 26 18:09 „ďalej ako linka 41“ → linka 41 18:20 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_500",
+   "to": "1388_750",
+   "note": "LCP 19. 12.: linka 27 20:13 „po DJZ, ďalej ako linka 11“ → linka 11 20:25 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_2463",
+   "to": "1388_2506",
+   "note": "LCP 19. 12.: linka 27 20:13 „po DJZ, ďalej ako linka 11“ → linka 11 20:25 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_6985",
+   "to": "1388_3468",
+   "note": "LCP 19. 12.: linka 30 14:05 „ďalej ako linka 14>Záborské“ → linka 14 14:15 (Železničná stanica, iné nástupište 6 m)"
+  },
+  {
+   "from": "1388_6678",
+   "to": "1388_6886",
+   "note": "LCP 19. 12.: linka 30 22:11 „ďalej ako linka 46“ → linka 46 22:22 (Železničná stanica, iné nástupište 6 m)"
+  },
+  {
+   "from": "1388_10293",
+   "to": "1388_3470",
+   "note": "LCP 19. 12.: linka 30 14:05 „ďalej ako linka 14>Záborské“ → linka 14 14:15 (Železničná stanica, iné nástupište 6 m)"
+  },
+  {
+   "from": "1388_6175",
+   "to": "1388_1033",
+   "note": "LCP 19. 12.: linka 30 22:11 „ďalej ako linka 46“ → linka 46 22:22 (Železničná stanica, iné nástupište 6 m)"
+  },
+  {
+   "from": "1388_2183",
+   "to": "1388_2184",
+   "note": "LCP 19. 12.: linka 30 5:38 „po zast. Pekárne, ďalej ako linka 7 do Širpa“ → linka 7 5:41 (Pekárne)"
+  },
+  {
+   "from": "1388_4871",
+   "to": "1388_4872",
+   "note": "LCP 19. 12.: linka 30 5:38 „po zast. Pekárne, ďalej ako linka 7 do Širpa“ → linka 7 5:41 (Pekárne)"
+  },
+  {
+   "from": "1388_7415",
+   "to": "1388_604",
+   "note": "LCP 19. 12.: linka 34 6:03 „po Priem. cen., ďalej ako 43“ → linka 43 6:20 (Škultétyho)"
+  },
+  {
+   "from": "1388_10663",
+   "to": "1388_10664",
+   "note": "LCP 19. 12.: linka 34 6:03 „po Priem. cen., ďalej ako 43“ → linka 43 6:20 (Škultétyho)"
+  },
+  {
+   "from": "1388_7057",
+   "to": "1388_6993",
+   "note": "LCP 19. 12.: linka 36 5:19 „ďalej ako linka 18“ → linka 18 5:29 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_6547",
+   "to": "1388_6551",
+   "note": "LCP 19. 12.: linka 36 8:32 „ďalej ako linka 18“ → linka 18 8:42 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_6554",
+   "to": "1388_6555",
+   "note": "LCP 19. 12.: linka 36 10:32 „ďalej ako linka 18“ → linka 18 10:42 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_6558",
+   "to": "1388_6559",
+   "note": "LCP 19. 12.: linka 36 12:17 „ďalej ako linka 18“ → linka 18 12:27 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_6620",
+   "to": "1388_6621",
+   "note": "LCP 19. 12.: linka 36 13:24 „ďalej ako linka 28 do Ľubotíc“ → linka 28 13:34 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_6922",
+   "to": "1388_6923",
+   "note": "LCP 19. 12.: linka 36 15:17 „ďalej ako linka 18“ → linka 18 15:27 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_6630",
+   "to": "1388_6631",
+   "note": "LCP 19. 12.: linka 36 16:17 „ďalej ako linka 18“ → linka 18 16:27 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_4245",
+   "to": "1388_6734",
+   "note": "LCP 19. 12.: linka 36 17:40 „ďalej ako linka 18“ → linka 18 17:50 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_10325",
+   "to": "1388_10262",
+   "note": "LCP 19. 12.: linka 36 5:19 „ďalej ako linka 18“ → linka 18 5:29 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5486",
+   "to": "1388_5514",
+   "note": "LCP 19. 12.: linka 36 6:17 „ďalej ako linka 18“ → linka 18 6:27 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5519",
+   "to": "1388_5520",
+   "note": "LCP 19. 12.: linka 36 8:32 „ďalej ako linka 18“ → linka 18 8:42 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5527",
+   "to": "1388_5528",
+   "note": "LCP 19. 12.: linka 36 10:32 „ďalej ako linka 18“ → linka 18 10:42 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5538",
+   "to": "1388_5539",
+   "note": "LCP 19. 12.: linka 36 12:17 „ďalej ako linka 18“ → linka 18 12:27 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5548",
+   "to": "1388_5555",
+   "note": "LCP 19. 12.: linka 36 14:17 „ďalej ako linka 18“ → linka 18 14:27 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_5813",
+   "to": "1388_5816",
+   "note": "LCP 19. 12.: linka 36 16:17 „ďalej ako linka 18“ → linka 18 16:27 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_10276",
+   "to": "1388_9790",
+   "note": "LCP 19. 12.: linka 36 17:40 „ďalej ako linka 18“ → linka 18 17:50 (Divadlo J. Záborského)"
+  },
+  {
+   "from": "1388_6751",
+   "to": "1388_6752",
+   "note": "LCP 19. 12.: linka 37 5:17 „ďalej ako linka 13 do Severnej“ → linka 13 5:37 (Pažica)"
+  },
+  {
+   "from": "1388_6798",
+   "to": "1388_6800",
+   "note": "LCP 19. 12.: linka 37 6:17 „ďalej ako linka 13 do Severnej“ → linka 13 6:37 (Pažica)"
+  },
+  {
+   "from": "1388_9811",
+   "to": "1388_9812",
+   "note": "LCP 19. 12.: linka 37 5:17 „ďalej ako linka 13 do Severnej“ → linka 13 5:37 (Pažica)"
+  },
+  {
+   "from": "1388_9857",
+   "to": "1388_9858",
+   "note": "LCP 19. 12.: linka 37 6:17 „ďalej ako linka 13 do Severnej“ → linka 13 6:37 (Pažica)"
+  },
+  {
+   "from": "1388_6789",
+   "to": "1388_6790",
+   "note": "LCP 19. 12.: linka 39 22:26 „ďalej ako linka 18“ → linka 18 22:34 (Divadlo J. Záborského, iné nástupište 3 m)"
+  },
+  {
+   "from": "1388_9848",
+   "to": "1388_9849",
+   "note": "LCP 19. 12.: linka 39 22:26 „ďalej ako linka 18“ → linka 18 22:34 (Divadlo J. Záborského, iné nástupište 3 m)"
+  },
+  {
+   "from": "1388_538",
+   "to": "1388_539",
+   "note": "LCP 19. 12.: linka 41 6:00 „ďalej ako linka 42 na Borkút“ → linka 42 6:15 (Veľká pošta)"
+  },
+  {
+   "from": "1388_546",
+   "to": "1388_547",
+   "note": "LCP 19. 12.: linka 41 8:37 „ďalej ako linka 42 na Borkút“ → linka 42 8:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_552",
+   "to": "1388_553",
+   "note": "LCP 19. 12.: linka 41 10:37 „ďalej ako linka 42 na Borkút“ → linka 42 10:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_558",
+   "to": "1388_559",
+   "note": "LCP 19. 12.: linka 41 12:37 „ďalej ako linka 42 na Borkút“ → linka 42 12:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_641",
+   "to": "1388_643",
+   "note": "LCP 19. 12.: linka 41 14:37 „ďalej ako linka 42 na Borkút“ → linka 42 14:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_572",
+   "to": "1388_573",
+   "note": "LCP 19. 12.: linka 41 16:37 „ďalej ako linka 42 na Borkút“ → linka 42 16:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_584",
+   "to": "1388_586",
+   "note": "LCP 19. 12.: linka 41 18:37 „ďalej ako linka 42 na Borkút“ → linka 42 18:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_4182",
+   "to": "1388_4190",
+   "note": "LCP 19. 12.: linka 41 6:00 „ďalej ako linka 42 na Borkút“ → linka 42 6:15 (Veľká pošta)"
+  },
+  {
+   "from": "1388_4276",
+   "to": "1388_4281",
+   "note": "LCP 19. 12.: linka 41 8:37 „ďalej ako linka 42 na Borkút“ → linka 42 8:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_4307",
+   "to": "1388_4324",
+   "note": "LCP 19. 12.: linka 41 10:37 „ďalej ako linka 42 na Borkút“ → linka 42 10:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_4447",
+   "to": "1388_4464",
+   "note": "LCP 19. 12.: linka 41 12:37 „ďalej ako linka 42 na Borkút“ → linka 42 12:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_5150",
+   "to": "1388_5151",
+   "note": "LCP 19. 12.: linka 41 14:37 „ďalej ako linka 42 na Borkút“ → linka 42 14:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_4796",
+   "to": "1388_4798",
+   "note": "LCP 19. 12.: linka 41 16:37 „ďalej ako linka 42 na Borkút“ → linka 42 16:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_4990",
+   "to": "1388_4998",
+   "note": "LCP 19. 12.: linka 41 18:37 „ďalej ako linka 42 na Borkút“ → linka 42 18:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_2032",
+   "to": "1388_2041",
+   "note": "LCP 19. 12.: linka 41 6:39 „ďalej ako linka 42 na Borkút“ → linka 42 6:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_5443",
+   "to": "1388_5446",
+   "note": "LCP 19. 12.: linka 41 6:39 „ďalej ako linka 42 na Borkút“ → linka 42 6:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_2049",
+   "to": "1388_2050",
+   "note": "LCP 19. 12.: linka 41 8:39 „ďalej ako linka 42 na Borkút“ → linka 42 8:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_5461",
+   "to": "1388_5462",
+   "note": "LCP 19. 12.: linka 41 8:39 „ďalej ako linka 42 na Borkút“ → linka 42 8:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_3977",
+   "to": "1388_3978",
+   "note": "LCP 19. 12.: linka 41 10:39 „ďalej ako linka 42 na Borkút“ → linka 42 10:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_5523",
+   "to": "1388_5524",
+   "note": "LCP 19. 12.: linka 41 10:39 „ďalej ako linka 42 na Borkút“ → linka 42 10:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_3983",
+   "to": "1388_3985",
+   "note": "LCP 19. 12.: linka 41 12:39 „ďalej ako linka 42 na Borkút“ → linka 42 12:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_5531",
+   "to": "1388_5532",
+   "note": "LCP 19. 12.: linka 41 12:39 „ďalej ako linka 42 na Borkút“ → linka 42 12:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_45",
+   "to": "1388_46",
+   "note": "LCP 19. 12.: linka 41 14:39 „ďalej ako linka 42 na Borkút“ → linka 42 14:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_5633",
+   "to": "1388_5634",
+   "note": "LCP 19. 12.: linka 41 14:39 „ďalej ako linka 42 na Borkút“ → linka 42 14:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_4033",
+   "to": "1388_4034",
+   "note": "LCP 19. 12.: linka 41 16:39 „ďalej ako linka 42 na Borkút“ → linka 42 16:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_5638",
+   "to": "1388_5639",
+   "note": "LCP 19. 12.: linka 41 16:39 „ďalej ako linka 42 na Borkút“ → linka 42 16:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_4040",
+   "to": "1388_4042",
+   "note": "LCP 19. 12.: linka 41 18:39 „ďalej ako linka 42 na Borkút“ → linka 42 18:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_5645",
+   "to": "1388_5648",
+   "note": "LCP 19. 12.: linka 41 18:39 „ďalej ako linka 42 na Borkút“ → linka 42 18:55 (Veľká pošta, iné nástupište 0 m)"
+  },
+  {
+   "from": "1388_604",
+   "to": "1388_2915",
+   "note": "LCP 19. 12.: linka 43 6:20 „zo zast. Škultétyho po zast. F. nemocnica, ďalej ako linka 12 smer Sibírska“ → linka 12 6:48 (Detská nemocnica)"
+  },
+  {
+   "from": "1388_10664",
+   "to": "1388_2916",
+   "note": "LCP 19. 12.: linka 43 6:20 „zo zast. Škultétyho po zast. F. nemocnica, ďalej ako linka 12 smer Sibírska“ → linka 12 6:48 (Detská nemocnica)"
+  },
+  {
+   "from": "1388_534",
+   "to": "1388_535",
+   "note": "LCP 19. 12.: linka 44 5:32 „ďalej ako linka 41“ → linka 41 5:42 (Divadlo J. Záborského, iné nástupište 3 m)"
+  },
+  {
+   "from": "1388_609",
+   "to": "1388_5159",
+   "note": "LCP 19. 12.: linka 44 6:20 „ďalej ako linka 28“ → linka 28 6:38 (Divadlo J. Záborského, iné nástupište 3 m)"
+  },
+  {
+   "from": "1388_618",
+   "to": "1388_7039",
+   "note": "LCP 19. 12.: linka 44 7:20 „ďalej ako linka 18“ → linka 18 7:42 (Divadlo J. Záborského, iné nástupište 3 m)"
+  },
+  {
+   "from": "1388_4117",
+   "to": "1388_4173",
+   "note": "LCP 19. 12.: linka 44 5:32 „ďalej ako linka 41“ → linka 41 5:42 (Divadlo J. Záborského, iné nástupište 3 m)"
+  },
+  {
+   "from": "1388_6684",
+   "to": "1388_6685",
+   "note": "LCP 19. 12.: linka 46 5:00 „po zastávku Železničná stanica, ďalej ako linka 28 do Ľubotíc“ → linka 28 5:14 (Železničná stanica, iné nástupište 3 m)"
+  },
+  {
+   "from": "1388_396",
+   "to": "1388_6727",
+   "note": "LCP 19. 12.: linka 46 14:00 „po Soľnobanskú a Solivar, ďalej ako linka 19“ → linka 19 14:08 (Solivar)"
+  },
+  {
+   "from": "1388_6965",
+   "to": "1388_6731",
+   "note": "LCP 19. 12.: linka 46 16:00 „po Soľnobanskú a Solivar, ďalej ako linka 19“ → linka 19 16:08 (Solivar)"
+  },
+  {
+   "from": "1388_6887",
+   "to": "1388_6679",
+   "note": "LCP 19. 12.: linka 46 22:37 „po zastávku Železničná stanica, ďalej ako linka 28 do Ľubotíc“ → linka 28 22:51 (Železničná stanica, iné nástupište 3 m)"
+  },
+  {
+   "from": "1388_6226",
+   "to": "1388_6237",
+   "note": "LCP 19. 12.: linka 46 5:00 „po zastávku Železničná stanica, ďalej ako linka 28 do Ľubotíc“ → linka 28 5:14 (Železničná stanica, iné nástupište 3 m)"
+  },
+  {
+   "from": "1388_1034",
+   "to": "1388_6176",
+   "note": "LCP 19. 12.: linka 46 22:37 „po zastávku Železničná stanica, ďalej ako linka 28 do Ľubotíc“ → linka 28 22:51 (Železničná stanica, iné nástupište 3 m)"
+  },
+  {
+   "from": "1388_8161",
+   "to": "1388_3684",
+   "note": "LCP 19. 12.: linka 46 5:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 6:07 (Lomnická)"
+  },
+  {
+   "from": "1388_4643",
+   "to": "1388_4644",
+   "note": "LCP 19. 12.: linka 46 5:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 6:07 (Lomnická)"
+  },
+  {
+   "from": "1388_1576",
+   "to": "1388_2181",
+   "note": "LCP 19. 12.: linka 46 8:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 9:07 (Lomnická)"
+  },
+  {
+   "from": "1388_4377",
+   "to": "1388_4378",
+   "note": "LCP 19. 12.: linka 46 8:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 9:07 (Lomnická)"
+  },
+  {
+   "from": "1388_1577",
+   "to": "1388_2182",
+   "note": "LCP 19. 12.: linka 46 10:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 11:07 (Lomnická)"
+  },
+  {
+   "from": "1388_4659",
+   "to": "1388_4660",
+   "note": "LCP 19. 12.: linka 46 10:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 11:07 (Lomnická)"
+  },
+  {
+   "from": "1388_5693",
+   "to": "1388_2204",
+   "note": "LCP 19. 12.: linka 46 12:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 13:07 (Lomnická)"
+  },
+  {
+   "from": "1388_4529",
+   "to": "1388_4539",
+   "note": "LCP 19. 12.: linka 46 12:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 13:07 (Lomnická)"
+  },
+  {
+   "from": "1388_1579",
+   "to": "1388_2276",
+   "note": "LCP 19. 12.: linka 46 14:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 15:07 (Lomnická)"
+  },
+  {
+   "from": "1388_4397",
+   "to": "1388_4398",
+   "note": "LCP 19. 12.: linka 46 14:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 15:07 (Lomnická)"
+  },
+  {
+   "from": "1388_1580",
+   "to": "1388_4209",
+   "note": "LCP 19. 12.: linka 46 16:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 17:07 (Lomnická)"
+  },
+  {
+   "from": "1388_4678",
+   "to": "1388_4679",
+   "note": "LCP 19. 12.: linka 46 16:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 17:07 (Lomnická)"
+  },
+  {
+   "from": "1388_1581",
+   "to": "1388_4212",
+   "note": "LCP 19. 12.: linka 46 18:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 19:07 (Lomnická)"
+  },
+  {
+   "from": "1388_4571",
+   "to": "1388_4572",
+   "note": "LCP 19. 12.: linka 46 18:54 „po Solivarskú a Lomnickú, ďalej ako linka 39“ → linka 39 19:07 (Lomnická)"
+  },
+  {
+   "from": "1388_4251",
+   "to": "1388_4830",
+   "note": "LCP 19. 12.: linka N1 5:22 „po zastávku Železničná stanica, ďalej ako linka 14 do Kanaša“ → linka 14 5:34 (Železničná stanica)"
+  },
+  {
+   "from": "1388_4366",
+   "to": "1388_4367",
+   "note": "LCP 19. 12.: linka N1 5:22 „po zastávku Železničná stanica, ďalej ako linka 14 do Kanaša“ → linka 14 5:34 (Železničná stanica)"
+  },
+  {
+   "from": "1388_7156",
+   "to": "1388_136",
+   "note": "LCP 19. 12.: linka N2 4:15 „po zastávku Železničná stanica, ďalej ako linka 1 po Dopravný podnik“ → linka 1 4:35 (Železničná stanica)"
+  },
+  {
+   "from": "1388_10420",
+   "to": "1388_243",
+   "note": "LCP 19. 12.: linka N2 4:15 „po zastávku Železničná stanica, ďalej ako linka 1 po Dopravný podnik“ → linka 1 4:35 (Železničná stanica)"
+  }
+ ]
+}

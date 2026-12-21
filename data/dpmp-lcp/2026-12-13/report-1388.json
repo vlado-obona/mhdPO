@@ -1,0 +1,40 @@
+{
+ "checks": [
+  "linka 27: žiadny spoj obchádzkou cez Budovateľskú (most otvorený od 19. 12.)",
+  "linka 27: spoje cez Mestskú halu",
+  "linka 43: žiadny spoj obchádzkou cez Budovateľskú (most otvorený od 19. 12.)",
+  "linka 43: spoje cez Mestskú halu",
+  "školský spoj P cez Železničnú stanicu a Škultétyho",
+  "školský spoj R zrušený",
+  "kalendár feedu 20261219–20270331 sedí s holidays.json okrem 1 dní (platí feed): 20270108: feed PR, kalendár PD"
+ ],
+ "links": 131,
+ "unresolvedLinks": [
+  {
+   "line": "23",
+   "service": "1388_PD",
+   "dep": "7:20",
+   "start": "Malý Šariš",
+   "to": "21",
+   "legend": "ďalej ako linka 21",
+   "why": "spoj s týmto odchodom vo feede nie je"
+  },
+  {
+   "line": "23",
+   "service": "1388_PR",
+   "dep": "7:20",
+   "start": "Malý Šariš",
+   "to": "21",
+   "legend": "ďalej ako linka 21",
+   "why": "spoj s týmto odchodom vo feede nie je"
+  }
+ ],
+ "calendar": {
+  "PD": 65,
+  "SO": 11,
+  "NE": 15
+ },
+ "calendarFeedDiffers": [
+  "20270108: feed PR, kalendár PD"
+ ]
+}
