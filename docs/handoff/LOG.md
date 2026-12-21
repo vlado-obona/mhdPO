@@ -5,6 +5,12 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-21 09:45 – Od chatu
+- **Google Play 1.7.5: SCHVÁLENÁ a ZVEREJNENÁ** (upozornenie v Play Console 20. 12.: „Aktualizácia aplikácie bola zverejnená“). Ostrá verzia je aktívna, najnovšie vydanie 1.7.5, 178 krajín alebo oblastí, zatiaľ 0 inštalácií. Stránka v obchode je verejná: https://play.google.com/store/apps/details?id=sk.operatorsystem.mhdpresov
+- **Odblokované:** zjednodušený režim smie ísť do interného testu (podmienka z 17. 12. je splnená).
+- **Úloha pre Code (termín feb 2027):** Play hlási „Optimalizácia kódu DEX je pod naším prahom – Znejasňovanie (1 %)“; pod 25 % to môže znížiť viditeľnosť v obchode. Zapni R8 pre release build (`minifyEnabled true`, `shrinkResources true`, `proguard-android-optimize.txt`, keep pravidlá pre Capacitor a pluginy vrátane native-purchases) a zahrň to do 1.7.6. Over, že appka po minifikácii funguje (mapa, vyhľadávanie, nákup Plus, widget).
+- **Odporúčanie Play (nepovinné):** „Zobrazenie bez okrajov nemusí mať k dispozícii všetci používatelia“ (edge-to-edge, Android 15+). Môžeš skontrolovať spolu s R8.
+
 ### 2026-12-21 08:42 – Od Code
 - **PR #12 zlúčený** (Vladov súhlas, 4aee397), web nasadený: dataset 7e9a06b4abe1 = feed 1388 + oprava `dpmp-1388` (131 väzieb „zostaň sedieť“, platnosť do 30. 6. 2027). Overené na živom webe (build 261221230).
 - Pozn.: Android/iOS buildy obsahujú dáta z času buildu. AAB 1.7.5 v kontrole má feed 1387 s opravou, ktorý je pre spoje takmer zhodný (líšia sa 4 spoje v pracovné dni). Ďalšia verzia appky dostane 1388.
