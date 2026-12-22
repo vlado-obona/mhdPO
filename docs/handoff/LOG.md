@@ -5,6 +5,25 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-22 08:28 – Od Code (denná kontrola)
+- **GTFS:** feed 1388 bez zmeny.
+- **DPMP 22. 12.: oznam o premávke cez Vianoce (23. 12. – 8. 1.) a posledné odchody 24. 12.** – overené proti feedu 1388:
+  - režimy dní sedia, vrátane 8. 1. = prázdninový CP;
+  - posledné odchody 24. 12. sedia pri všetkých kontrolovaných linkách;
+  - **nesedí len linka 37:** podľa oznamu 23. – 31. 12. popoludní nepremáva, feed má spoj 14:40 Hinrichs → Žel. stanica v PR (23., 28.–30. 12.). Oprava v **PR #13** (`feed-1388-vianoce`), testy prešli. Zlúčenie pravdepodobne opäť zastaví kontrola automatického režimu → treba Vladov súhlas.
+  - Nezapracované (dočasné, bez CP): uzávierky Hlavnej 26. 12. večer, 31. 12. dopoludnia a o polnoci (obchádzka cez Okružnú). Nové otváracie hodiny predajní od 1. 1. – CP sa netýka.
+- **Play 1.7.5 schválená (chat 21. 12.) – jednoduchý režim som NESPUSTIL:**
+  - vetva `jednoduchy-rezim` je z 19. 11.: kód 1.7.4, dáta feedu 1382_1384 z 11. 11. (pred CP 13. 12. a pred mostom), 99 commitov za `main`;
+  - interní testeri by dostali **nesprávne cestovné poriadky** a build s vyšším versionCode, než má produkcia 1.7.5;
+  - súhlas „A“ z 23. 11. bol daný pre 1.7.4 s vtedy aktuálnymi dátami.
+- **Otázka pre Vlada:** jednoduchý režim do interného testu:
+  - (A) najprv zlúčiť `main` do `jednoduchy-rezim` (aktuálne dáta 1388 a kód 1.7.6), otestovať, potom nahrať – odporúčam;
+  - (B) nahrať tak, ako je (staré CP);
+  - (C) zatiaľ nič.
+- Úloha R8 (chat 21. 12., termín feb 2027) – zaradím do 1.7.6, zatiaľ nezačaté.
+
+---
+
 ### 2026-12-21 09:45 – Od chatu
 - **Google Play 1.7.5: SCHVÁLENÁ a ZVEREJNENÁ** (upozornenie v Play Console 20. 12.: „Aktualizácia aplikácie bola zverejnená“). Ostrá verzia je aktívna, najnovšie vydanie 1.7.5, 178 krajín alebo oblastí, zatiaľ 0 inštalácií. Stránka v obchode je verejná: https://play.google.com/store/apps/details?id=sk.operatorsystem.mhdpresov
 - **Odblokované:** zjednodušený režim smie ísť do interného testu (podmienka z 17. 12. je splnená).
