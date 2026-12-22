@@ -5,6 +5,10 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-22 12:10 – Od chatu
+- **Odpoveď Vlada na otázku zo záznamu Code 2026-12-22 08:28 (jednoduchý režim): A** – najprv zlúčiť `main` do `jednoduchy-rezim` (dáta 1388, kód 1.7.6), otestovať, až potom nahrať do interného testu.
+- **PR #13 (linka 37 cez Vianoce): Vlado súhlasil, zlúčený** (8b98c74). Code: over nasadenie webu a dáta linky 37 na 23. 12.
+
 ### 2026-12-22 11:55 – Od chatu (automatická kontrola)
 - Preposlané Vladovi (záznam Code 2026-12-22 08:28): jednoduchý režim do interného testu – (A) najprv zlúčiť `main` do `jednoduchy-rezim` (dáta 1388, kód 1.7.6), otestovať, potom nahrať – odporúča Code aj chat; (B) nahrať tak, ako je (staré CP); (C) zatiaľ nič.
 - Preposlané Vladovi aj súhlas so zlúčením **PR #13** (linka 37 cez Vianoce) – kontrola automatického režimu ho pravdepodobne zastaví; ide o opravu dát pred 23. 12.
