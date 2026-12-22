@@ -20,6 +20,10 @@
 //    prázdnin (Prešovský kraj) → PR, soboty → SO, nedele a dni pracovného pokoja → NE
 //    (data/dpmp-lcp/2026-12-13/holidays.json; rozhodnutie Vlada 7. 12. 2026: kým DPMP nezverejní iné CP,
 //    platí bežný CP). Overí sa, že feed do 31. 3. 2027 dáva dňom tie isté typy.
+// 3) Linka 37 popoludní 23. – 31. 12. 2026 nepremáva (DPMP, „Premávka MHD vo vianočnom období od 23. decembra
+//    2026 do 8. januára 2027“, data/dpmp-lcp/current/news-subory/oznamvianoce2026.pdf). Feed 1388 má popoludňajší
+//    spoj linky 37 (14:40 Hinrichs → Železničná stanica) v prázdninovom CP (PR), ktorý platí aj 23., 28., 29.
+//    a 30. 12. → spoj sa nahradí kópiou so službou o1388_PR37 = dni PR feedu okrem 23. – 31. 12.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadGtfs, sec, clean, nameEq, csv } from '../cp-2026-12-13/lib.mjs';
@@ -89,6 +93,29 @@ for (let t = Date.UTC(+feedEnd.slice(0, 4), +feedEnd.slice(4, 6) - 1, +feedEnd.s
   report.calendar[k] = (report.calendar[k] || 0) + 1;
 }
 
+// ── 3) linka 37 popoludní 23. – 31. 12. ──────────────────────────────
+const removeTrips = [], addTrips = [];
+{
+  const XMAS = ['20261223', '20261231'];
+  const pm37 = all.filter((t) => line(t) === '37' && sec(t.st[0][2]) >= 12 * 3600);
+  for (const t of pm37) {
+    const dates = G.calDates.filter((c) => c.service_id === t.service_id && c.exception_type === '1').map((c) => c.date);
+    const hit = dates.filter((d) => d >= XMAS[0] && d <= XMAS[1]);
+    if (!hit.length) continue;
+    must(t.service_id === `${FEED}_PR`, `linka 37 ${hhmm(sec(t.st[0][2]))} (${t.service_id}) 23.–31. 12.: len prázdninový CP`);
+    removeTrips.push(t.trip_id);
+    const svc = `o${FEED}_PR37`;
+    addTrips.push({ route_id: t.route_id, service_id: svc, trip_id: `o_${t.trip_id}`, trip_headsign: t.trip_headsign || '',
+      direction_id: t.direction_id ?? '', shape_id: t.shape_id || '', stop_times: t.st });
+    add[svc] = dates.filter((d) => !(d >= XMAS[0] && d <= XMAS[1]));
+    report.checks.push(`linka 37 ${hhmm(sec(t.st[0][2]))} ${stopName(t.st[0][0])} → ${stopName(t.st.at(-1)[0])}: nepremáva ${hit.join(', ')} (oznam DPMP Vianoce 2026)`);
+  }
+  must(removeTrips.length === 1, 'linka 37: práve jeden popoludňajší spoj v 23.–31. 12. (14:40 Hinrichs)');
+}
+const removed = new Set(removeTrips);
+for (let k = all.length - 1; k >= 0; k--) if (removed.has(all[k].trip_id)) all.splice(k, 1);
+for (const t of addTrips) all.push({ ...t, st: t.stop_times });
+
 // ── 1) väzby „zostaň sedieť“ ─────────────────────────────────────────
 const COLS = { school: [`${FEED}_PD`], holiday: [`${FEED}_PR`], weekend: [`${FEED}_SO`, `${FEED}_NE`] };
 const routeIds = (L) => {
@@ -138,21 +165,23 @@ report.links = links.length;
 const patch = {
   id: `dpmp-${FEED}`,
   baseFeedVersion: FEED,
-  title: `Feed DPMP ${FEED}: „zostaň sedieť“, bežný CP do 30. 6. 2027`,
+  title: `Feed DPMP ${FEED}: „zostaň sedieť“, Vianoce (linka 37), bežný CP do 30. 6. 2027`,
   validFrom: G.feed.feed_start_date,
   validTo: HOL.validTo,
   sources: [
     `GTFS DPMP ${FEED} (data/gtfs-presov/, ${G.feed.feed_start_date} – ${feedEnd})`,
     'LCP DPMP platný od 19. 12. 2026 — vysvetlivky „ďalej ako linka“ (data/dpmp-lcp/current/LCP 2026-12-19.pdf, data/dpmp-lcp/2026-12-13/lcp-2026-12-19.json)',
     'kalendár 2027: data/dpmp-lcp/2026-12-13/holidays.json (zákon 241/1993 Z. z., školské prázdniny MŠ SR, Prešovský kraj)',
+    'DPMP oznam „Premávka MHD vo vianočnom období od 23. decembra 2026 do 8. januára 2027“ (data/dpmp-lcp/current/news-subory/oznamvianoce2026.pdf)',
   ],
   notes: [
     `Spoje a kalendár do ${feedEnd} podľa feedu ${FEED} (most pápeža Františka, vianočné dni, prázdniny a sviatky už vo feede).`,
     `Po ${feedEnd} bežný CP z feedu ${FEED} (PD/PR/SO/NE) podľa kalendára, kým DPMP nezverejní iný.`,
+    'Linka 37 popoludní 23. – 31. 12. 2026 nepremáva (oznam DPMP) – spoj 14:40 z prázdninového CP v tieto dni vynechaný.',
   ],
   calendar: { addDates: add },
-  removeTrips: [],
-  addTrips: [],
+  removeTrips,
+  addTrips,
   links,
 };
 writeFileSync(OUT, JSON.stringify(patch, null, 1) + '\n');

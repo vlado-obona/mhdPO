@@ -1,17 +1,19 @@
 {
  "id": "dpmp-1388",
  "baseFeedVersion": "1388",
- "title": "Feed DPMP 1388: „zostaň sedieť“, bežný CP do 30. 6. 2027",
+ "title": "Feed DPMP 1388: „zostaň sedieť“, Vianoce (linka 37), bežný CP do 30. 6. 2027",
  "validFrom": "20261219",
  "validTo": "20270630",
  "sources": [
   "GTFS DPMP 1388 (data/gtfs-presov/, 20261219 – 20270331)",
   "LCP DPMP platný od 19. 12. 2026 — vysvetlivky „ďalej ako linka“ (data/dpmp-lcp/current/LCP 2026-12-19.pdf, data/dpmp-lcp/2026-12-13/lcp-2026-12-19.json)",
-  "kalendár 2027: data/dpmp-lcp/2026-12-13/holidays.json (zákon 241/1993 Z. z., školské prázdniny MŠ SR, Prešovský kraj)"
+  "kalendár 2027: data/dpmp-lcp/2026-12-13/holidays.json (zákon 241/1993 Z. z., školské prázdniny MŠ SR, Prešovský kraj)",
+  "DPMP oznam „Premávka MHD vo vianočnom období od 23. decembra 2026 do 8. januára 2027“ (data/dpmp-lcp/current/news-subory/oznamvianoce2026.pdf)"
  ],
  "notes": [
   "Spoje a kalendár do 20270331 podľa feedu 1388 (most pápeža Františka, vianočné dni, prázdniny a sviatky už vo feede).",
-  "Po 20270331 bežný CP z feedu 1388 (PD/PR/SO/NE) podľa kalendára, kým DPMP nezverejní iný."
+  "Po 20270331 bežný CP z feedu 1388 (PD/PR/SO/NE) podľa kalendára, kým DPMP nezverejní iný.",
+  "Linka 37 popoludní 23. – 31. 12. 2026 nepremáva (oznam DPMP) – spoj 14:40 z prázdninového CP v tieto dni vynechaný."
  ],
  "calendar": {
   "addDates": {
@@ -111,11 +113,78 @@
     "20270613",
     "20270620",
     "20270627"
+   ],
+   "o1388_PR37": [
+    "20270104",
+    "20270105",
+    "20270107",
+    "20270108",
+    "20270201",
+    "20270222",
+    "20270223",
+    "20270224",
+    "20270225",
+    "20270226",
+    "20270325",
+    "20270330"
    ]
   }
  },
- "removeTrips": [],
- "addTrips": [],
+ "removeTrips": [
+  "1388_10193"
+ ],
+ "addTrips": [
+  {
+   "route_id": "1388_37",
+   "service_id": "o1388_PR37",
+   "trip_id": "o_1388_10193",
+   "trip_headsign": "Železničná stanica",
+   "direction_id": "0",
+   "shape_id": "264847",
+   "stop_times": [
+    [
+     "410",
+     "14:40:00",
+     "14:40:00"
+    ],
+    [
+     "41",
+     "14:44:00",
+     "14:44:00"
+    ],
+    [
+     "40",
+     "14:45:00",
+     "14:45:00"
+    ],
+    [
+     "39",
+     "14:47:00",
+     "14:47:00"
+    ],
+    [
+     "38",
+     "14:48:00",
+     "14:48:00"
+    ],
+    [
+     "37",
+     "14:49:00",
+     "14:49:00"
+    ],
+    [
+     "535",
+     "14:51:00",
+     "14:51:00"
+    ],
+    [
+     "467",
+     "14:53:00",
+     "14:53:00"
+    ]
+   ]
+  }
+ ],
  "links": [
   {
    "from": "1388_5492",

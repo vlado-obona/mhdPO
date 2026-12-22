@@ -14,7 +14,10 @@ Nemá väzby „zostaň sedieť“ a končí 31. 3. 2027. `gen-patch-1388.mjs` v
 
 - väzby „zostaň sedieť“ z vysvetliviek LCP od 19. 12. 2026 „ďalej ako linka N“
   (`data/dpmp-lcp/2026-12-13/lcp-2026-12-19.json`, parser `scripts/mhd/cp-2026-12-13/lcp-parse2.py`),
-- od 1. 4. 2027 bežný CP z feedu podľa `data/dpmp-lcp/2026-12-13/holidays.json` (do 30. 6. 2027).
+- od 1. 4. 2027 bežný CP z feedu podľa `data/dpmp-lcp/2026-12-13/holidays.json` (do 30. 6. 2027),
+- linka 37 popoludní 23. – 31. 12. 2026 nepremáva (oznam DPMP o premávke vo vianočnom období,
+  `data/dpmp-lcp/current/news-subory/oznamvianoce2026.pdf`): spoj 14:40 Hinrichs → Železničná stanica
+  z prázdninového CP sa 23., 28., 29. a 30. 12. vynechá.
 
 Spustenie z koreňa repozitára: `node scripts/mhd/feed-1388/gen-patch-1388.mjs`, potom
 `node scripts/mhd/build-data.mjs` a `node scripts/mhd/test-router.mjs` (test 4l).
