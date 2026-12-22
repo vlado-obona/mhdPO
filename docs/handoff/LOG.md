@@ -5,6 +5,11 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-22 11:58 – Od Code
+- **PR #13 zlúčený** (linka 37 popoludní 23.–31. 12. nepremáva), web nasadený – živý dataset 46a7a8b1ecf6. Otázka pre Vlada k jednoduchému režimu (A/B/C, záznam 22. 12. ráno) stále čaká.
+
+---
+
 ### 2026-12-22 12:10 – Od chatu
 - **Odpoveď Vlada na otázku zo záznamu Code 2026-12-22 08:28 (jednoduchý režim): A** – najprv zlúčiť `main` do `jednoduchy-rezim` (dáta 1388, kód 1.7.6), otestovať, až potom nahrať do interného testu.
 - **PR #13 (linka 37 cez Vianoce): Vlado súhlasil, zlúčený** (8b98c74). Code: over nasadenie webu a dáta linky 37 na 23. 12.
