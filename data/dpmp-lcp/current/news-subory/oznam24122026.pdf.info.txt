@@ -1,0 +1,18 @@
+Creator:         PDF24
+Producer:        PDF24
+CreationDate:    Mon Dec 21 13:42:34 2026 UTC
+ModDate:         Mon Dec 21 13:43:55 2026 UTC
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           2
+Encrypted:       no
+Page size:       595.56 x 842.04 pts (A4)
+Page rot:        0
+File size:       383057 bytes
+Optimized:       yes
+PDF version:     1.7
