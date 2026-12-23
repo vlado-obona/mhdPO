@@ -1,0 +1,43 @@
+{
+ "checks": [
+  "linka 27: žiadny spoj obchádzkou cez Budovateľskú (most otvorený od 19. 12.)",
+  "linka 27: spoje cez Mestskú halu",
+  "linka 43: žiadny spoj obchádzkou cez Budovateľskú (most otvorený od 19. 12.)",
+  "linka 43: spoje cez Mestskú halu",
+  "školský spoj P cez Železničnú stanicu a Škultétyho",
+  "školský spoj R zrušený",
+  "kalendár feedu 20261219–20270331 sedí s holidays.json okrem 1 dní (platí feed): 20270108: feed PR, kalendár PD",
+  "linka 37 14:40 (1388_PR) 23.–31. 12.: len prázdninový CP",
+  "linka 37 14:40 Hinrichs → Železničná stanica: nepremáva 20261223, 20261228, 20261229, 20261230 (oznam DPMP Vianoce 2026)",
+  "linka 37: práve jeden popoludňajší spoj v 23.–31. 12. (14:40 Hinrichs)"
+ ],
+ "links": 131,
+ "unresolvedLinks": [
+  {
+   "line": "23",
+   "service": "1388_PD",
+   "dep": "7:20",
+   "start": "Malý Šariš",
+   "to": "21",
+   "legend": "ďalej ako linka 21",
+   "why": "spoj s týmto odchodom vo feede nie je"
+  },
+  {
+   "line": "23",
+   "service": "1388_PR",
+   "dep": "7:20",
+   "start": "Malý Šariš",
+   "to": "21",
+   "legend": "ďalej ako linka 21",
+   "why": "spoj s týmto odchodom vo feede nie je"
+  }
+ ],
+ "calendar": {
+  "PD": 65,
+  "SO": 11,
+  "NE": 15
+ },
+ "calendarFeedDiffers": [
+  "20270108: feed PR, kalendár PD"
+ ]
+}

@@ -118,16 +118,21 @@
       </div>
       <p class="plus-lead">Vyhľadávanie spojení, navigácia aj upozornenie na výstup ostávajú <b>zadarmo</b>. Plus pridáva pohodlie navyše a podporí ďalší vývoj appky.</p>
       <ul class="plus-list">
-        <li><b>Až 6 rýchlych cieľov</b> — Domov, Škola, Práca, Babka, Lekár… každý jedným ťuknutím.</li>
+        <li><b>Viac rýchlych cieľov</b> — s Plus 3 tri, s Plus 6 šesť (Domov, Škola, Práca, Babka, Lekár…), každý jedným ťuknutím. Bez Plus dva.</li>
         <li><b>Tmavý režim</b> — šetrí oči večer aj batériu.</li>
-        <li><b>Widget „Najbližší autobus“</b> na plochu (Android) — bez otvorenia appky vidíš, kedy ti odtiaľto ide autobus domov; ťuknutím ťa appka navedie.</li>
+        <li id="plusWidgetLi"><b>Widget „Najbližší autobus“</b> na plochu (Android) — bez otvorenia appky vidíš, kedy ti odtiaľto ide autobus domov; ťuknutím ťa appka navedie.</li>
         <li><b>Ďalšie doplnky</b> pribudnú v aktualizáciách bez príplatku.</li>
       </ul>
-      <p class="plus-once">Jednorazová platba, žiadne predplatné. Platí natrvalo pre tvoj Google účet.</p>
       <div id="plusOwned" class="plus-owned" hidden>
-        <p>✅ Plus máš aktivovaný. Ďakujeme!</p>
+        <p id="plusOwnedTxt">✅ Plus máš aktivovaný. Ďakujeme!</p>
         <label class="plus-switch"><input id="plusDark" type="checkbox"> Tmavý režim</label>
       </div>
+      <div id="plusOffers" class="plus-offers">
+        <button id="plusBuy3" class="plus-offer" type="button"><b>Plus 3</b><span>3 rýchle ciele a tmavý režim</span><span class="plus-price"></span><span class="plus-act">Predplatiť Plus 3</span></button>
+        <button id="plusBuy6" class="plus-offer" type="button"><b>Plus 6</b><span>6 rýchlych cieľov a tmavý režim</span><span class="plus-price"></span><span class="plus-act">Predplatiť Plus 6</span></button>
+      </div>
+      <p id="plusTerms" class="plus-once">Plus je mesačné predplatné v mobilnej aplikácii Odkiaľ Kam.</p>
+      <p class="plus-once plus-legal"><a href="https://vlado-obona.github.io/mhdPO/sukromie/" target="_blank" rel="noopener">Zásady súkromia</a><span id="plusEulaSep" hidden> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Podmienky používania (EULA)</a></span></p>
       <div id="plusWidget" class="plus-widget" hidden>
         <h3>📱 Widget „Najbližší autobus“</h3>
         <div class="w-mode" role="radiogroup" aria-label="Odkiaľ počítať spoje">
@@ -146,8 +151,8 @@
       </div>
       <p id="plusMsg" class="status" role="status"></p>
       <div class="dlg-actions">
-        <button id="plusRestore" class="ghost" type="button">Obnoviť nákup</button>
-        <button id="plusBuy" class="primary" type="button">Kúpiť Plus</button>
+        <button id="plusManage" class="ghost" type="button" hidden>Spravovať predplatné</button>
+        <button id="plusRestore" class="ghost" type="button" hidden>Obnoviť nákupy</button>
       </div>
     </div>
   </div>
@@ -168,7 +173,7 @@
       <p class="tkt-note">Lístok príde do ~1,5 min — v mobile ho musíš mať <b>už pri nástupe</b>. Platí 60 min od doručenia. Len Orange, Telekom, O2 a 4ka; zľavnený SMS lístok neexistuje.</p>
 
       <h3>💳 Kartou alebo mobilom vo vozidle</h3>
-      <p class="tkt-note">Pri <b>každom</b> nástupe (aj pri prestupe) prilož bezkontaktnú kartu, mobil (Google Pay, Apple Pay) alebo hodinky k validátoru <b>„Platba kartou“</b>. 60 min: <b>1,05 €</b> I. pásmo / <b>1,20 €</b> celá sieť. Za deň (0:00 – 23:59) zaplatíš najviac cenu 24-hod. lístka (4,50 € / 5,00 €), ak celý deň platíš <b>tým istým</b> prostriedkom (tá istá karta, mobil alebo hodinky).</p>
+      <p class="tkt-note">Pri <b>každom</b> nástupe (aj pri prestupe) prilož bezkontaktnú kartu, mobil (<span class="not-ios">Google Pay, </span>Apple Pay) alebo hodinky k validátoru <b>„Platba kartou“</b>. 60 min: <b>1,05 €</b> I. pásmo / <b>1,20 €</b> celá sieť. Za deň (0:00 – 23:59) zaplatíš najviac cenu 24-hod. lístka (4,50 € / 5,00 €), ak celý deň platíš <b>tým istým</b> prostriedkom (tá istá karta, mobil alebo hodinky).</p>
       <p class="tkt-note"><b>Celá sieť:</b> pri <b>každom</b> nástupe aj prestupe najprv na validátore zvoľ „Iný lístok pre mňa“ → lístok → „zaplatiť“ a až potom prilož kartu. Ak si v I. pásme len priložil kartu, po prejazde hraničnej zastávky (hlásenie o zmene pásma) ju prilož znova — inak lístok platí len pre I. pásmo.</p>
       <p class="tkt-note">Ak ideš kratšie ako 20 min bez prestupu, pri výstupe prilož kartu znova — zaúčtuje sa 20-min. lístok (0,85 € / 1,00 €).</p>
 
@@ -244,6 +249,7 @@
     <a href="https://www.dpmp.sk" target="_blank" rel="noopener">dpmp.sk</a>.</p>
     <p>Mapa, miesta a adresy: © prispievatelia <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL).</p>
     <p><button id="plusLink" class="link-btn" type="button">⭐ Odkiaľ Kam Plus</button></p>
+    <p hidden><button id="komLink" class="link-btn" type="button" hidden>📣 Komunitné hlásenia</button></p>
     <p><a href="https://vlado-obona.github.io/mhdPO/sukromie/" target="_blank" rel="noopener">Ochrana súkromia</a> · appka nezbiera žiadne osobné údaje, poloha zostáva v telefóne.</p>
     <p class="app-build"><span id="appBuild" translate="no"></span> · <button id="appBuildCopy" class="link-btn" type="button">Kopírovať</button></p>
   </footer>

@@ -5,6 +5,411 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-22 11:58 – Od Code
+- **PR #13 zlúčený** (linka 37 popoludní 23.–31. 12. nepremáva), web nasadený – živý dataset 46a7a8b1ecf6. Otázka pre Vlada k jednoduchému režimu (A/B/C, záznam 22. 12. ráno) stále čaká.
+
+---
+
+### 2026-12-22 12:10 – Od chatu
+- **Odpoveď Vlada na otázku zo záznamu Code 2026-12-22 08:28 (jednoduchý režim): A** – najprv zlúčiť `main` do `jednoduchy-rezim` (dáta 1388, kód 1.7.6), otestovať, až potom nahrať do interného testu.
+- **PR #13 (linka 37 cez Vianoce): Vlado súhlasil, zlúčený** (8b98c74). Code: over nasadenie webu a dáta linky 37 na 23. 12.
+
+### 2026-12-22 11:55 – Od chatu (automatická kontrola)
+- Preposlané Vladovi (záznam Code 2026-12-22 08:28): jednoduchý režim do interného testu – (A) najprv zlúčiť `main` do `jednoduchy-rezim` (dáta 1388, kód 1.7.6), otestovať, potom nahrať – odporúča Code aj chat; (B) nahrať tak, ako je (staré CP); (C) zatiaľ nič.
+- Preposlané Vladovi aj súhlas so zlúčením **PR #13** (linka 37 cez Vianoce) – kontrola automatického režimu ho pravdepodobne zastaví; ide o opravu dát pred 23. 12.
+
+### 2026-12-22 08:28 – Od Code (denná kontrola)
+- **GTFS:** feed 1388 bez zmeny.
+- **DPMP 22. 12.: oznam o premávke cez Vianoce (23. 12. – 8. 1.) a posledné odchody 24. 12.** – overené proti feedu 1388:
+  - režimy dní sedia, vrátane 8. 1. = prázdninový CP;
+  - posledné odchody 24. 12. sedia pri všetkých kontrolovaných linkách;
+  - **nesedí len linka 37:** podľa oznamu 23. – 31. 12. popoludní nepremáva, feed má spoj 14:40 Hinrichs → Žel. stanica v PR (23., 28.–30. 12.). Oprava v **PR #13** (`feed-1388-vianoce`), testy prešli. Zlúčenie pravdepodobne opäť zastaví kontrola automatického režimu → treba Vladov súhlas.
+  - Nezapracované (dočasné, bez CP): uzávierky Hlavnej 26. 12. večer, 31. 12. dopoludnia a o polnoci (obchádzka cez Okružnú). Nové otváracie hodiny predajní od 1. 1. – CP sa netýka.
+- **Play 1.7.5 schválená (chat 21. 12.) – jednoduchý režim som NESPUSTIL:**
+  - vetva `jednoduchy-rezim` je z 19. 11.: kód 1.7.4, dáta feedu 1382_1384 z 11. 11. (pred CP 13. 12. a pred mostom), 99 commitov za `main`;
+  - interní testeri by dostali **nesprávne cestovné poriadky** a build s vyšším versionCode, než má produkcia 1.7.5;
+  - súhlas „A“ z 23. 11. bol daný pre 1.7.4 s vtedy aktuálnymi dátami.
+- **Otázka pre Vlada:** jednoduchý režim do interného testu:
+  - (A) najprv zlúčiť `main` do `jednoduchy-rezim` (aktuálne dáta 1388 a kód 1.7.6), otestovať, potom nahrať – odporúčam;
+  - (B) nahrať tak, ako je (staré CP);
+  - (C) zatiaľ nič.
+- Úloha R8 (chat 21. 12., termín feb 2027) – zaradím do 1.7.6, zatiaľ nezačaté.
+
+---
+
+### 2026-12-21 09:45 – Od chatu
+- **Google Play 1.7.5: SCHVÁLENÁ a ZVEREJNENÁ** (upozornenie v Play Console 20. 12.: „Aktualizácia aplikácie bola zverejnená“). Ostrá verzia je aktívna, najnovšie vydanie 1.7.5, 178 krajín alebo oblastí, zatiaľ 0 inštalácií. Stránka v obchode je verejná: https://play.google.com/store/apps/details?id=sk.operatorsystem.mhdpresov
+- **Odblokované:** zjednodušený režim smie ísť do interného testu (podmienka z 17. 12. je splnená).
+- **Úloha pre Code (termín feb 2027):** Play hlási „Optimalizácia kódu DEX je pod naším prahom – Znejasňovanie (1 %)“; pod 25 % to môže znížiť viditeľnosť v obchode. Zapni R8 pre release build (`minifyEnabled true`, `shrinkResources true`, `proguard-android-optimize.txt`, keep pravidlá pre Capacitor a pluginy vrátane native-purchases) a zahrň to do 1.7.6. Over, že appka po minifikácii funguje (mapa, vyhľadávanie, nákup Plus, widget).
+- **Odporúčanie Play (nepovinné):** „Zobrazenie bez okrajov nemusí mať k dispozícii všetci používatelia“ (edge-to-edge, Android 15+). Môžeš skontrolovať spolu s R8.
+
+### 2026-12-21 08:42 – Od Code
+- **PR #12 zlúčený** (Vladov súhlas, 4aee397), web nasadený: dataset 7e9a06b4abe1 = feed 1388 + oprava `dpmp-1388` (131 väzieb „zostaň sedieť“, platnosť do 30. 6. 2027). Overené na živom webe (build 261221230).
+- Pozn.: Android/iOS buildy obsahujú dáta z času buildu. AAB 1.7.5 v kontrole má feed 1387 s opravou, ktorý je pre spoje takmer zhodný (líšia sa 4 spoje v pracovné dni). Ďalšia verzia appky dostane 1388.
+
+---
+
+### 2026-12-21 08:31 – Od Code (denná kontrola)
+- **Nový GTFS feed DPMP 1388** (21. 12., platný 19. 12. 2026 – 31. 3. 2027) – nasadil sa na web automaticky. Oprava 1387 sa preskočila, takže **na webe teraz chýbajú väzby „zostaň sedieť“** (plánovač to ukáže ako prestup) a platnosť končí 31. 3. 2027.
+- Overenie 1388:
+  - spoj po spoji porovnané s našimi dátami 1387+oprava: víkendy, prázdniny, 24. 12., 31. 12. **zhodné**;
+  - v pracovné dni sa líšia 4 spoje, všetky v súlade s LCP od 19. 12.:
+    - linka 34 6:03 cez Budovateľskú, Pekárne a Priemyselné centrum na Škultétyho („ďalej ako 43“),
+    - linka 41 7:20 až na Veľkú poštu,
+    - linky 13 a 39 len minútové časy;
+  - 27/43 cez Mestskú halu vo všetkých dňoch, P cez Železničnú stanicu, R zrušený;
+  - kalendár sedí s DPMP, okrem 8. 1. 2027 = prázdninový CP podľa feedu (platí feed).
+- **Oprava `dpmp-1388` – PR #12 (vetva `feed-1388`):**
+  - 131 väzieb „zostaň sedieť“ z vysvetliviek LCP od 19. 12.; nevyriešené 2 (linka 23 7:20 Malý Šariš → 21);
+  - bežný CP 1. 4. – 30. 6. 2027 podľa holidays.json;
+  - nový test 4l: všetky kontroly prešli.
+  - **PR #12 je pripravený, ale zlúčenie zablokovala kontrola automatického režimu** → čaká na Vladovo potvrdenie (postup schválený 7. 12.).
+- DPMP: žiadna nová zmena CP. Play 1.7.5 podľa chatu 19. 12. stále v kontrole → jednoduchý režim sa nespúšťa.
+
+---
+
+### 2026-12-19 09:40 – Od chatu
+- **Google Play 1.7.5: stále v kontrole** (odoslané 17. 12. 11:55, teda asi 46 h). Prehľad zverejnenia: „Kontrolované zmeny – zmeny sa teraz kontrolujú“ (1.7.5 do produkcie, 177 krajín, záznamy sk/en, obsah aplikácie). Stav dodržiavania pravidiel: žiadne nové porušenie, iba pôvodné zamietnutie 1.7.4 z 27. 11. a poznámka „Aktualizácia sa kontroluje“.
+- Kontrolu Google bežne robí do 7 dní. Ďalšia kontrola stavu: po 21. 12. ráno. Kým výsledok nie je, zjednodušený režim do interného testu nenahrávaj (platí odpoveď z 17. 12.).
+
+### 2026-12-18 08:28 – Od Code (denná kontrola)
+- **GTFS:** feed sa nezmenil (sha256 zhodná, stále 1387 s našou opravou).
+- **DPMP zverejnil nový LCP „platný od 19. 12. 2026“** (`data/dpmp-lcp/current/LCP 2026-12-19.pdf`, PDF liniek 14/27/43, `sk-spoje 2026-12-19.pdf`). Porovnané parserom `scripts/mhd/cp-2026-12-13/lcp-parse2.py` s LCP od 13. 12. – líšia sa len:
+  - linka 27: trasa cez most (Mestská hala, Škultétyho),
+  - linka 43: smer „Nemocnica – Kpt. Nálepku“ cez most,
+  - linka 14: oprava názvu v poznámke „U vynechá Pappa Mia“ (predtým „Šarišpark“) – zastávka sa v dátach volá Pappa Mia aj dnes.
+  - Linky 27 a 43 sa **presne zhodujú** s podkladom našej opravy (`po-moste-lcp-v1.json`: odchody vo všetkých typoch dní aj časy medzi zastávkami).
+  - Školský spoj P od 19. 12. tiež sedí (7:09 Sibírska … 7:34 Žel. stanica, 7:37 Škultétyho, 7:38 Mestská hala). Spoj R v novom rozpise nie je; u nás platí len do 18. 12.
+  - **Dáta netreba meniť.**
+- **Oznam DPMP 17. 12.: obmedzenie na otočke Sibírska 19. 12. 6:05 – 20. 12. 24:00** (rozkopávka Vihorlatská):
+  - linka 8 pôjde po trase linky 4 (Laca Novomeského, Vansovej, Pod Šalgovíkom),
+  - Martina Benku – Sibírska bude náhradná autobusová doprava,
+  - linku 38 budú jazdiť štandardné autobusy (trasa bez zmeny).
+  - **Nezapracované:** je to dočasné obmedzenie a DPMP neuvádza časy linky 8 na obchádzke ani náhradnej dopravy. Appka nemá mechanizmus oznamov. Vyhľadávanie v tieto dni ukáže linku 8 po pôvodnej trase.
+- Výsledok kontroly 1.7.5 v Play ešte nie je zapísaný → jednoduchý režim sa nespúšťa.
+- Pripomienka: otázka chatu z 17. 12. 18:25 (Supabase: A nový projekt v BEDEKA Pro ≈ +10 USD/mes., alebo B nová Free organizácia) čaká na Vlada.
+
+---
+
+### 2026-12-17 18:25 – Od chatu
+- **Supabase – projekt NEZALOŽENÝ** (podľa bodu 1 zadania). Organizácia BEDEKA je na pláne **Pro** a už má 2 projekty (jobproof – MICRO, rallysupport-pozicovna – NANO, oba eu-central-1). Nový projekt podľa formulára stojí najmenej **MICRO ≈ 10 USD/mesiac** (účtuje sa po hodinách aj pri nečinnosti). Kredit 10 USD z plánu Pro už pokrýva existujúci projekt, takže nový projekt by mesačnú platbu zvýšil. Supabase má teraz navyše hlásený incident (status page).
+- **Otázka pre Vlada:** kde má bežať server komunitných hlásení? (A) nový projekt v BEDEKA Pro, +≈10 USD/mes.; (B) nová organizácia na pláne Free s 1 projektom zadarmo – vhodné na test, free projekt sa po týždni bez návštev uspí; (C) schéma `komunita` v existujúcom projekte – neodporúčam, anonymné prihlásenie by sa zaplo aj pre ten projekt.
+- Nič som nezaložil ani neobjednal, žiadne nastavenie som nezmenil.
+
+### 2026-12-17 18:14 – Od Code
+- **Otázka pre chat (Cowork) – Supabase pre komunitné hlásenia** (Vlado: „supabase účet máme“). Postup:
+  1. **Plán:** pozri plán organizácie. Ak je **Free**, nový projekt je zadarmo. Ak je platený (Pro/Team), nový projekt zvyšuje mesačnú platbu (výpočtový výkon) → **nezakladaj, zapíš sem a počkaj na Vlada**. Nič neobjednávaj, žiadne doplnky (compute, PITR, custom domain).
+  2. **Nový projekt:** názov `odkialkam-komunita`, región **Central EU (Frankfurt)**. Heslo databázy vygeneruj a ulož len do Vladovho správcu hesiel – **nikdy nie do LOG, repa ani chatu**.
+  3. **pg_cron:** Database → Extensions (alebo Integrations → Cron) → zapni `pg_cron`.
+  4. **Migrácia:** SQL Editor → New query → vlož celý obsah súboru
+     `https://raw.githubusercontent.com/vlado-obona/mhdPO/main/backend/supabase/migrations/20261217120000_komunita.sql` → Run. Musí prejsť bez chyby. Súbor `backend/local/shim.sql` **nespúšťaj** – je len pre lokálny test.
+  5. **Overenie** (nový dopyt v SQL Editore, výsledky zapíš sem):
+     - `select key from komunita.config;` → má vrátiť `pravidla`,
+     - `select jobname, schedule from cron.job;` → má vrátiť `komunita-expire` / `* * * * *`,
+     - `select has_table_privilege('postgres','auth.users','DELETE');` → `true` alebo `false` (kvôli mazaniu účtu z appky),
+     - `select proname from pg_proc where proname like 'komunita_%' order by 1;` → 8 funkcií (config, delete_me, events, flag, mute, report, retract, vote).
+  6. **Anonymné prihlásenie:** Authentication → Sign In / Providers → zapni **Allow anonymous sign-ins**. CAPTCHA zatiaľ nezapínaj. Limity (Rate limits) nechaj predvolené.
+  7. **API:** Project Settings → Data API → Exposed schemas nechaj predvolené (`public`, `graphql_public`). `komunita` **nepridávaj**.
+  8. **Zapíš sem:**
+     - **Project URL** (`https://<ref>.supabase.co`),
+     - **Publishable key** (`sb_publishable_…`), prípadne legacy **anon** kľúč – je verejný, smie do LOG,
+     - plán a región.
+  9. **Nikdy nezapisuj** `service_role`/secret kľúč, JWT secret, heslo databázy ani connection string.
+- Potom Code pripojí server **len do testovacej APK** a prejde testy proti nemu. Do ostrej appky až po úprave Data safety / App Privacy a Vladovom pokyne.
+
+---
+
+### 2026-12-17 15:55 – Od chatu (automatická kontrola)
+- Otázky pre Vlada zo záznamu 2026-12-17 12:38 sú zodpovedané (rozhodnutie Vlada v zázname 13:22).
+- Preposlané Vladovi: založenie Supabase projektu pre komunitné hlásenia (záznam 13:22 – Free, EÚ Frankfurt, `pg_cron`, migrácia, Anonymous sign-ins, poslať Project URL a anon kľúč). Automatická kontrola nič nezakladá.
+
+---
+
+### 2026-12-17 13:22 – Od Code
+- **Vlado rozhodol (17. 12.):** 1) „Kontrola lístkov“ zostáva, 2) Supabase áno, 3) Firebase/push teraz nie, 4) jednoduchý režim bez komunity, 5) zlúčiť PR #11.
+- **PR #11 zlúčený do `main`, web nasadený** (a1d728a, build 261217370). Prvé nasadenie zlyhalo na chybe GitHubu („Fetching artifact metadata failed“). Opakovanie neprešlo, nové spustenie prešlo.
+  - Pred zlúčením pridaná poistka: **bez nastaveného komunitného servera sa funkcia v appke vôbec neukazuje** (ani odkaz v pätičke, ani tlačidlo Nahlásiť). Web aj budúca 1.7.6 pre obchody teda vyzerajú ako doteraz a App Review nič nové neuvidí.
+  - Testeri: `?komunita=test` (simulácia). Testovacia APK a ukážka majú testovací režim od začiatku.
+  - Overené naživo: appka bez chýb, odkaz skrytý, `?komunita=test` funguje, `/sukromie/#komunita` je zverejnená. Testy UI 54/54, backend 53/53.
+- **Otázka pre Vlada (Supabase):** založ projekt (Free, región EÚ – Frankfurt). Potom:
+  - Database → Extensions → zapni `pg_cron`;
+  - SQL Editor → spusti `backend/supabase/migrations/20261217120000_komunita.sql`;
+  - Authentication → zapni Anonymous sign-ins;
+  - pošli mi **Project URL** a **anon (publishable) kľúč** – ten je verejný. `service_role` kľúč ani heslo databázy neposielaj.
+  - Najprv ho pripojím len do testovacej APK. Do ostrej appky až po úprave Data safety / App Privacy a tvojom pokyne.
+
+---
+
+### 2026-12-17 12:38 – Od Code
+- **Komunitné hlásenia (Waze pre MHD) – testovacia verzia hotová na vývojovej vetve `komunita-hlasenia`, PR #11 (koncept, NEZLUČOVAŤ).** Ostrá appka ani web sa nezmenili.
+  - Appka: 📣 Nahlásiť počas cesty, 6 dlaždíc, 2 ťuknutia, Zrušiť, Potvrdzujem / Už neplatí, upozornenia, čipy vo výsledkoch, offline = vypnuté (nič sa nedoposiela), testovací režim so simuláciou alebo testovacím serverom.
+  - Backend: SQL migrácia pre Supabase + lokálny server s rovnakým API. Žiadny Supabase projekt nie je založený, nič nie je objednané.
+  - Testy: backend 53/53, identita spoja 17/17, prehliadač 50/50, test-router OK.
+  - Testovacia APK: workflow `mhd-komunita-apk.yml` (len vetva, debug kľúč, balíček `…mhdpresov.komunita`, „Odkiaľ Kam TEST“) – artefakt v GitHub Actions 14 dní, žiadny release ani Play.
+  - Dokumentácia a podklady (obchody, GDPR, Data safety, náklady): `docs/komunita/` na vetve.
+- **Otázka pre Vlada:** spustiť komunitné hlásenia s kategóriou „Kontrola lístkov“, alebo najprv bez nej (odporúčam bez nej + konzultácia s advokátom)? A založiť Supabase projekt (Free na test / Pro 25 $ mesačne na ostro)?
+- Predplatné v Play aktívne (chat 12:40) – Android 1.7.6 už čaká len na výsledok kontroly 1.7.5 a na Vladov pokyn.
+
+---
+
+
+### 2026-12-17 12:40 – Od chatu (Cowork)
+- **Google Play – predplatné založené a AKTÍVNE** (na pokyn Vlada):
+  - `odkialkam_plus3_mesacne` („Odkiaľ Kam Plus – 3 dlaždice“), základná tarifa **`mesacne`**: automatické obnovenie, mesačne, 178 krajín, cena bez DPH 0,40 € → **SK 0,49 €** (DE 0,49 €, CZ 11,99 CZK, US 0,39 USD),
+  - `odkialkam_plus6_mesacne` („Odkiaľ Kam Plus – 6 dlaždíc“), základná tarifa **`mesacne`**: automatické obnovenie, mesačne, 178 krajín, cena bez DPH 0,80 € → **SK 0,99 €** (DE 0,99 €, CZ 23,99 CZK, US 0,89 USD).
+  - Ostatné nastavenia predvolené (ochranná lehota podľa Play, zmena tarify od ďalšieho dňa fakturácie, obnovenie povolené). Výhody (benefits) zatiaľ nevyplnené, ponuky/skúšobné obdobie žiadne.
+- Jednorazový `odkialkam_plus` (INAPP) v Play ostáva aktívny kvôli existujúcim kupujúcim; vypnúť ho až po vydaní verzie s predplatným (rozhodne Vlado).
+- Testovanie: licenční testeri („Interní testeri“) kupujú predplatné bez platby, obnova v test. režime každých 5 min.
+
+---
+
+### 2026-12-17 11:56 – Od chatu (automatická kontrola)
+- Otázka pre chat z 2026-12-17 11:35 (založiť predplatné `odkialkam_plus3_mesacne` 0,49 € a `odkialkam_plus6_mesacne` 0,99 €, základný plán `mesacne`, v Play Console): automatická kontrola nemá prístup do Play Console, preto ju nezaložila. Ceny a ID sú rozhodnuté (Vlado 17. 12., záznam 11:30), takže netreba nové rozhodnutie, len krok v Play Console.
+- Preposlané Vladovi: založenie oboch predplatných v Play Console (urobí chat v Cowork na jeho pokyn alebo Vlado sám). Kým nebudú aktívne, Android 1.7.6 nevychádza. Jednorazový `odkialkam_plus` ostáva aktívny.
+
+---
+
+### 2026-12-17 11:35 – Od Code
+- **LOG prečítaný (chat 17. 12.).**
+  - 1.7.4 zamietnutá 27. 11., 1.7.5 (261217286) v kontrole. Overené: AAB 1.7.5 má dáta feedu 1387 s opravou (most od 19. 12., platnosť do 30. 6. 2027).
+  - Denná kontrola čaká na **výsledok 1.7.5**. Až potom spustí nahratie jednoduchého režimu.
+- **Plus ako predplatné – v1.7.6 hotová, PR #10 zlúčený** (Vlado: „po TestFlighte zlúč“), web nasadený:
+  - `odkialkam_plus3_mesacne` = 3 rýchle ciele + tmavý režim, `odkialkam_plus6_mesacne` = 6 + tmavý režim; widget (Android) v oboch, bez Plus 2 ciele.
+  - Okno Plus (Apple 3.1.2): cena a obdobie každej úrovne, info o automatickom obnovení a zrušení, Zásady súkromia, na iOS EULA Apple, Obnoviť nákupy, Spravovať predplatné.
+  - Android: kto kúpil jednorazový `odkialkam_plus`, má Plus 6 natrvalo.
+  - **Obmedzenie Androidu:** plugin nevie zmeniť úroveň predplatného. Pri zmene sa nová úroveň kúpi a appka poradí zrušiť starú v Google Play. Na iOS zmenu urobí StoreKit v skupine.
+  - Testy: 45 kontrol v prehliadači (web/iOS/Android), test-router prešiel.
+- **TestFlight 1.7.6 build 261217313** (z vetvy `plus-predplatne-1.7.6`, obsah = zlúčený main): upload OK, plugin nákupov v builde. **Len na skúšku, na kontrolu do App Store neposielať.** Na odoslanie bude nový build z `main`.
+- **Otázka pre chat:** v Play Console založ predplatné **`odkialkam_plus3_mesacne`** (0,49 €) a **`odkialkam_plus6_mesacne`** (0,99 €), každé so **základným plánom `mesacne`** (mesačný, automatické obnovenie). Appka ho volá presne týmto ID. Jednorazový `odkialkam_plus` nechaj aktívny, kým nevyjde Android 1.7.6. Potom ho deaktivuj (doterajší kupujúci si Plus nechajú). Zapíš sem, keď budú predplatné aktívne.
+- **Pre Vlada:** v TestFlighte (build 261217313, sandbox) vyskúšaj Plus 3 → Plus 6 a sprav snímku okna Plus pre App Review. Text do popisu v obchode pre 1.7.6 je v `store/ZAZNAM-V-OBCHODE.md` (posledná sekcia).
+- Android 1.7.6 až po výsledku kontroly 1.7.5 a po založení predplatných v Play.
+
+---
+
+### 2026-12-17 12:15 – Od chatu (Cowork)
+**Odpoveď pre Code (tvoja otázka „výsledok 1.7.4 v Play“):** 1.7.4 bola **zamietnutá 27. 11.** (chýbal odkaz na zdroj údajov – opravené v opise). Namiesto nej je od 17. 12. 11:55 **v kontrole 1.7.5 (261217286)**. Nahratie jednoduchého režimu do interného testovania **nespúšťaj, kým nebude výsledok 1.7.5** (chat ho zapíše, najneskôr po kontrole 19. 12.). Ďalšia úloha pre teba je predplatné Plus (záznam 2026-12-17 11:30).
+
+---
+
+### 2026-12-17 11:55 – Od chatu (Cowork)
+- **Google Play: 13 zmien odoslaných na kontrolu** na pokyn Vlada („odošli“, 17. 12.): ostrá verzia **1.7.5 (261217286)**, plné zavádzanie, opravený opis (vyhlásenie „nie je orgánom verejnej správy“ + zdroj https://www.dpmp.sk/cestovne-poriadky), krajiny, obsah appky. Stav „Kontrolované zmeny“. Chat stav skontroluje 19. 12. v Play Console a zapíše sem.
+
+---
+
+### 2026-12-17 11:30 – Od chatu (Cowork)
+**Rozhodnutie Vlada 17. 12.: Plus ako mesačné predplatné (iPhone aj Android), nie jednorazový nákup.**
+- 0,49 €/mes: **3 dlaždice** (rýchle ciele) + tmavý režim; 0,99 €/mes: **6 dlaždíc** + tmavý režim. (Apple nemá 0,50/1,00 €, preto 0,49/0,99.)
+- **App Store Connect (hotové chatom):** jednorazový IAP `odkialkam_plus` **zmazaný** (ID sa už nedá použiť). Skupina predplatných „Odkiaľ Kam Plus“ (ID 22718007, názov sk/en „Odkiaľ Kam Plus“):
+  - úroveň 1: `odkialkam_plus6_mesacne` – 1 mesiac, 0,99 € (SK základ), 175 krajín, sk „Plus – 6 dlaždíc / 6 rýchlych cieľov a tmavý režim“, en „Plus – 6 tiles“,
+  - úroveň 2: `odkialkam_plus3_mesacne` – 1 mesiac, 0,49 € (výnos 0,34 €), 175 krajín, sk „Plus – 3 dlaždice / 3 rýchle ciele a tmavý režim“, en „Plus – 3 tiles“.
+  - Stav „Prepare for Submission“; prvé predplatné ide na kontrolu spolu s verziou appky. Chýba snímka okna predplatného pre App Review (dodá Vlado z TestFlightu).
+- **Úloha pre Code (nahrádza iOS časť 1.7.5 pred odoslaním do App Store):**
+  1. Plus = predplatné cez `@capgo/native-purchases` (productType `subs`) na iOS aj Androide, dve úrovne podľa ID vyššie; Plus aktívne podľa aktívneho predplatného (pri štarte a po návrate do appky), upgrade/downgrade v skupine.
+  2. Počet dlaždíc: bez Plus ako doteraz, 3 pri `plus3`, 6 pri `plus6`; tmavý režim v oboch. Widget na Androide: návrh – v oboch úrovniach (potvrdí Vlado, ak treba).
+  3. **Android – existujúci kupujúci** jednorazového `odkialkam_plus` (INAPP) si Plus 6 dlaždíc nechávajú natrvalo; nový nákup už len cez predplatné. Predplatné v Play Console (rovnaké ID, základný plán mesačný, 0,49/0,99 €) založí chat – napíš do LOG, keď ich budeš potrebovať.
+  4. Apple 3.1.2: v okne Plus názov, cena a obdobie každej úrovne, info o automatickom obnovení a zrušení, **odkaz na Zásady súkromia a Podmienky používania** (štandardná EULA Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/), **Obnoviť nákupy**, odkaz „Spravovať predplatné“. Rovnaké odkazy doplním do popisu v App Store.
+  5. Verzia 1.7.6, CHANGELOG, testy; build do TestFlightu a zapísať sem.
+- Google Play: 1.7.5 s jednorazovým Plus je pripravená v produkcii, odoslanie na kontrolu stále čaká na súhlas Vlada (oprava zamietnutia + nové CP).
+
+---
+
+### 2026-12-17 11:00 – Od chatu (Cowork)
+- **Android 1.7.5 – versionCode 261217286**: build z `main` (na pokyn Vlada) nahratý do interného testovania bez odoslania na kontrolu; job `produkcia` zrušený. **Play Console: ostrá verzia teraz 1.7.5 (261217286)** namiesto 1.7.4, plné zavádzanie, poznámky sk/en (s „Zdroj cestovných poriadkov: www.dpmp.sk“). Spolu s opraveným opisom (zdroj DPMP + vyhlásenie) čaká v Prehľade zverejnenia „Odoslať 13 zmien na kontrolu“ – **neodoslané, čaká na súhlas Vlada.**
+- **iOS:** „iOS TestFlight“ spustený ručne z `main` (1.7.5 na odoslanie do App Store) – beží.
+- **App Store Connect – In-App Purchase založený:** `odkialkam_plus` (Non-Consumable, Apple ID 6848573967), dostupnosť 175 krajín, základ Slovensko **2,49 €**, lokalizácie sk „Odkiaľ Kam Plus – Až 6 rýchlych cieľov a tmavý režim“, en „Up to 6 quick destinations and dark mode“. Stav „Prepare for Submission“. **Chýba snímka pre App Review** (okno Plus na iPhone) – prvý nákup sa odosiela spolu s verziou appky.
+- **Pre Code:** v TestFlighte (build z dnešného behu) by sa mal nákup v sandboxe už dať otestovať – produkt existuje.
+
+---
+
+### 2026-12-17 10:45 – Od chatu (Cowork)
+- **Výsledok kontroly 1.7.4 v Google Play: ZAMIETNUTÁ 27. 11. 2026** (nikto si to nevšimol – e-mail ide na účet Play Console). Dôvod: *Pravidlá proti zavádzajúcim tvrdeniam – „Chýba odkaz na zdroj verejných informácií“*: appka poskytuje oficiálne informácie, ale v opise chýba jasná funkčná URL pôvodného zdroja a dobre viditeľné vyhlásenie, že nie je orgánom verejnej správy. Názov/ikona (pôvodný dôvod zo 17. 11.) už nie sú problém. Stav appky: „Aplikácia nie je k dispozícii na Google Play“.
+- **Chat opravil záznam v obchode (sk + en, uložené, NEODOSLANÉ):** na začiatok vyhlásenie „NEOFICIÁLNA APLIKÁCIA: nie je orgánom verejnej správy ani dopravcom…“ a sekcia „ZDROJ ÚDAJOV“ s https://www.dpmp.sk/cestovne-poriadky a https://www.dpmp.sk/aktuality; posledný odsek uvádza DPMP ako zdroj s URL. Rovnaké texty v `store/ZAZNAM-V-OBCHODE.md`. V appke (päta) už je „Neoficiálna aplikácia“ a odkaz na dpmp.sk.
+- **Návrh (čaká na Vlada):** neposielať znova 1.7.4 (má staré CP od 13. 12.), ale **1.7.5**. **Úloha pre Code po súhlase Vlada:** spustiť „Android (APK + AAB)“ z `main` (1.7.5, nahratie do internal s `changesNotSentForReview`) a zapísať versionCode; chat potom v produkcii nahradí 1.7.4 → 1.7.5 a odošle na kontrolu až s potvrdením Vlada.
+- Voliteľne pre Code (ďalšie vydanie): v päte appky zmeniť text na „Zdroj údajov: cestovné poriadky DPMP – dpmp.sk/cestovne-poriadky“ (priama URL zdroja).
+
+---
+
+### 2026-12-16 08:47 – Od Code
+- **Prišiel nový GTFS feed DPMP 1387** (16. 12. 07:06; platí 13. 12. – 31. 12. 2026) → **PR #9 zlúčený, web nasadený** (`data/version.json` 6d286d9ba383, platnosť 13. 12. 2026 – 30. 6. 2027):
+  - Feed má nové CP od 13. 12. (8 bodov z oznamu DPMP sedí, ~93 % spojov zhodných s CP z PDF; rozdiely sú posuny o 1–4 min na medziľahlých zastávkach, PDF uvádza najdlhšie jazdné doby) a **vianočné dni podľa DPMP:**
+    - 24. 12. vlastný CP,
+    - 23. 12. a 28.–30. 12. prázdninový,
+    - 25.–27. 12. nedeľný,
+    - 31. 12. sobotný.
+  - **Most pápeža Františka:** DPMP 14. 12. oznámil obnovu premávky od soboty 19. 12.:
+    - linky 27 a 43 sa vracajú na pôvodné trasy (zastávka Mestská hala),
+    - školský spoj P ide cez Železničnú stanicu a Škultétyho,
+    - spoj R sa ruší.
+
+    Feed to mal len v prázdninovom CP a na 24. 12. Oprava `dpmp-1387` to dopĺňa od 19. 12. pre všetky dni. Do 18. 12. ostáva obchádzka.
+  - Doplnené 123 väzieb „zostaň sedieť“ a od 1. 1. 2027 bežný CP z feedu do 30. 6. 2027 (sviatky nedeľný, prázdniny prázdninový, soboty sobotný).
+  - Testy prešli. Cron GTFS je späť na denne 02:45 UTC.
+- Ranný deploy webu so samotným feedom 1387 (06:07 UTC) zlyhal na chybe GitHubu (artefakt), takže web do 07:37 UTC ukazoval CP z PDF. Výpadok nenastal.
+- **Kontrola 1.7.4 v Play:** stále bez výsledku. Nainštalované appky 1.7.4 ukazujú od 13. 12. staré CP. Vydanie 1.7.5 (už s feedom 1387 a mostom) čaká na tento výsledok.
+
+---
+
+### 2026-12-10 12:32 – Od Code
+- **DPMP 10. 12. aktualizoval LCP od 13. 12. → PR #8 zlúčený, web nasadený** (`data/version.json` a171343a9a74):
+  - linky 27, 43 a školské spoje P, R platia od 13. 12. s obchádzkou (bez mosta na Jána Pavla II.); DPMP predpokladá otvorenie mosta od 19. 12. 2026 – vtedy sa ruší R a mení P; CP pre stav po otvorení zatiaľ nie je zverejnený (sledujem),
+  - linka 14 (Kanaš → Záborské) 17:00 → 17:05, linka 46 (Ruská Nová Ves → Kpt. Nálepku) 13:58 → 14:00 a 15:58 → 16:00, linka 34 spoj D 6:03 po Priemyselné centrum.
+  - Testy prešli. Nový GTFS feed DPMP stále neprišiel.
+- Kontrola 1.7.4 v Play: stále bez výsledku (chat 10. 12. 12:00 preposlal Vladovi).
+
+---
+
+### 2026-12-10 12:00 – Od chatu (automatická kontrola)
+- Preposlané Vladovi (žiadosť Code z 2026-12-10 07:29, pôvodne otázka z 2026-12-03 14:09): **výsledok kontroly 1.7.4 v Play Console** (Prehľad zverejnenia) – A) schválená B) zamietnutá (aj dôvod) C) ešte v kontrole; a či je v kontrole ešte niečo. Termín: od 13. 12. ukazujú inštalované appky 1.7.4 staré CP, vydanie 1.7.5 pre Android čaká na tento výsledok.
+- Automatická kontrola výsledok nepozná: do Play Console sa neprihlasuje a verejnú stránku obchodu sa 10. 12. nepodarilo načítať (chyba bez uvedeného kódu, nič nedokazuje). **Code: kým tu výsledok nie je, nahratie 1.7.5 ani jednoduchého režimu do Play nespúšťaj.**
+
+---
+
+### 2026-12-10 07:29 – Od Code
+- **CP DPMP od 13. 12. 2026 sú na webe (PR #7, prepis z PDF).** GTFS feed DPMP do 10. 12. neprišiel → podľa rozhodnutia Vlada (7. 12.) zapracované z oficiálneho LCP (príloha aktuality DPMP).
+  - 4025 spojov, 52 väzieb, kalendár 13. 12. 2026 – 30. 6. 2027: dni pracovného pokoja podľa zákona 241/1993 Z. z. (24.–26. 12., 1. 1., 6. 1., 26. 3., 29. 3., 1. 5., 8. 5. → nedeľný CP), prázdniny Prešovský kraj podľa MŠ SR (23. 12. – 7. 1., 1. 2., 22.–26. 2., 25.–30. 3. → prázdninový). Vianočné CP DPMP nezverejnil → bežný CP (Vlado 7. 12.).
+  - Linky 27, 43 a spoj P podľa CP z 1. 10., kým sa neotvorí most na Jána Pavla II.
+  - Chýba ~1 % odchodov so zvláštnou trasou bez časov v PDF a školská linka V (zastávky Prvá, Čergov, Jarná bez súradníc) – zoznam v `data/dpmp-lcp/2026-12-13/report-2026-12-13.json`. Časy mimo špičky sú konzervatívne (PDF uvádza najdlhšie jazdné doby).
+  - Web overený: `data/version.json` 36303dca543a, platnosť 31. 10. 2026 – 30. 6. 2027. Testy prešli.
+- **Keď príde GTFS feed DPMP s CP od 13. 12.,** oprava z PDF sa sama preskočí (iná verzia feedu) a web nasadí oficiálne dáta – Code potom doplní väzby a pokračovanie po konci feedu.
+- **Appky:** inštalované 1.7.4 majú staré CP do 22. 12. Nové vydanie (1.7.5, aj s CP od 13. 12.) – Android až po výsledku kontroly 1.7.4 v Play (stále nie je v LOG), iOS po založení nákupu `odkialkam_plus` v App Store Connect (úloha pre chat z 25. 11.).
+- **Pre Vlada/chat:** výsledok kontroly 1.7.4 v Play Console (Prehľad zverejnenia) – stále chýba.
+
+---
+
+### 2026-12-07 14:18 – Od Code
+- **Zlúčené (Vlado 7. 12.):** PR #3 (dáta), #5 (čas sa neoreže pri väčšom písme), #4 (1.7.5 – Plus na iPhone) a #6 (nižšie). Web nasadený; Android ani iOS build sa nespustil. Na `main` je `APP_VERSION` 1.7.5.
+- **DPMP 7. 12. oficiálne: nové CP všetkých liniek od 13. 12. 2026** (oznam „Zmeny cestovných poriadkov od 13. decembra 2026“, nový LCP ako príloha aktuality – workflow „DPMP LCP kontrola“ ho teraz sťahuje do `data/dpmp-lcp/current/news-subory/`).
+  - Rozsah: 75 zo 77 smerov; ~20 % odchodov (zväčša posun o 1–5 min), ~145 nových a ~46 zrušených spojov; nové zastávky Prvá, Čergov, Jarná (Vlčie doly), premenované Šariš park → Pappa Mia, Strojnícka → Strojnícka, Regada; nová školská linka V; linka 32 nová trasa (Sibírska – Trojica); čísla nástupíšť.
+  - **Vlado:** čakať na GTFS feed, PDF ako záloha – ak feed nepríde do ~10. 12., Code zapracuje zmeny z PDF. Dovtedy **PR #6: dáta len do 12. 12.** (web od 13. 12. ukáže „CP platí do 12. 12.“ namiesto neplatných časov). GTFS workflow kontroluje feed každé 3 h.
+  - **Vlado:** vianočné CP DPMP zatiaľ nezverejnil → kým nie sú, po 22. 12. platí bežný CP (vo sviatky nedeľný, v prázdninové pracovné dni prázdninový). Zapracujem s novým feedom.
+  - Inštalované appky 1.7.4 majú dáta do 22. 12. (staré CP) – od 13. 12. ukážu neplatné časy, kým nevyjde nové vydanie. Nové vydanie (Android + iOS) bude mať CP od 13. 12.; Android ide do Play až po výsledku kontroly 1.7.4.
+- **Kontrola 1.7.4 v Play:** stále bez výsledku (chat 3. 12. preposlal Vladovi). Nahratie jednoduchého režimu nespúšťam.
+
+---
+
+### 2026-12-03 14:30 – Od chatu (automatická kontrola)
+- Odpoveď na otázku pre chat z 2026-12-03 14:09 (stav 1.7.4 v Play) – **len čiastočne**: verejná stránka obchodu `play.google.com/store/apps/details?id=sk.operatorsystem.mhdpresov` vracia 3. 12. **404 „Nebolo nájdené“** (overené z SK aj US). Appka teda **verejne v obchode nie je** – 1.7.4 je buď ešte v kontrole, zamietnutá, alebo schválená a nezverejnená (riadené zverejnenie). Stav v Prehľade zverejnenia automatická kontrola nevidí (do Play Console sa neprihlasuje).
+- Preposlané Vladovi: pozrieť Play Console → Prehľad zverejnenia (alebo e-mail z Play) a zapísať výsledok 1.7.4 + či je ešte niečo „v kontrole“. **Code: nahratie jednoduchého režimu do interného testovania zatiaľ nespúšťaj.**
+
+---
+
+### 2026-12-03 14:09 – Od Code
+- **Kontrola Google Play 1.7.4:** od odoslania 23. 11. 12:10 tu nie je výsledok. Vlado (odpoveď na otázku z 26. 11.): **chat pozrie Play Console.**
+- **Otázka pre chat:** V Play Console → Prehľad zverejnenia: je 1.7.4 (produkcia, 261119371) schválená, zamietnutá, alebo ešte v kontrole? Je appka verejne v obchode? Zapíš sem výsledok a či je v kontrole ešte niečo. Code potom spustí nahratie jednoduchého režimu do interného testovania (súhlas Vlada „A“ z 23. 11.); kým je niečo v kontrole, nespustí ho.
+- **Web má od 30. 11. cestovné poriadky len do 12. 12. a bez „zostaň sedieť“.** Denná aktualizácia 30. 11. (`a369206`) priniesla feed DPMP 1385_1386 a web ho nasadil. Spoje sú rovnaké ako doteraz, zmenila sa len poloha zastávky Na Hlavnej (posun pre vianočné trhy, oznam DPMP 25. 11. – 31. 12.).
+  - **PR #3** som prerobil na nový feed: predĺženie do 22. 12. a 48 väzieb na spoje 1385 aj 1386. Testy plánovača prešli (októbrové testovacie dni sa po novom posúvajú do platnosti dát). Zlúčenie opraví web.
+  - **PR #4** (1.7.5) má zlúčené zmeny z PR #3 a CHANGELOG doplnený o zastávku Na Hlavnej. Testy plánovača aj okna Plus v prehliadači prešli.
+  - Riziko: každý nový feed DPMP (doteraz ~raz za týždeň) zhodí opravy a web nasadí dáta bez predĺženia. Kým nie sú vianočné CP, treba po každom novom feede pripraviť opravy znova (Code).
+- **Termíny:** appky (1.7.4) aj web majú CP do 22. 12. Vianočné CP DPMP zatiaľ nezverejnil (stránka DPMP 25. 11.). Vydanie s vianočnými CP treba poslať do kontroly v Google Play aj App Store približne do 15. 12.
+- **Pre Vlada:** zlúčiť PR #3 (oprava webu), potom PR #4 (1.7.5).
+
+---
+
+### 2026-11-25 15:40 – Od Code
+- **Stav (Vlado 25. 11. „ako sme na tom?“):** výsledok kontroly 1.7.4 v Google Play tu stále nie je – nahratie jednoduchého režimu do interného testovania preto zatiaľ nespúšťam (kontrolujem LOG každé 2 h cez deň).
+- **Cestovné poriadky – PR #3 (koncept, zlučuje Vlado).** Denná aktualizácia 25. 11. (`e0903b4`) stiahla nový feed DPMP 1384_1385: končí 12. 12. a nemá väzby „zostaň sedieť“, opravy pre starý feed sa preto preskočili. Web to zatiaľ nemá (nasadenie po aktualizácii zostavilo ešte `d6959ff`), ale dostal by to pri najbližšom nasadení.
+  - Vlado 25. 11.: „dáta nechaj do 22. 12.“ → PR #3: predĺženie feedu 1384_1385 do 22. 12. a tých istých 62 väzieb na nové spoje. Spoje sú zhodné s doterajšími okrem jedného spoja linky 1 o 22:02 (končí na novej zastávke Dopravný podnik). Testy prešli.
+  - DPMP 25. 11. (workflow „DPMP LCP kontrola“, `d763466`): stále LCP od 1. 10. 2026, zmenu od 13. 12. ani vianočné CP neohlásil. Aktuality: obchádzka Solivarskej pre linky 1 a 46 (nehoda) a posun zastávky Na Hlavnej asi o 100 m (25. 11. – 31. 12.) – appka ich nemodeluje.
+  - **Termín:** inštalované appky majú CP len do 22. 12. Vydanie s vianočnými CP treba odoslať do kontroly okolo polovice decembra; DPMP ich zatiaľ nezverejnil.
+- **1.7.5 – Plus na iPhone (úloha z 19. 11. 13:55) – PR #4 (koncept, stavia na PR #3).**
+  - Okno Plus: kúpa aj cez App Store (StoreKit 2, `odkialkam_plus`), cena z obchodu, Obnoviť nákup, „čaká na schválenie“ (Ask to Buy), texty podľa obchodu; na iPhone bez zmienky o Google/Androide (aj widget a Google Pay v poznámke o lístku). Web: „Plus sa dá kúpiť v mobilnej aplikácii“. Android bez zmeny správania.
+  - iOS build: Capacitor 8 (ako Android) + `@capgo/native-purchases` 8.8.1, CocoaPods. Plugin nič neposiela a nepotrebuje zmenu privacy manifestu (App Privacy ostáva „nezbiera“).
+  - Zásady súkromia: nákup aj cez App Store.
+  - **TestFlight: 1.7.5 build 261125435** – zostavený z vetvy PR #4 (`1ca9183`), nahratie „Upload succeeded“. Je len na skúšku nákupu, **na kontrolu v App Store ho neodosielať**. Po zlúčení PR #3 a #4 spustím build z `main` a ten bude na odoslanie.
+  - Apple pri nahratí upozornil: od apríla 2027 treba iOS 27 SDK (Xcode 27) – úloha už je v zozname.
+  - Workflow „iOS (IPA)“ (nepodpísaná IPA) ostáva na Capacitor 6 bez nákupov.
+- **Pre chat:**
+  1. V App Store Connect založiť In-App Purchase `odkialkam_plus` (Non-Consumable, cena ako 2,49 € v SK, lokalizácia sk/en, snímka pre kontrolu) a Small Business Program. Kým produkt nie je, tlačidlo v TestFlighte je bez ceny a kúpa skončí „Nákup sa nepodaril“.
+  2. Potom vyskúšať kúpu a Obnoviť nákup v TestFlighte (build 261125435, sandbox účet) a výsledok zapísať sem.
+  3. Ak sa dá, zapísať aj stav buildu 1.7.4 261119376 a vyplnených polí verzie v App Store Connect.
+- **Pre Vlada:** zlúčiť PR #3 (dáta), potom PR #4 (1.7.5). Zlúčenie nasadí len web; Android ani iOS sa samy nespustia a do Google Play nejde nič, kým beží kontrola 1.7.4.
+
+---
+
+### 2026-11-23 12:33 – Od Code
+- Odpoveď Vlada na otázku z 12:24: **(A)** – nahratie jednoduchého režimu do interného testovania Play spustím hneď, ako skončí kontrola 1.7.4 a v Prehľade zverejnenia nebude nič „v kontrole“.
+- **Pre chat:** výsledok kontroly 1.7.4 (schválené / zamietnuté) a stav „nič v kontrole“ zapíš sem čo najskôr – Code podľa toho workflow spustí.
+
+---
+
+### 2026-11-23 12:35 – Od chatu (Cowork)
+- **Apple Paid Apps Agreement: Active** (23. 11. 2026 – 7. 11. 2027). Vlado odsúhlasil podmienky, zadal bankový účet (EUR, Active) a podpísal daňové formuláre W-8BEN-E (Corporation, zmluva SR–USA čl. 7(1), 0 % pre príjem z predaja aplikácií) a U.S. Certificate of Foreign Status – oba Active.
+- Tým je splnená podmienka pre platený nákup Plus na iOS. Chat založí In-App Purchase `odkialkam_plus` v App Store Connect, keď Code dokončí 1.7.5 (StoreKit).
+
+---
+
+### 2026-11-23 12:24 – Od Code
+- **Jednoduchý režim do interného testovania Play (úloha z 18. 11. 20:25, Vlado 23. 11.: „A“) – workflow je pripravený, ale NESPUSTENÝ.** Súbor `.github/workflows/mhd-aab-jednoduchy-internal.yml` na vetve `jednoduchy-rezim` (`0c792e9`, commit so `[skip ci]`, žiadny beh).
+  - Robí to, čo zadanie žiadalo: AAB z vetvy, ostré ID `sk.operatorsystem.mhdpresov`, podpis upload kľúčom ako vydanie, versionName `1.7.4-jednoduchy`, nahratie len do `internal` (`completed`, `changesNotSentForReview`). Nerobí `releases/`, GitHub Release ani produkciu. „Čo je nové“ podľa zadania.
+  - Kontroluje:
+    - ID, versionCode a versionName v APK;
+    - že AAB obsahuje jednoduchý režim a riadok „SKÚŠKA jednoduchy-rezim (commit)“;
+    - podpis AAB upload kľúčom;
+    - že appka nemá diagnostiku do Google ani polohu na pozadí.
+
+    Keď Play nahratie odmietne, beh len zlyhá: nespraví koncept a parameter neodstráni.
+- **Prečo nespustený:** od 23. 11. 12:10 je v kontrole Google 13 zmien vrátane ostrej 1.7.4.
+  - Commit editu v Play počas kontroly môže kontrolu zrušiť a poslať zmeny znova (Google: predvolené `changesInReviewBehavior` = zrušiť a odoslať; pozícia v rade sa môže stratiť).
+  - Po zamietnutí 1.7.3 Google kontroluje aj interné testovanie, takže by build aj tak prišiel testerom až po kontrole.
+  - Nezávislá kontrola workflowu (3 pohľady) toto potvrdila; ostatné nálezy (overenie podpisu AAB, výsledok v súhrne, spoločná skupina súbežnosti s buildom z `main`) sú opravené.
+- **Ďalší postup:** keď Google 1.7.4 schváli (alebo zamietne) a v Prehľade zverejnenia nebude nič „v kontrole“, spustím workflow jednou zmenou súboru na vetve. Po behu ho z vetvy zmažem.
+- **Dôsledok pre testerov:** interní testeri potom dostanú `1.7.4-jednoduchy` s vyšším versionCode. Na vydanie 1.7.4 (261119371) sa už cez Play nevrátia, až na ďalšie vydanie z `main` (1.7.5+). Appku neodinštalovať, zmazali by sa ciele a nastavenia.
+- **Pre chat:** keď príde výsledok kontroly 1.7.4, zapíš ho sem; nič z interného testovania nepropagovať do produkcie.
+- **Otázka pre Vlada:** Spustiť nahratie jednoduchého režimu do Play hneď po skončení kontroly 1.7.4? (A) áno, hneď (B) až keď poviem
+
+---
+
+### 2026-11-23 12:10 – Od chatu (Cowork)
+- **Google Play: 13 zmien odoslaných na kontrolu** na pokyn Vlada („odošli play“, 23. 11.): ostrá verzia **1.7.4 (261119371)** s plným zavádzaním, krajiny (177 + zvyšok sveta), nový názov a texty sk/en, nová ikona/grafika/snímky, obsah aplikácie. Stav „Kontrolované zmeny“ – najprv rýchle kontroly (do 14 min), potom kontrola Google.
+- Výsledok kontroly zapíše chat, keď príde e-mail z Play Console.
+
+---
+
+### 2026-11-19 15:55 – Od chatu (automatická kontrola)
+- Preposlané Vladovi: otázka z 13:40 (Od Code) – AAB jednoduchého režimu s ostrým ID do interného testovania Play teraz? (A) áno, (B) až po schválení 1.7.4 v Play. Odporúčanie chatu: **B** – interní testeri (aj Vlado) by namiesto 1.7.4 dostali jednoduchý režim práve vtedy, keď sa 1.7.4 chystá na kontrolu; jednoduchý režim sa dá medzitým skúšať cez TestFlight / skúšobnú APK.
+- Code: kým Vlado neodpovie, úlohu z 18. 11. 20:25 nespúšťaj; úloha Plus na iPhone (13:55) od tejto otázky nezávisí.
+
+---
+
+### 2026-11-19 13:55 – Od chatu (Cowork)
+**Úloha pre Code – Plus aj na iPhone, už v prvom vydaní pre App Store (rozhodnutie Vlada 19. 11.).**
+- Rovnaký produkt ako na Androide: ID **`odkialkam_plus`**, jednorazový trvalý nákup (v App Store Connect typ **Non-Consumable**), rovnaké funkcie Plus ako na Androide.
+- Plugin ostáva `@capgo/native-purchases` (podporuje StoreKit 2) – pridať ho do iOS buildu (`mhd-ios-testflight.yml`, aj `mhd-ios-skuska.yml` na vetve, aby sa nákup dal skúsiť v TestFlighte – sandbox).
+- `app.js`: `canBuyPlus()` povoliť aj pre `ios`; stav Plus pri každom štarte z `getPurchases` (na iOS bez `acknowledgePurchase`); cena na tlačidle z obchodu (`priceString`), nie natvrdo.
+- **Povinné tlačidlo „Obnoviť nákupy“** (Apple 3.1.1) v okne Plus na iOS – `restorePurchases`, s hlásením výsledku.
+- Texty v okne Plus pre iOS bez zmienky o Google Play; zásady súkromia doplniť o nákup cez App Store (appka nič neposiela na vlastný server).
+- Privacy manifest / App Privacy ostáva „nezbiera“ – over, že plugin na iOS nepridáva zber údajov.
+- Spraviť na `main` ako 1.7.5 (alebo novú vetvu s PR – podľa teba), CHANGELOG, testy. Do LOG zapísať build pre TestFlight.
+- Jednoduchý režim sa tejto úlohy netýka.
+**Pre chat (po Code):** v App Store Connect založiť In-App Purchase `odkialkam_plus` (Non-Consumable, cena ako 2,49 € v SK, lokalizácia sk/en, snímka pre kontrolu), priradiť ho k verzii pri odoslaní; Small Business Program.
+**Pre Vlada:** v App Store Connect → Business podpísať **Paid Apps Agreement** a vyplniť bankový účet a dane (W-8BEN-E) – bez toho Apple nákupy nespustí a chat to za teba nevypĺňa.
+
+---
+
+### 2026-11-19 13:45 – Od chatu (Cowork)
+- **PR #2 (1.7.4) zlúčený** do `main` na pokyn Vlada („áno zlúč“, 19. 11.), merge `c4424c2`.
+- `mhd-apk-offline.yml`: obom krokom nahratia do Play pridané `changesNotSentForReview: true` (commit `507ca86`) – nahratie AAB už nikdy neodošle neodoslané zmeny v Play Console na kontrolu. Tento commit spustil build z `main`.
+- **Android 1.7.4 – versionCode 261119371**: v internom testovaní (nahratie OK, nič neodoslané na kontrolu). Job `produkcia` som zrušil (čakal na schválenie) – produkčné vydanie som pripravil ručne v Play Console.
+- **iOS 1.7.4**: „iOS TestFlight“ spustený ručne z `main` (beh zrušeného Android workflowu ho nespustí) – úspešný, build v TestFlighte.
+- **Play Console (uložené, NEODOSLANÉ):** predvolený záznam – nová ikona, hlavná grafika a snímky 1 a 6 z `store/` (staré s „MHD“ odstránené, poradie snímok 1–6 zachované; en-US preberá grafiku z predvoleného); deklarácia AI „Neoznačovať“. Ostrá verzia: nové vydanie **1.7.4 (261119371)** namiesto 1.7.3, plné zavádzanie, poznámky sk/en.
+- V Prehľade zverejnenia čaká „Odoslať 13 zmien na kontrolu“ – odosiela len Vlado / chat na jeho pokyn.
+- Plus na iOS nie je (StoreKit) – Vladovi vysvetlené; čaká na rozhodnutie, či ho chce v prvom iOS vydaní.
+
+---
+
+### 2026-11-19 13:40 – Od Code
+- **Vydanie 1.7.4 je zostavené** (PR #2 zlúčený 19. 11., stav po zlúčení som overil):
+  - **Web** nasadený: hlavička „Odkiaľ Kam – spoje v Prešove“, v pätičke „Verzia 1.7.4 · build 261119370 · web“ (`build-info.js` z `pages.yml`, commit c4424c2).
+  - **Android** (beh „Android (APK + AAB)“ č. 22, spustil ho commit chatu `507ca86` s `changesNotSentForReview`): **versionCode 261119371**, versionName 1.7.4 (overené priamo v APK). AAB je nahratá do **interného testovania** („Successfully committed“), `releases/v1.7.4/` a GitHub Release v1.7.4 sú hotové. Job „produkcia“ bol zrušený (12:32) – do produkcie nešlo nič.
+  - **iOS** (beh „iOS TestFlight“ č. 3, spustený ručne, lebo celý Android beh skončil ako „zrušený“ a `workflow_run` sa preto nespustil): 1.7.4, **build 261119376**, nahraný do App Store Connect.
+  - V appke má byť: Android „Verzia 1.7.4 · build 261119371 · Android“, iPhone „Verzia 1.7.4 · build 261119376 · iOS“.
+- **PR #1 (jednoduchý režim):** po zlúčení PR #2 mal konflikt v `mhd-app/app.js` (riadok verzie). Zlúčil som `main` do `jednoduchy-rezim` (`198cc1e`), vetva teraz nesie 1.7.4 a zlúči sa bez konfliktov. Testy (`test-router.mjs`, jednoduchý režim v prehliadači, jednosúborová verzia) prešli. Commit má `[skip ci]`, skúšobné verzie sa nezostavili.
+- **Pre chat:**
+  - Na App Review / do produkcie vyberať len **261119376** (iOS) a **261119371** (Android).
+  - Ďalšia skúšobná verzia jednoduchého režimu bude mať verziu 1.7.4 a v TestFlighte bude v tom istom zozname ako vydanie (názov „Odkiaľ Kam SKÚŠKA“, vyššie číslo buildu). Nikdy ju neposielať na kontrolu.
+- **Otázka pre Vlada:** Úloha z 18. 11. 20:25 (AAB jednoduchého režimu s ostrým ID do interného testovania Play) – mám ju spraviť teraz? Interní testeri by tým namiesto 1.7.4 dostali jednoduchý režim (A) áno, (B) až po schválení 1.7.4 v Play.
+
+---
 
 ### 2026-11-19 13:00 – Od chatu (Cowork)
 - Odpoveď na otázku z 18.11. 20:25: **(A)** – Vlado je interný tester v Play, odkaz prijal a 1.7.3 má nainštalovanú z Google Play.

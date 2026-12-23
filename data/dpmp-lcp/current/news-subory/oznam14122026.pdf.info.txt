@@ -1,0 +1,20 @@
+Title:           DPMP_oznamy
+Author:          Mudra Tatiana
+Creator:         Microsoft® Word 2021
+Producer:        Microsoft® Word 2021
+CreationDate:    Mon Dec 14 13:21:09 2026 UTC
+ModDate:         Mon Dec 14 13:24:32 2026 UTC
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       595.56 x 842.04 pts (A4)
+Page rot:        0
+File size:       4199701 bytes
+Optimized:       yes
+PDF version:     1.7

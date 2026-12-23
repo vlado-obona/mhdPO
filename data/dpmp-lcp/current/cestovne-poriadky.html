@@ -230,7 +230,7 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
             <ul class="dp-linklist">
               <li><a href="ceny-listkov">Cestovné lístky – cenník</a></li>
               <li><a href="predajne-miesta">JCL a eCL – predajné miesta</a></li>
-              <li><a href="navod-na-zakupenie-listka-kartou">eCL – bezkontaktná platba vo vozidlách MHD</a></li>
+              <li><a href="navod-na-zakupenie-listka-kartou">eCL - elektronický CL vo vozidlách MHD.</a></li>
               <li><a href="kontrola-jazd">eCL – daňový doklad a výpis jázd</a></li>
               <li><a href="sms-listok">SMS lístok a SMS daňový doklad</a></li>
               <li><a href="nova-karta">On-line predaj BČK</a></li>
@@ -379,7 +379,7 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
             <ul class="dp-linklist">
               <li><a href="ceny-listkov">Cestovné lístky – cenník</a></li>
               <li><a href="predajne-miesta">JCL a eCL – predajné miesta</a></li>
-              <li><a href="navod-na-zakupenie-listka-kartou">eCL – bezkontaktná platba vo vozidlách MHD</a></li>
+              <li><a href="navod-na-zakupenie-listka-kartou">eCL - elektronický CL vo vozidlách MHD.</a></li>
               <li><a href="kontrola-jazd">eCL – daňový doklad a výpis jázd</a></li>
               <li><a href="sms-listok">SMS lístok a SMS daňový doklad</a></li>
               <li><a href="nova-karta">On-line predaj BČK</a></li>
@@ -511,166 +511,59 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
         <div class="tab-content">              
           <!-- Vyhľadanie spojenia -->              
           <div class="tab-pane fade show active" id="pane-spojenie" role="tabpanel" aria-labelledby="tab-spojenie">                
-            <form action="search" method="post">                  
-              <div class="row g-3 align-items-center">                    
-                <div class="col-12 col-lg">                      
-                  <div class="input-group dp-field">                        
-                    <span class="input-group-text">
-                      <i class="bi bi-flag"></i>
-                    </span>                        
-                    <select name="sfrom" id="sfrom" class="form-select" aria-label="Odkiaľ">
-					<option value="0">
-					Odkiaľ (Štvrť): 
-					</option>
-					<option value="8,10">Centrum</option>
-<option value="8"> --- Trojica</option>
-<option value="10"> --- Veľká pošta</option>
-<option value="13">Stanica</option>
-<option value="1,100">Sídlisko III</option>
-<option value="1"> --- Sídlisko III</option>
-<option value="100"> --- N. Kráľ. pokoja</option>
-<option value="97,116">Sekčov</option>
-<option value="97"> --- L. Novomeského</option>
-<option value="116"> --- Sibírska</option>
-<option value="17">Šváby</option>
-<option value="88">17. novembra</option>
-<option value="71,118,152">Sídlisko II</option>
-<option value="71"> --- Obr. mieru</option>
-<option value="118"> --- M. Čulena</option>
-<option value="152"> --- Levočská</option>
-<option value="140">Nemocnica</option>
-<option value="124">Kollárova</option>
-<option value="67">Budovateľská</option>
-<option value="7">Sabinovská</option>
-<option value="50">Solivar</option>
-<option value="30">Šebastová</option>
-<option value="79">Dúbrava</option>
-<option value="236">Petrovanská</option>
-<option value="38">Šarišské Lúky</option>
-<option value="151">Veľký Šariš</option>
-<option value="15">Košická</option>
-<option value="156">Delňa</option>
-<option value="208">Šidlovec</option>
-<option value="199">Rúrky</option>
-<option value="111">Širpo</option>
-<option value="228">Ľubotice</option>
-<option value="214">Kalvária</option>
-<option value="174">Kúty</option>
-<option value="255">Cemjata</option>
-<option value="251">Vydumanec</option>
-<option value="179">Malý Šariš</option>
-<option value="219">Šalgovík</option>
-<option value="196">Fintice</option>
-<option value="205">Haniska</option>
-<option value="243">Kanaš</option>
-<option value="232">Záborské</option>
-<option value="260">Bzenov</option>
-<option value="272">Teriakovce</option>
-<option value="269">Ruská Nová Ves</option>
-<option value="177">Surdok</option>
-<option value="172">K Surdoku</option>
-	
+            <form action="search" method="post">     
+<div class="row g-3 align-items-center">
 
-				</select>
-                  </div> 
-<div class="input-group dp-field mt-1">
-<span class="input-group-text"><i class="bi bi-flag"></i></span>
-<select name="zfrom" class="form-select" id="zfrom">
-<option value="0">--  zastávka --</option>
-</select>
-</div>                   
-                </div>                    
-                <div class="col-12 col-lg">                      
-                  <div class="input-group dp-field">                        
-                    <span class="input-group-text">
-                      <i class="bi bi-flag-fill"></i>
-                    </span>                        
-                    <select name="snach" id="snach" class="form-select"  aria-label="Kam">
-					<option value="0">
-					Kam (Štvrť): 
-					</option>
-					
-					<option value="8,10">Centrum</option>
-<option value="8"> --- Trojica</option>
-<option value="10"> --- Veľká pošta</option>
-<option value="13">Stanica</option>
-<option value="1,100">Sídlisko III</option>
-<option value="1"> --- Sídlisko III</option>
-<option value="100"> --- N. Kráľ. pokoja</option>
-<option value="97,116">Sekčov</option>
-<option value="97"> --- L. Novomeského</option>
-<option value="116"> --- Sibírska</option>
-<option value="17">Šváby</option>
-<option value="88">17. novembra</option>
-<option value="71,118,152">Sídlisko II</option>
-<option value="71"> --- Obr. mieru</option>
-<option value="118"> --- M. Čulena</option>
-<option value="152"> --- Levočská</option>
-<option value="140">Nemocnica</option>
-<option value="124">Kollárova</option>
-<option value="67">Budovateľská</option>
-<option value="7">Sabinovská</option>
-<option value="50">Solivar</option>
-<option value="30">Šebastová</option>
-<option value="79">Dúbrava</option>
-<option value="236">Petrovanská</option>
-<option value="38">Šarišské Lúky</option>
-<option value="151">Veľký Šariš</option>
-<option value="15">Košická</option>
-<option value="156">Delňa</option>
-<option value="208">Šidlovec</option>
-<option value="199">Rúrky</option>
-<option value="111">Širpo</option>
-<option value="228">Ľubotice</option>
-<option value="214">Kalvária</option>
-<option value="174">Kúty</option>
-<option value="255">Cemjata</option>
-<option value="251">Vydumanec</option>
-<option value="179">Malý Šariš</option>
-<option value="219">Šalgovík</option>
-<option value="196">Fintice</option>
-<option value="205">Haniska</option>
-<option value="243">Kanaš</option>
-<option value="232">Záborské</option>
-<option value="260">Bzenov</option>
-<option value="272">Teriakovce</option>
-<option value="269">Ruská Nová Ves</option>
-<option value="177">Surdok</option>
-<option value="172">K Surdoku</option>
-	
+  <!-- Odkiaľ / Kam pod sebou -->
+  <div class="col-12 col-lg-7">
+    <div class="d-grid gap-2">
+      <div class="position-relative dp-place-wrap">
+        <div class="input-group dp-field">
+          <span class="input-group-text"><i class="bi bi-flag"></i></span>
+          <input type="text" class="form-control dp-place" name="from_txt" value=""
+                 data-target="from" data-url="/ajax/ajax_search_place.php"
+                 placeholder="Odkiaľ – zastávka alebo štvrť" aria-label="Odkiaľ" autocomplete="off">
+        </div>
+        <input type="hidden" name="from" value="">
+      </div>
 
-				</select>                    
-                  </div>   
-<div class="input-group dp-field mt-1">
-<span class="input-group-text"><i class="bi  bi-flag-fill"></i></span>
-<select name="znach" class="form-select" id="znach">
-<option value="0">--  zastávka --</option>
-</select>
-</div>                 
-                </div> 
-      
-                <div class="col-6 col-lg-3">                
-<div class="input-group dp-field">
-<span class="input-group-text"><i class="bi  bi-calendar2-date"></i></span>
-<select name="den" class="form-select" id="den">
-<option value="1" selected>Pracovný deň</option>
-<option value="6"  >Pracovný deň - prázdniny</option>
-<option value="7" >Sobota, nedeľa, sviatok</option>
-</select>
-</div>      
-                  <div class="input-group dp-field mt-1">                        
-                    <span class="input-group-text">
-                      <i class="bi bi-clock"></i>
-                    </span>                        
-                    <input class="form-control" type="time" name="cas" aria-label="Čas">                      
-                  </div>                    
-                </div>                    
-                <div class="col-6 col-lg-1 text-lg-end">                      
-                  <button class="btn btn-dp-ghost dp-btn-submit d-inline-flex align-items-center justify-content-center gap-3 px-4 py-3 fw-semibold" type="submit">
-                    <i class="bi bi-search"></i>                      
-                  </button>                    
-                </div>                  
-              </div>
+      <div class="position-relative dp-place-wrap">
+        <div class="input-group dp-field">
+          <span class="input-group-text"><i class="bi bi-flag-fill"></i></span>
+          <input type="text" class="form-control dp-place" name="to_txt" value=""
+                 data-target="to" data-url="/ajax/ajax_search_place.php"
+                 placeholder="Kam – zastávka alebo štvrť" aria-label="Kam" autocomplete="off">
+        </div>
+        <input type="hidden" name="to" value="">
+      </div>
+    </div>
+  </div>
+
+  <!-- Dátum / Čas pod sebou (na mobile vedľa seba) -->
+  <div class="col-12 col-lg-4">
+    <div class="row g-2">
+      <div class="col-6 col-lg-12">
+        <div class="input-group dp-field">
+          <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+          <input class="form-control" type="date" name="datum" value="" aria-label="Dátum" required>
+        </div>
+      </div>
+      <div class="col-6 col-lg-12">
+        <div class="input-group dp-field">
+          <span class="input-group-text"><i class="bi bi-clock"></i></span>
+          <input class="form-control" type="time" name="cas" value="" aria-label="Čas" required>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-1 text-lg-end">
+    <button class="btn btn-dp-ghost dp-btn-submit d-inline-flex align-items-center justify-content-center gap-3 px-4 py-3 fw-semibold" type="submit">
+      <i class="bi bi-search"></i>
+    </button>
+  </div>
+</div>
+
                    
             </form>              
           </div>              
@@ -734,7 +627,9 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
 
       </div>
     <div class="row g-1 g-lg-2 mx-0">
-    <h3>Linkový cestovný poriadok: <a href='_uploads/files/c6baafa364.pdf' target='_blank' class=''>LCP 2026-10-01.pdf</a></h3>
+    <h3>Linkový cestovný poriadok platný od 13. do 18.12.2026: <a href='_uploads/files/d13b20ac58.pdf' target='_blank' class=''>LCP 2026-12-13.pdf</a></h3>
+
+<h3>Linkový cestovný poriadok platný od 19.12.2026: <a href='_uploads/files/a179324ac7.pdf' target='_blank' class=''>LCP 2026-12-19.pdf</a></h3>
 
 <hr>
 <h3>Ako hľadať v cestovných poriadkoch</h3>
@@ -754,9 +649,9 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
 
 <p>V režime zastávkových cestovných poriadkov je možné tlačiť aj viacero liniek na jednu stranu. Stačí si vybrať v zozname zastávok a následne označiť žiadané linky a smery, maximálne však 2 na jednu stranu. Tlačidlom "Zobraziť pre tlač" sa zobrazí náhľad, kde kliknutím na "Vytlačiť" sa spustí tlač cestovného poriadku.</p>
 
-<p><strong>Cestovné poriadky jednotlivých liniek na stiahnutie vo formáte PDF:</strong></p>
+<p><strong>Cestovné poriadky jednotlivých liniek platné k 19. 12. 2026 na stiahnutie vo formáte PDF:</strong></p>
 
-<p><a href='_uploads/files/44a19fe24b.pdf' target='_blank' class=''>L01.pdf</a> | <a href='_uploads/files/f47044279a.pdf' target='_blank' class=''>L02.pdf</a> | <a href='_uploads/files/dead3cf36a.pdf' target='_blank' class=''>L04.pdf</a> | <a href='_uploads/files/1198a7290e.pdf' target='_blank' class=''>L05.pdf</a> | <a href='_uploads/files/b6a279f0d7.pdf' target='_blank' class=''>L07.pdf</a> | <a href='_uploads/files/de4561690d.pdf' target='_blank' class=''>L08.pdf</a> | <a href='_uploads/files/d2702a80e0.pdf' target='_blank' class=''>L10.pdf</a> | <a href='_uploads/files/4f722346eb.pdf' target='_blank' class=''>L11.pdf</a> | <a href='_uploads/files/c11a7106c3.pdf' target='_blank' class=''>L12.pdf</a> | <a href='_uploads/files/e2a56005c0.pdf' target='_blank' class=''>L13.pdf</a> | <a href='_uploads/files/0bd7c41ff8.pdf' target='_blank' class=''>L14.pdf</a> | <a href='_uploads/files/b429ee9078.pdf' target='_blank' class=''>L15.pdf</a> | <a href='_uploads/files/b51e5d1b58.pdf' target='_blank' class=''>L17.pdf</a> | <a href='_uploads/files/bdfbec4ab1.pdf' target='_blank' class=''>L18.pdf</a> | <a href='_uploads/files/e19041e947.pdf' target='_blank' class=''>L19.pdf</a> | <a href='_uploads/files/af7c71bf83.pdf' target='_blank' class=''>L21.pdf</a> | <a href='_uploads/files/1b82970553.pdf' target='_blank' class=''>L22.pdf</a> | <a href='_uploads/files/3c998b1004.pdf' target='_blank' class=''>L23.pdf</a> | <a href='_uploads/files/1b2b3d2ddc.pdf' target='_blank' class=''>L24.pdf</a> | <a href='_uploads/files/5841b0b955.pdf' target='_blank' class=''>L26.pdf</a> | <a href='_uploads/files/6190d802de.pdf' target='_blank' class=''>L27.pdf</a> | <a href='_uploads/files/59945a45f0.pdf' target='_blank' class=''>L28.pdf</a> | <a href='_uploads/files/0685f309ac.pdf' target='_blank' class=''>L29.pdf</a> | <a href='_uploads/files/d91b0e26a9.pdf' target='_blank' class=''>L30.pdf</a> | <a href='_uploads/files/d1738ce982.pdf' target='_blank' class=''>L32.pdf</a> | <a href='_uploads/files/a6ea9b420c.pdf' target='_blank' class=''>L32A.pdf</a> | <a href='_uploads/files/998f86c0fc.pdf' target='_blank' class=''>L33.pdf</a> | <a href='_uploads/files/f3640a4657.pdf' target='_blank' class=''>L34.pdf</a> | <a href='_uploads/files/b1a4424f5b.pdf' target='_blank' class=''>L35.pdf</a> | <a href='_uploads/files/86ab3beb2a.pdf' target='_blank' class=''>L36.pdf</a> | <a href='_uploads/files/3ba041c766.pdf' target='_blank' class=''>L37.pdf</a> | <a href='_uploads/files/132da3d000.pdf' target='_blank' class=''>L38.pdf</a> | <a href='_uploads/files/49146f74aa.pdf' target='_blank' class=''>L39.pdf</a> | <a href='_uploads/files/b60184d2c7.pdf' target='_blank' class=''>L41.pdf</a> | <a href='_uploads/files/473e8c579e.pdf' target='_blank' class=''>L42.pdf</a> | <a href='_uploads/files/04c03b0c7a.pdf' target='_blank' class=''>L43.pdf</a> | <a href='_uploads/files/ff99f55cee.pdf' target='_blank' class=''>L44.pdf</a> | <a href='_uploads/files/a179c96b76.pdf' target='_blank' class=''>L45.pdf</a> | <a href='_uploads/files/c280526d7a.pdf' target='_blank' class=''>L46.pdf</a> | <a href='_uploads/files/b5fac6c5ce.pdf' target='_blank' class=''>N1.pdf</a> | <a href='_uploads/files/74036873a7.pdf' target='_blank' class=''>N2.pdf</a> | <a href='_uploads/files/86924106d2.pdf' target='_blank' class=''>sk-spoje 2026-09-01.pdf</a> | <a href='_uploads/files/c6baafa364.pdf' target='_blank' class=''>LCP 2026-10-01.pdf</a> | <a href='_uploads/files/9edf188324.pdf' target='_blank' class=''>LZ13 2026-07-01.pdf</a> | <a href='_uploads/files/8618cf1f45.pdf' target='_blank' class=''>LZ22 2026-01-01.pdf</a> | |</p>
+<p><a href='_uploads/files/8552077d3c.pdf' target='_blank' class=''>L01.pdf</a> | <a href='_uploads/files/539a2cba72.pdf' target='_blank' class=''>L02.pdf</a> | <a href='_uploads/files/2728c7fe8e.pdf' target='_blank' class=''>L04.pdf</a> | <a href='_uploads/files/5f67e313a5.pdf' target='_blank' class=''>L05.pdf</a> | <a href='_uploads/files/2b3e2db51c.pdf' target='_blank' class=''>L07.pdf</a> | <a href='_uploads/files/a029fead81.pdf' target='_blank' class=''>L08.pdf</a> | <a href='_uploads/files/ecb1c83ff8.pdf' target='_blank' class=''>L10.pdf</a> | <a href='_uploads/files/36e839de8d.pdf' target='_blank' class=''>L11.pdf</a> | <a href='_uploads/files/891ab44526.pdf' target='_blank' class=''>L12.pdf</a> | <a href='_uploads/files/5bcd44456b.pdf' target='_blank' class=''>L13.pdf</a> | <a href='_uploads/files/b33786c21f.pdf' target='_blank' class=''>L14.pdf</a> | <a href='_uploads/files/2792f95314.pdf' target='_blank' class=''>L15.pdf</a> | <a href='_uploads/files/c06b8895ee.pdf' target='_blank' class=''>L17.pdf</a> | <a href='_uploads/files/36af5e65cf.pdf' target='_blank' class=''>L18.pdf</a> | <a href='_uploads/files/153e0ab825.pdf' target='_blank' class=''>L19.pdf</a> | <a href='_uploads/files/2cce532697.pdf' target='_blank' class=''>L21.pdf</a> | <a href='_uploads/files/046bee47fb.pdf' target='_blank' class=''>L22.pdf</a> | <a href='_uploads/files/920647ed78.pdf' target='_blank' class=''>L23.pdf</a> | <a href='_uploads/files/95703e2550.pdf' target='_blank' class=''>L24.pdf</a> | <a href='_uploads/files/9cd10044f6.pdf' target='_blank' class=''>L26.pdf</a> | <a href='_uploads/files/f181f1ca27.pdf' target='_blank' class=''>L27.pdf</a> | <a href='_uploads/files/3d12723a9b.pdf' target='_blank' class=''>L28.pdf</a> | <a href='_uploads/files/9c5d8cb627.pdf' target='_blank' class=''>L29.pdf</a> | <a href='_uploads/files/72bcc32185.pdf' target='_blank' class=''>L30.pdf</a> | <a href='_uploads/files/7f6ef09bfe.pdf' target='_blank' class=''>L32.pdf</a> | <a href='_uploads/files/f317a25458.pdf' target='_blank' class=''>L33.pdf</a> | <a href='_uploads/files/33088d075e.pdf' target='_blank' class=''>L34.pdf</a> | <a href='_uploads/files/e90c97418c.pdf' target='_blank' class=''>L35.pdf</a> | <a href='_uploads/files/c45de7d1a9.pdf' target='_blank' class=''>L36.pdf</a> | <a href='_uploads/files/496f848383.pdf' target='_blank' class=''>L37.pdf</a> | <a href='_uploads/files/2ec778a756.pdf' target='_blank' class=''>L38.pdf</a> | <a href='_uploads/files/d19beb2d8c.pdf' target='_blank' class=''>L39.pdf</a> | <a href='_uploads/files/7de93a1f06.pdf' target='_blank' class=''>L41.pdf</a> | <a href='_uploads/files/d3cbbfd4ef.pdf' target='_blank' class=''>L42.pdf</a> | <a href='_uploads/files/c9cc3d5744.pdf' target='_blank' class=''>L43.pdf</a> | <a href='_uploads/files/c257097346.pdf' target='_blank' class=''>L44.pdf</a> | <a href='_uploads/files/d174bad61e.pdf' target='_blank' class=''>L45.pdf</a> | <a href='_uploads/files/75a6ce9afa.pdf' target='_blank' class=''>L46.pdf</a> | <a href='_uploads/files/a88cdff3a9.pdf' target='_blank' class=''>N1.pdf</a> | <a href='_uploads/files/31cfb7e23c.pdf' target='_blank' class=''>N2.pdf</a> | <a href='_uploads/files/4b4edfe79e.pdf' target='_blank' class=''>sk-spoje 2026-12-19.pdf</a> | <a href='_uploads/files/a179324ac7.pdf' target='_blank' class=''>LCP 2026-12-19.pdf</a> | | | |</p>
   </div>
 
     </div>
@@ -1022,7 +917,7 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
 
       <!-- banner -->
 
-<iframe class="dp-radius mb-4 mb-lg-5" style="width:100%;aspect-ratio:16/9" src="https://www.youtube.com/embed/3gcMiZtZ2l0?si=YWE9Led4S22ylrav" title="DOD 2026" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe class="dp-radius mb-4 mb-lg-5" style="width:100%;aspect-ratio:16/9" src="https://www.youtube.com/embed/izym9XK8HPk?si=GGSL6Nr5I0qBr7XC"  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       <!-- !banner -->
       <h2 class="h3 fw-semibold mb-4">Predajne cestovných lístkov</h2>
 
@@ -1098,13 +993,14 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
         <div class="col-12 col-lg-3">
           <p class="fw-bold lh-sm">Stiahnite si<br>mobilnú aplikáciu</p>
           <div class="d-flex gap-2 mb-2">
-<a class="dp-app-badge" href="https://presovonline.sk/"  target="_blank"><img src="assets/img/po-sml.png" alt="PrešovOnline"></a>
+              <a class="dp-app-badge" href="https://presovonline.sk/"  target="_blank"><img src="assets/img/po-sml.png" alt="PrešovOnline"></a>
               <a class="dp-app-badge" href="https://www.ubian.sk/mhd-listok"  target="_blank"><img src="assets/img/ubian-sml.png" alt="Ubian"></a>
-              <a class="dp-app-badge" href="https://www.cyril.sk/"  target="_blank"><img src="assets/img/cyril-sml.svg" alt="CYRIL"></a>
+              <a class="dp-app-badge" href="https://mhdpresov.sk/" target="_blank"><img src="assets/img/mhdpresov.png" alt="MHD Prešov"></a>
+              <a class="dp-app-badge" href="https://imhd.sk/" target="_blank"><img src="/assets/img/Logo-imhd-sk.png" alt="imhd.sk"></a>
           </div>
 
-          <a href="/nova-karta" class="d-block  mb-2"><img class="bg-white rounded p-2" src="assets/img/BCK.png" width="230" alt="Nákup BČK cez internet"></a>
-          <a href="/projekteu"><img class="bg-white rounded p-2" src="assets/img/logoOPIIMDVKF.jpg" width="230" alt="Európska únia – Ministerstvo dopravy a výstavby SR"></a>
+          <a href="/nova-karta" class="d-block  mb-2"><img class="bg-white rounded p-2" src="assets/img/BCK.png" width="306" alt="Nákup BČK cez internet"></a>
+          <a href="/projekteu"><img class="bg-white rounded p-2" src="assets/img/logoOPIIMDVKF.jpg" width="306" alt="Európska únia – Ministerstvo dopravy a výstavby SR"></a>
         </div>
       </div>
 
@@ -1131,6 +1027,6 @@ src="https://www.facebook.com/tr?id=847430268281545&ev=PageView&noscript=1"
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/main.js"></script>
-<script type="text/javascript" src="/script.php?script=0,39,,55,50"></script>
+<script type="text/javascript" src="/script.php?script=0,39,,55,60"></script>
 </body>
 </html>

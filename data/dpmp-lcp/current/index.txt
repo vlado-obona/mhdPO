@@ -250,7 +250,7 @@ Cestovné lístky – cenník
 
 JCL a eCL – predajné miesta
 
-eCL – bezkontaktná platba vo vozidlách MHD
+eCL - elektronický CL vo vozidlách MHD.
 
 eCL – daňový doklad a výpis jázd
 
@@ -452,7 +452,7 @@ Cestovné lístky – cenník
 
 JCL a eCL – predajné miesta
 
-eCL – bezkontaktná platba vo vozidlách MHD
+eCL - elektronický CL vo vozidlách MHD.
 
 eCL – daňový doklad a výpis jázd
 
@@ -678,263 +678,57 @@ Nasledujúci
  
  
  
- 
- 
- 
 
 
- 
 
 
- Odkiaľ (Štvrť): 
 
-Centrum
 
- --- Trojica
 
- --- Veľká pošta
 
-Stanica
+ <input type="text" class="form-control dp-place" name="from_txt" value=""
+ data-target="from" data-url="/ajax/ajax_search_place.php"
+ placeholder="Odkiaľ – zastávka alebo štvrť" aria-label="Odkiaľ" autocomplete="off">
 
-Sídlisko III
 
- --- Sídlisko III
 
- --- N. Kráľ. pokoja
 
-Sekčov
 
- --- L. Novomeského
 
- --- Sibírska
 
-Šváby
+ <input type="text" class="form-control dp-place" name="to_txt" value=""
+ data-target="to" data-url="/ajax/ajax_search_place.php"
+ placeholder="Kam – zastávka alebo štvrť" aria-label="Kam" autocomplete="off">
 
-17. novembra
 
-Sídlisko II
 
- --- Obr. mieru
 
- --- M. Čulena
 
- --- Levočská
 
-Nemocnica
 
-Kollárova
 
-Budovateľská
 
-Sabinovská
 
-Solivar
 
-Šebastová
 
-Dúbrava
 
-Petrovanská
 
-Šarišské Lúky
 
-Veľký Šariš
 
-Košická
 
-Delňa
 
-Šidlovec
 
-Rúrky
 
-Širpo
 
-Ľubotice
 
-Kalvária
 
-Kúty
 
-Cemjata
 
-Vydumanec
 
-Malý Šariš
 
-Šalgovík
 
-Fintice
 
-Haniska
 
-Kanaš
-
-Záborské
-
-Bzenov
-
-Teriakovce
-
-Ruská Nová Ves
-
-Surdok
-
-K Surdoku
-
- 
-
-
- 
-
-
-
--- zastávka --
-
-
- 
- 
- 
- 
-
-
- 
-
-
- Kam (Štvrť): 
-
- 
-Centrum
-
- --- Trojica
-
- --- Veľká pošta
-
-Stanica
-
-Sídlisko III
-
- --- Sídlisko III
-
- --- N. Kráľ. pokoja
-
-Sekčov
-
- --- L. Novomeského
-
- --- Sibírska
-
-Šváby
-
-17. novembra
-
-Sídlisko II
-
- --- Obr. mieru
-
- --- M. Čulena
-
- --- Levočská
-
-Nemocnica
-
-Kollárova
-
-Budovateľská
-
-Sabinovská
-
-Solivar
-
-Šebastová
-
-Dúbrava
-
-Petrovanská
-
-Šarišské Lúky
-
-Veľký Šariš
-
-Košická
-
-Delňa
-
-Šidlovec
-
-Rúrky
-
-Širpo
-
-Ľubotice
-
-Kalvária
-
-Kúty
-
-Cemjata
-
-Vydumanec
-
-Malý Šariš
-
-Šalgovík
-
-Fintice
-
-Haniska
-
-Kanaš
-
-Záborské
-
-Bzenov
-
-Teriakovce
-
-Ruská Nová Ves
-
-Surdok
-
-K Surdoku
-
- 
-
- 
- 
-
-
-
--- zastávka --
-
-
- 
- 
- 
- 
-
-
-
-Pracovný deň
-
-Pracovný deň - prázdniny
-
-Sobota, nedeľa, sviatok
-
-
- 
- 
-
-
- 
- 
- 
- 
- 
-
- 
- 
- 
 
  
  
@@ -1000,32 +794,40 @@ Aktuálne informácie
 
 
 
-24. 9. 2026
-Zmeny v cestovných poriadkoch 23 spojov MHD – od 1. októbra 2026!
+21. 12. 2026
+Premávka MHD počas vianočných sviatkov od 23. decembra 2026 do 8. januára 2027
 
 
 
 
 
 
-30. 8. 2026
-Neobsluhovaná zastávka Ihrisko od 1.9.2026
+21. 12. 2026
+NOVÉ OTVÁRACIE HODINY PREDAJNÍ CESTOVNÝCH LÍSTKOV od 1. 1. 2027
 
 
 
 
 
 
-3. 6. 2026
-PREDAJŇA CL NA NOVOM MIESTE Stanica SAD – Košická 2 už otvorená!
+18. 12. 2026
+ZMENA OTVÁRACÍCH HODÍN V PREDAJNIACH CESTOVNÝCH LÍSTKOV 31.12.2026!
 
 
 
 
 
 
-8. 10. 2025
-Uzavretý most Jána Pavla II. od 13.10.2025
+14. 12. 2026
+Obnova premávky po moste pápeža Františka od soboty 19.12.2026!
+
+
+
+
+
+
+5. 12. 2026
+Zmeny cestovných poriadkov od 13. decembra 2026!
 
 
 
@@ -1037,10 +839,10 @@ Uzavretý most Jána Pavla II. od 13.10.2025
 
 
 
+Stiahnite si mobilnú aplikáciu
 
 
-Stiahnite si
-mobilnú aplikáciu
+
 
 
 
@@ -1174,6 +976,91 @@ Všetky správy
 
 
  
+
+
+
+
+Charitatívny autobus opäť pomohol ľuďom v núdzi
+
+Do ulíc Prešova sa vratil Charitatívny autobus. Vo štvrtok 17. decembra 2026 sa na troch miestach v meste uskutočnila predvianočná zbierka trvanlivých potravín, hygienických potrieb a čistiacich prostriedkov. Dopravný podnik mesta Prešov pripravil zbierku v spolupráci s Gréckokatolíckou charitou Prešov.
+
+
+
+ čítať viac 
+
+
+
+
+
+
+
+
+
+
+Dočasne znížené ceny cestovných lístkov na MHD končia 30.11.2026. Automaty budú v pondelok postupne mimo prevádzky
+
+Možnosť zakúpiť si cestovné lístky na prešovskú MHD za dočasne znížené ceny sa končí. Posledný deň, počas ktorého budú zľavy v platnosti bude 30. november 2026. Od utorka 1. decembra budú platiť pôvodné ceny cestovných lístkov. Cestujúci, ktorí plánujú cestovať 30.11. si môžu zakúpiť lístok v predstihu
+
+
+
+ čítať viac 
+
+
+
+
+
+
+
+
+
+
+Jazdu vo Vianočnom buse si vyskúšal aj Mikuláš - 6. decembra 2026
+
+Dopravný podnik mesta Prešov aj tento rok pozval malých aj veľkých cestujúcich na Mikulášske jazdy. V nedeľu 6.12.2026 vyrazil Mikuláš s anjelom a čertom do ulíc mesta vo sviatočne vyzdobenom trolejbuse. Tento rok ich cestujúci stretli na vybraných pravidelných spojoch liniek č. 4 a 8.
+
+
+
+ čítať viac 
+
+
+
+
+
+
+
+
+
+
+DPMP po prvýkrát ukázal Vianočný bus
+
+Dopravný podnik mesta Prešov vypravil v nedeľu 15. novembra 2026 do prešovských ulíc historicky prvý Vianočný bus. Sviatočne vyzdobený trolejbus bude premávať na linkách č. 4, 8 a 38 až do 17. januára 2027. Na jazdu stačí bežný cestovný lístok, keďže vo Vianočnom buse platí štandardná tarifa MHD v Prešove.
+
+
+
+ čítať viac 
+
+
+
+
+
+
+
+
+
+
+Lacnejšie cestovanie v prešovskej MHD pokračuje aj v novembri. Znížené ceny budú platiť do konca mesiaca
+
+Cestujúci v prešovskej mestskej hromadnej doprave budú môcť aj v druhej polovici novembra využívať znížené cestovné. Mesto Prešov sa rozhodlo predĺžiť dočasnú úpravu cien na základe uznesenia vlády SR č. 474/2026. Od 11. do 30. novembra 2026 tak zostane základné cestovné na úrovni zľavneného cestovného. Ceny lístkov sa oproti predchádzajúcej úprave nemenia.
+
+
+
+ čítať viac 
+
+
+
+
+
+
 
 
 
@@ -1419,91 +1306,6 @@ Na vybraných zastávkach MHD prebieha plánovaná údržba a čistenie označn�
 Veľkonočná pátračka v prešovskej MHD priniesla zábavu a atraktívne ceny
 
 Dopravný podnik mesta Prešov pripravil interaktívnu súťaž „Veľkonočná pátračka v MHD“, ktorá ľuďom spríjemní všedné jazdy v autobusoch či trolejbusoch. V termíne od 30.3 do 6.4.2026 čaká cestujúcich spojenie zábavy a moderných technológií, pričom v hre sú ceny v hodnote viac ako 1 000 eur.
-
-
-
- čítať viac 
-
-
-
-
-
-
-
-
-
-
-DPMP zrealizoval veľkonočnú výtvarnú súťaž
-
-Dopravný podnik mesta Prešov pripravil veľkonočnú súťaž s názvom „Namaľuj si svoju jazdu“, ktorá trvala od 10. 3. do 20. 3. 2026. Súťaž bola určená pre deti, ktorých úlohou bolo nakresliť alebo namaľovať, ako si predstavovali veľkonočné tradície v spojení s mestskou hromadnou
-
-
-
- čítať viac 
-
-
-
-
-
-
-
-
-
-
-Do flotily DPMP pribudlo 5 mestských autobusov MAN
-
-Dopravný podnik mesta Prešov rozširuje svoj vozový park. Od spoločnosti MAN Truck & Bus Slovakia s.r.o. si prenajal 5 nízkopodlažných autobusov, ktoré sa už nachádzajú v depe. Aktuálne prebieha proces informačno-tarifného dovybavenia týchto vozidiel, pričom prvý z pätice autobusov bude 7.3.2026 zaradený do ostrej prevádzky.
-
-
-
- čítať viac 
-
-
-
-
-
-
-
-
-
-
-Voňavé jazdy s karafiátmi v MHD spríjemnili dámam cestovanie počas MDŽ
-
-Dopravný podnik mesta Prešov pripravil pri príležitosti Medzinárodného dňa žien voňavé prekvapenie pre dámy. V nedeľu 8. 3. 2026 mohli cestujúci na vybraných linkách MHD stretnúť džentlmena vo fraku, ktorý ženám rozdával karafiáty.
-
-
-
- čítať viac 
-
-
-
-
-
-
-
-
-
-
-Začína sa druhá etapa výmeny prístreškov MHD
-
-V meste Prešov bude od 2.3.2026 pokračovať postupná výmena zastávkových prístreškov MHD. Cieľom je zlepšiť komfort, bezpečnosť a celkové podmienky pre cestujúcich, ktorí využívajú MHD. Historicky najrozsiahlejšia výmena prístreškov na zastávkach MHD v Prešove odštartovala ešte v roku 2025, pričom v prvej fáze ich mesto vymenilo 33. V prvej polovici roka 2026 pribudne ďalších 26 nových prístreškov. 
-
-
-
- čítať viac 
-
-
-
-
-
-
-
-
-
-
-Cestovné poriadky MHD v Prešove sú dostupné už aj na Mapách Google
-
-Dopravný podnik mesta Prešov integroval cestovné poriadky do globálne využívanej platformy. Cestujúci odteraz môžu pohodlne vyhľadávať spoje jednotlivých liniek a jednoducho plánovať svoje cesty prostredníctvom mestskej hromadnej dopravy priamo v aplikácii Mapy Google (Google Maps).
 
 
 
@@ -1968,6 +1770,7 @@ UT, ŠT
 
 Stiahnite si
 mobilnú aplikáciu
+
 
 
 
