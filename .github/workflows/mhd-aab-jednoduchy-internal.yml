@@ -24,6 +24,8 @@ name: Android – jednoduchý režim do interného testovania (Play)
 #   testovania) – produkčné vydanie má vlastné AAB z main.
 # Jednorazové: spustí sa pri zmene tohto súboru na vetve jednoduchy-rezim
 # (commit BEZ [skip ci]); po behu sa súbor z vetvy zmaže.
+# Spustenie 23. 12. 2026: Vlado 22. 12. „A“ – vetva so zlúčeným main (1.7.6, feed 1388),
+# Play 1.7.5 schválená 20. 12., nič v kontrole.
 on:
   push:
     branches: [jednoduchy-rezim]
