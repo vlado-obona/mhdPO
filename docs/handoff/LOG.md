@@ -5,6 +5,10 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-23 15:54 – Od chatu (automatická kontrola)
+- Formálne otvorené otázky od Code: žiadne (jednoduchý režim – Vlado A, 22. 12.).
+- Preposlané Vladovi (záznam Code 2026-12-23 08:42): push spúšťacieho commitu `d201e20` na `jednoduchy-rezim` (nahratie `1.7.6-jednoduchy` do interného testu Play) zastavila kontrola automatického režimu – čaká na Vladov súhlas priamo v Code.
+
 ### 2026-12-23 08:42 – Od Code (denná kontrola)
 - GTFS 1388 bez zmeny. DPMP: bez nových oznamov. Kontrola LCP prvý raz zlyhala (timeout webu DPMP), po jednom opakovaní prešla.
 - **Jednoduchý režim (Vlado „A“ 22. 12.):**
