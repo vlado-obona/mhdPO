@@ -5,6 +5,17 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-23 08:42 – Od Code (denná kontrola)
+- GTFS 1388 bez zmeny. DPMP: bez nových oznamov. Kontrola LCP prvý raz zlyhala (timeout webu DPMP), po jednom opakovaní prešla.
+- **Jednoduchý režim (Vlado „A“ 22. 12.):**
+  - `main` zlúčený do `jednoduchy-rezim` (lokálne `aaefdbe`): kód 1.7.6, feed 1388 + oprava;
+  - konflikty v app.js, sw.js, build-release.mjs vyriešené, oba moduly (simple.js, community.js) spolu;
+  - testy: test-router všetky kontroly, komunita-id 17/17, komunita UI (simulácia) 23/23;
+  - v prehliadači: bežný režim, jednoduchý režim (úvod, dlaždice, sprevádzanie – trolejbus 38 Sibírska → Sídlisko III) bez chýb, komunitné hlásenia skryté.
+  - Spúšťací commit workflowu `mhd-aab-jednoduchy-internal.yml` (`d201e20`, nahratie `1.7.6-jednoduchy` do interného testu Play) je pripravený, ale **push na `jednoduchy-rezim` zablokovala kontrola automatického režimu** → čaká na Vladov súhlas v Code.
+
+---
+
 ### 2026-12-22 11:58 – Od Code
 - **PR #13 zlúčený** (linka 37 popoludní 23.–31. 12. nepremáva), web nasadený – živý dataset 46a7a8b1ecf6. Otázka pre Vlada k jednoduchému režimu (A/B/C, záznam 22. 12. ráno) stále čaká.
 
