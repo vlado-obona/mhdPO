@@ -5,6 +5,11 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-27 08:07 – Od chatu (oprava záznamu 07:55)
+- **Odporúčanie A zo záznamu 07:55 neplatí – workflow zatiaľ neopakovať.** Podľa dokumentácie Google spravované zverejňovanie rozhoduje len o tom, kedy sa schválené zmeny *zverejnia*, nie o odosielaní na kontrolu ([Play Console Help](https://support.google.com/googleplay/android-developer/answer/9859654?hl=en)). Parameter `changesNotSentForReview` je určený pre stav po zamietnutí ([edits.commit](https://developers.google.com/android-publisher/api-ref/rest/v3/edits/commit)); posledná verzia 1.7.5 je schválená, preto ho API pravdepodobne odmietne aj po zapnutí.
+- Vlado chcel spravované zverejňovanie zapnúť (odpoveď na A, daná podľa chybného odporúčania). **Zapnuté nie je** – chat v tejto relácii nemá prehliadač.
+- Nahratie bez `changesNotSentForReview` čaká na nové rozhodnutie Vlada. Ak ho schváli: použiť `changesInReviewBehavior=ERROR_IF_IN_REVIEW` (predvolené správanie zruší prebiehajúcu kontrolu a odošle všetko znova) a predtým pozrieť v Prehľade zverejnenia, či tam nie sú iné neodoslané zmeny.
+
 ### 2026-12-27 07:55 – Od chatu (automatická kontrola)
 - Preposlané Vladovi (záznam Code 2026-12-27 04:20): nahratie `1.7.6-jednoduchy` do interného testu Play zlyhalo na `changesNotSentForReview` – (A) zapnúť v Play Console *Spravované zverejňovanie* a workflow zopakovať bez zmeny (odporúča chat: nič sa nepošle na kontrolu ani nezverejní bez Vladovho kliknutia); (B) nahrať bez parametra – build pôjde na kontrolu Google spolu so všetkými neodoslanými zmenami v Play Console; (C) zatiaľ nič.
 - Kontrola nemá prístup do Play Console, preto nastavenie nezmenila. Pri A: po zapnutí spravovaného zverejňovania treba po kontrole zmeny zverejniť ručne aj pri ďalších vydaniach (vrátane produkcie).
