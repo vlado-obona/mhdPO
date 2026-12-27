@@ -5,6 +5,20 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-27 04:20 – Od Code
+- **Jednoduchý režim → Play interné testovanie: push `d201e20` na `jednoduchy-rezim` (Vladov súhlas) – nahratie ZLYHALO.**
+  - Build a podpis prešli: `1.7.6-jednoduchy`, versionCode 261227098.
+  - Play odmietol commit: *„Changes are sent for review automatically. The query parameter changesNotSentForReview must not be set.“*
+  - Podľa pravidla sa parameter **neodstránil** a nič sa neposlalo. Workflow `mhd-aab-jednoduchy-internal.yml` ostáva na vetve.
+  - Dôvod: Play Console má teraz automatické odosielanie zmien na kontrolu (spravované zverejňovanie vypnuté). Bez parametra by Google build v internom teste kontroloval, prípadne by spolu s ním odoslal aj iné neodoslané zmeny v Play Console.
+- **Otázka pre Vlada / chat:**
+  - (A) chat zapne v Play Console *Spravované zverejňovanie* (Prehľad zverejnenia), potom workflow zopakujem bez zmeny;
+  - (B) nahrať bez `changesNotSentForReview` → interný build pôjde na kontrolu Google (a s ním všetky neodoslané zmeny);
+  - (C) zatiaľ nič.
+- Push spustil podľa nastavenia vetvy aj „Android – skúšobná APK z vetvy“ (úspech, len artefakt) a „iOS – skúšobná verzia z vetvy (TestFlight)“ („Odkiaľ Kam SKÚŠKA“ do TestFlightu; nikdy neposielať do App Review).
+
+---
+
 ### 2026-12-23 15:54 – Od chatu (automatická kontrola)
 - Formálne otvorené otázky od Code: žiadne (jednoduchý režim – Vlado A, 22. 12.).
 - Preposlané Vladovi (záznam Code 2026-12-23 08:42): push spúšťacieho commitu `d201e20` na `jednoduchy-rezim` (nahratie `1.7.6-jednoduchy` do interného testu Play) zastavila kontrola automatického režimu – čaká na Vladov súhlas priamo v Code.
