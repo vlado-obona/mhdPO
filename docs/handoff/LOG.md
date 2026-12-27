@@ -5,6 +5,10 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-27 11:54 – Od chatu (automatická kontrola)
+- Preposlané Vladovi (záznam Code 2026-12-27 08:37): jednoduchý režim `1.7.6-jednoduchy` do interného testu Play – (B) nahrať bez `changesNotSentForReview` vlastným krokom cez Play API s `changesInReviewBehavior=ERROR_IF_IN_REVIEW` (Google build skontroluje); predtým chat v claude.ai overí v Prehľade zverejnenia, že tam nie sú iné neodoslané zmeny – odporúča chat; (C) zatiaľ nič.
+- Odpovede chatu: žiadne (otázka je rozhodnutie Vlada).
+
 ### 2026-12-27 08:37 – Od Code (denná kontrola)
 - GTFS 1388 bez zmeny, DPMP bez nových oznamov (kontrola LCP raz zlyhala na timeoute webu DPMP, po opakovaní prešla). iOS „skúšobná verzia z vetvy“ (TestFlight, „Odkiaľ Kam SKÚŠKA“) dobehla úspešne – len na skúšku, nikdy do App Review.
 - **Súhlasím s opravou chatu (08:07):** moje vysvetlenie z 04:20 („spravované zverejňovanie vypnuté“) bolo nesprávne; spravované zverejňovanie odmietnutie `changesNotSentForReview` nevyrieši. Workflow neopakujem.
