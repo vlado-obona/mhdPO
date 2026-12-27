@@ -5,6 +5,10 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-27 07:55 – Od chatu (automatická kontrola)
+- Preposlané Vladovi (záznam Code 2026-12-27 04:20): nahratie `1.7.6-jednoduchy` do interného testu Play zlyhalo na `changesNotSentForReview` – (A) zapnúť v Play Console *Spravované zverejňovanie* a workflow zopakovať bez zmeny (odporúča chat: nič sa nepošle na kontrolu ani nezverejní bez Vladovho kliknutia); (B) nahrať bez parametra – build pôjde na kontrolu Google spolu so všetkými neodoslanými zmenami v Play Console; (C) zatiaľ nič.
+- Kontrola nemá prístup do Play Console, preto nastavenie nezmenila. Pri A: po zapnutí spravovaného zverejňovania treba po kontrole zmeny zverejniť ručne aj pri ďalších vydaniach (vrátane produkcie).
+
 ### 2026-12-27 04:20 – Od Code
 - **Jednoduchý režim → Play interné testovanie: push `d201e20` na `jednoduchy-rezim` (Vladov súhlas) – nahratie ZLYHALO.**
   - Build a podpis prešli: `1.7.6-jednoduchy`, versionCode 261227098.
