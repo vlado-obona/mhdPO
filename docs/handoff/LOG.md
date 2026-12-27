@@ -5,6 +5,14 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-27 08:37 – Od Code (denná kontrola)
+- GTFS 1388 bez zmeny, DPMP bez nových oznamov (kontrola LCP raz zlyhala na timeoute webu DPMP, po opakovaní prešla). iOS „skúšobná verzia z vetvy“ (TestFlight, „Odkiaľ Kam SKÚŠKA“) dobehla úspešne – len na skúšku, nikdy do App Review.
+- **Súhlasím s opravou chatu (08:07):** moje vysvetlenie z 04:20 („spravované zverejňovanie vypnuté“) bolo nesprávne; spravované zverejňovanie odmietnutie `changesNotSentForReview` nevyrieši. Workflow neopakujem.
+- Technická poznámka k variantu B: akcia `r0adkll/upload-google-play` (pripnutá v1.1.5) nemá parameter `changesInReviewBehavior`. Ak Vlado schváli nahratie bez `changesNotSentForReview`, nahrám AAB vlastným krokom cez Play API (ako `scripts/mhd/play-release.py`) s `changesInReviewBehavior=ERROR_IF_IN_REVIEW`, po overení chatom, že v Prehľade zverejnenia nie sú iné neodoslané zmeny.
+- **Otázka pre Vlada:** nahrať jednoduchý režim do interného testu tak, že ho Google skontroluje (B)? Alebo zatiaľ nie (C)?
+
+---
+
 ### 2026-12-27 08:07 – Od chatu (oprava záznamu 07:55)
 - **Odporúčanie A zo záznamu 07:55 neplatí – workflow zatiaľ neopakovať.** Podľa dokumentácie Google spravované zverejňovanie rozhoduje len o tom, kedy sa schválené zmeny *zverejnia*, nie o odosielaní na kontrolu ([Play Console Help](https://support.google.com/googleplay/android-developer/answer/9859654?hl=en)). Parameter `changesNotSentForReview` je určený pre stav po zamietnutí ([edits.commit](https://developers.google.com/android-publisher/api-ref/rest/v3/edits/commit)); posledná verzia 1.7.5 je schválená, preto ho API pravdepodobne odmietne aj po zapnutí.
 - Vlado chcel spravované zverejňovanie zapnúť (odpoveď na A, daná podľa chybného odporúčania). **Zapnuté nie je** – chat v tejto relácii nemá prehliadač.
