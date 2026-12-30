@@ -16,37 +16,55 @@ adb('install', '-r', apk);
 for (const p of ['ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'POST_NOTIFICATIONS']) { try { adb('shell', 'pm', 'grant', pkg, `android.permission.${p}`); } catch {} }
 try { adb('emu', 'geo', 'fix', '21.27244', '49.001011'); } catch {}
 adb('logcat', '-c');
-adb('shell', 'am', 'start', '-W', '-n', `${pkg}/sk.operatorsystem.mhdpresov.MainActivity`);
-
-// WebView → CDP
-let ws;
-for (let i = 0; i < 40 && !ws; i++) {
-  await sleep(1500);
-  try {
-    const pid = adb('shell', 'pidof', pkg).trim();
-    adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
-    ws = (await (await fetch('http://127.0.0.1:9333/json')).json()).find((t) => t.type === 'page')?.webSocketDebuggerUrl;
-  } catch {}
-}
-ck(!!ws, 'appka beží a WebView odpovedá');
 const logcat = () => adb('logcat', '-d', '-v', 'brief');
-if (!ws) { console.log(logcat().split('\n').filter((l) => /AndroidRuntime|FATAL|chromium/.test(l)).slice(-60).join('\n')); process.exit(1); }
-const sock = new WebSocket(ws);
-await new Promise((r, j) => { sock.onopen = r; sock.onerror = j; });
-let id = 0; const wait = new Map(); const jsErrs = [];
-sock.onmessage = (e) => {
-  const m = JSON.parse(e.data);
-  if (m.id) { wait.get(m.id)?.(m); wait.delete(m.id); }
-  if (m.method === 'Runtime.exceptionThrown') jsErrs.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
-};
-const cdp = (method, params = {}) => new Promise((r) => { wait.set(++id, r); sock.send(JSON.stringify({ id, method, params })); });
+let sock, id = 0, spadla = 0; const wait = new Map(); const jsErrs = [];
+
+// spustí appku a pripojí sa na jej WebView (CDP)
+async function connect() {
+  adb('shell', 'am', 'start', '-W', '-n', `${pkg}/sk.operatorsystem.mhdpresov.MainActivity`);
+  let ws;
+  for (let i = 0; i < 40 && !ws; i++) {
+    await sleep(1500);
+    try {
+      const pid = adb('shell', 'pidof', pkg).trim();
+      adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
+      ws = (await (await fetch('http://127.0.0.1:9333/json')).json()).find((t) => t.type === 'page')?.webSocketDebuggerUrl;
+    } catch {}
+  }
+  if (!ws) return false;
+  sock = new WebSocket(ws);
+  await new Promise((r, j) => { sock.onopen = r; sock.onerror = j; });
+  sock.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.id) { wait.get(m.id)?.(m); wait.delete(m.id); }
+    if (m.method === 'Runtime.exceptionThrown') jsErrs.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+  };
+  // spojenie zaniklo = appka alebo WebView skončili → volania hneď zlyhajú, nečaká sa na timeout
+  sock.onclose = () => { for (const r of wait.values()) r({ closed: 1 }); wait.clear(); };
+  await cdp('Runtime.enable');
+  await sleep(4000);
+  return true;
+}
+const cdp = (method, params = {}) => new Promise((r) => {
+  if (sock.readyState !== 1) return r({ closed: 1 });
+  wait.set(++id, r); sock.send(JSON.stringify({ id, method, params }));
+});
+function dumpCrash() {
+  let pid = ''; try { pid = adb('shell', 'pidof', pkg).trim(); } catch {}
+  console.log(`  !! spojenie s appkou zaniklo (pid teraz: ${pid || 'žiadny – proces skončil'})`);
+  console.log(adb('logcat', '-b', 'crash', '-d', '-v', 'brief').split('\n').slice(-60).join('\n'));
+  console.log(logcat().split('\n').filter((l) => /AndroidRuntime|DEBUG|lowmemorykiller|lmkd|am_kill|Process .*(died|exited)|Killing|ANR|Capacitor|chromium|render/i.test(l)).slice(-50).join('\n'));
+}
 const ev = async (expression) => {
+  if (sock.readyState !== 1 && !(await connect())) return { __err: 'appka sa nedá znovu spustiť' };
   const r = await Promise.race([cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }), sleep(45000).then(() => ({ timeout: 1 }))]);
   if (r.timeout) return { __err: 'timeout' };
+  if (r.closed) { spadla++; dumpCrash(); return { __err: 'appka počas volania skončila' }; }
   return r.result?.exceptionDetails ? { __err: r.result.exceptionDetails.exception?.description || 'výnimka' } : r.result?.result?.value;
 };
-await cdp('Runtime.enable');
-await sleep(4000);
+const beziOk = await connect();
+ck(beziOk, 'appka beží a WebView odpovedá');
+if (!beziOk) { dumpCrash(); process.exit(1); }
 
 ck(await ev(`Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android'`) === true, 'most Capacitor (natívna platforma)');
 ck(await ev(`document.querySelectorAll('#favs .fav').length`) > 0, 'úvodná obrazovka s cieľmi');
@@ -56,7 +74,7 @@ const res = await ev(`(async () => {
   const w = (ms) => new Promise((r) => setTimeout(r, ms));
   for (const [i, s, v] of [['fromInput', 'fromSuggest', 'Sibírska'], ['toInput', 'toSuggest', 'Sídlisko III']]) {
     const el = document.getElementById(i); el.focus(); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); await w(900);
-    document.querySelector('#' + s + ' button').click(); await w(300);
+    document.querySelector('#' + s + ' button').dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true })); await w(300);
   }
   document.getElementById('searchBtn').click();
   for (let k = 0; k < 40 && !document.querySelector('#results .journey'); k++) await w(500);
@@ -91,9 +109,9 @@ ck(r?.delivered?.includes(7301), 'naplánovaná notifikácia prišla', r);
 r = await call('Haptics', 'impact', { style: 'HEAVY' }); ck(okCall(r), 'Haptics.impact', r);
 r = await call('KeepAwake', 'keepAwake'); ck(okCall(r), 'KeepAwake.keepAwake', r);
 r = await call('TextToSpeech', 'getSupportedLanguages'); ck(okCall(r), 'TextToSpeech.getSupportedLanguages', r);
-r = await call('NativePurchases', 'isBillingSupported'); ck(!r?.missing && !/not implemented/i.test(r?.err || ''), `NativePurchases.isBillingSupported (${JSON.stringify(r?.ok ?? r?.err)})`, r);
+r = await call('NativePurchases', 'isBillingSupported'); ck(!r?.missing && !r?.__err && !/not implemented/i.test(r?.err || ''), `NativePurchases.isBillingSupported (${JSON.stringify(r?.ok ?? r?.err)})`, r);
 r = await call('NativePurchases', 'getProducts', { productIdentifiers: ['odkialkam_plus3_mesacne'], productType: 'subs' }); ck(!r?.missing && !r?.__err && !/not implemented|NoSuch|ClassNotFound/i.test(r?.err || ''), `NativePurchases.getProducts odpovedá (${(r?.err || 'ok').slice(0, 80)})`, r);
-r = await call('WidgetBridge', 'update', { data: JSON.stringify({ plus: true }) }); ck(!r?.missing && !/not implemented/i.test(r?.err || ''), 'WidgetBridge.update', r);
+r = await call('WidgetBridge', 'update', { data: JSON.stringify({ plus: true }) }); ck(!r?.missing && !r?.__err && !/not implemented/i.test(r?.err || ''), 'WidgetBridge.update', r);
 r = await call('TripTracker', 'getState'); ck(okCall(r), 'TripTracker.getState', r);
 ck(adb('shell', 'dumpsys', 'appwidget').includes(`${pkg}/sk.operatorsystem.mhdpresov.NextBusWidget`), 'widget je v systéme zaregistrovaný');
 
@@ -108,9 +126,10 @@ ck(/TripTrackerService/.test(svc) && /isForeground=true/.test(svc), 'sledovanie 
 
 const shot = await cdp('Page.captureScreenshot', { format: 'png' });
 if (shot.result?.data) writeFileSync('r8-appka.png', Buffer.from(shot.result.data, 'base64'));
+ck(spadla === 0, `appka počas skúšky ani raz neskončila (${spadla}×)`);
 ck(jsErrs.length === 0, 'žiadna chyba JavaScriptu', jsErrs);
 const bad = logcat().split('\n').filter((l) => /FATAL EXCEPTION|ClassNotFoundException|NoSuchMethod(Error|Exception)|NoSuchField(Error|Exception)|NoClassDefFoundError|VerifyError|AbstractMethodError|Resources\$NotFoundException/.test(l) && !/sslpinning/i.test(l));
-const mine = adb('shell', 'pidof', pkg).trim();
+let mine = ''; try { mine = adb('shell', 'pidof', pkg).trim(); } catch {}
 const badMine = bad.filter((l) => l.includes(`(${mine.padStart(5)})`) || l.includes(pkg));
 ck(!!mine && badMine.length === 0, 'žiadny pád ani chýbajúca trieda v logu appky', badMine.slice(0, 10));
 console.log(`\n${n - fails}/${n} OK`);
