@@ -1305,7 +1305,9 @@ let plusChecked = 0;
 let prefs = { dark: false };
 const purchasesApi = () => window.Capacitor?.Plugins?.NativePurchases;
 const plusPlatform = () => (window.Capacitor?.isNativePlatform?.() ? window.Capacitor.getPlatform() : 'web');
-const canBuyPlus = () => ['android', 'ios'].includes(plusPlatform()) && !!purchasesApi();
+// APK na priamu inštaláciu (GitHub) má iný balíček než appka v Google Play — nákupy v ňom nie sú
+const isApkBuild = () => !!window.__APK__;
+const canBuyPlus = () => ['android', 'ios'].includes(plusPlatform()) && !!purchasesApi() && !isApkBuild();
 // texty podľa obchodu — v appke pre iPhone sa nespomína Google ani Android (App Store 2.3.10)
 const plusStore = () => (plusPlatform() === 'ios'
   ? { name: 'App Store', acct: 'Apple účet', acct2: 'Apple účtu' }
@@ -1376,7 +1378,9 @@ function renderPlusDlg() {
   const restore = $('plusRestore'), manage = $('plusManage');
   if (restore) restore.hidden = !can;
   if (manage) manage.hidden = !can || plusLegacy;
-  if (!can && !plus && !$('plusMsg').textContent) $('plusMsg').textContent = 'Plus sa dá predplatiť v mobilnej aplikácii Odkiaľ Kam.';
+  if (!can && !plus && !$('plusMsg').textContent) $('plusMsg').textContent = isApkBuild()
+    ? 'Toto je APK na priamu inštaláciu. Plus sa dá predplatiť len v appke Odkiaľ Kam z Google Play.'
+    : 'Plus sa dá predplatiť v mobilnej aplikácii Odkiaľ Kam.';
 }
 // overenie v obchode (funguje aj bez internetu z vyrovnávacej pamäte Play / StoreKit)
 async function refreshPlus() {

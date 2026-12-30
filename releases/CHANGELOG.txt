@@ -4,7 +4,9 @@ Popis zmien jednotlivých verzií
 ================================================================
 
 Súbory každej verzie (od v1.2.2 s verziou v názve):
-  mhd-presov-vX.Y.Z.apk         Android aplikácia (všetko zabalené vnútri)
+  mhd-presov-vX.Y.Z.apk         Android aplikácia (všetko zabalené vnútri);
+                                od v1.7.6 „Odkiaľ Kam APK“ – samostatná appka
+                                vedľa verzie z Google Play, bez nákupu Plus
   mhd-presov-vX.Y.Z.aab         Android balík pre Google Play (od v1.3.3)
   mhd-presov-vX.Y.Z.html        appka v jednom súbore (iPhone/PC — otvor v prehliadači)
   mhd-presov-vX.Y.Z-ios.ipa     iOS balík (podpis cez Sideloadly/AltStore)
@@ -13,20 +15,23 @@ Od v1.4.0 sú súbory v GitHub Releases repozitára vlado-obona/mhdPO.
 Dáta: oficiálne cestovné poriadky DPMP (GTFS, vydavateľ R&G PLUS),
 od v1.3.0 doplnené o zmeny vyhlásené DPMP (oznam + linkové CP v PDF).
 Aktuálne obdobie platnosti: 13. 12. 2026 – 30. 6. 2027. Nové CP DPMP
-od 13. 12. 2026 (GTFS DPMP 1387 do 31. 12. vrátane vianočných dní;
-od 19. 12. linky 27 a 43 opäť cez most na Jána Pavla II.), od 1. 1.
-2027 bežný CP – vo sviatky nedeľný, cez prázdniny prázdninový. Po
+od 13. 12. 2026 (GTFS DPMP 1388 od 19. 12. do 31. 3. 2027; linky 27
+a 43 opäť cez most na Jána Pavla II.), od 1. 4. 2027 bežný CP – vo
+sviatky nedeľný, cez prázdniny prázdninový. Po
 vydaní nových cestovných poriadkov treba stiahnuť novú verziu
 aplikácie.
 
 ----------------------------------------------------------------
-v1.7.6  (17. 12. 2026)
+v1.7.6  (30. 12. 2026)
 ----------------------------------------------------------------
 - Odkiaľ Kam Plus je mesačné predplatné v dvoch úrovniach: Plus 3
   (3 rýchle ciele a tmavý režim) a Plus 6 (6 rýchlych cieľov a tmavý
   režim). Kto si Plus kúpil jednorazovo, má ho naďalej natrvalo.
 - V okne Plus je cena a obdobie každej úrovne, Obnoviť nákupy
   a Spravovať predplatné.
+- Najnovšie cestovné poriadky DPMP (od 19. 12. 2026, bežný CP do
+  30. 6. 2027).
+- Android: appka je menšia.
 
 ----------------------------------------------------------------
 v1.7.5  (25. 11. 2026)

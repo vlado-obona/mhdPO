@@ -32,6 +32,8 @@ Stav k 5. 10. 2026 14:50 (súhrn z Play Console). Neobsahuje žiadne heslá ani 
 
 ## Automatické vydávanie (Vlado len schvaľuje)
 1. Build (workflow „Android (APK + AAB)“) nahrá AAB do **interného testovania** (status completed → testeri ho majú hneď). Potrebuje secret `PLAY_SERVICE_ACCOUNT_JSON`.
+   - Od 1.7.6 nahráva `scripts/mhd/play-upload.py` cez Play API. `changesNotSentForReview` Play po schválení 1.7.5 odmieta, zmeny idú na kontrolu Googlu samy. Commit má `changesInReviewBehavior=ERROR_IF_IN_REVIEW`: keď je už niečo v kontrole, nahratie skončí chybou a prebiehajúca kontrola sa nezruší.
+   - **Pred nahratím pozri Play Console → Prehľad zverejnenia**: spolu s verziou odídu na kontrolu aj všetky iné neodoslané zmeny.
 2. Job **„produkcia“** potom čaká na schválenie v GitHub prostredí `produkcia` (povinný schvaľovateľ vlado-obona). Príde e-mail / notifikácia v appke GitHub → **Review deployments → Approve**.
 3. Po schválení `scripts/mhd/play-release.py` vydá to isté AAB (rovnaký versionCode) do **produkcie** s poznámkami z CHANGELOG → Google ho skontroluje a zverejní.
    - Ak je v Play Console zapnuté „Spravované zverejňovanie“, vydanie sa len pripraví a odošle sa v Play Console.
@@ -50,7 +52,8 @@ Stav k 5. 10. 2026 14:50 (súhrn z Play Console). Neobsahuje žiadne heslá ani 
 - **Poznámky k vydaniu** („Čo je nové“): jazykový tag **`sk`** (Play odmieta `sk-SK`), max. 500 znakov – workflow ich berie z `releases/CHANGELOG.txt`.
 - Android workflow po builde nahrá AAB do **interného testovania** cez servisný účet (secret `PLAY_SERVICE_ACCOUNT_JSON`). Bez secretu sa krok preskočí.
 - Do produkcie: po schválení v GitHube automaticky (pozri vyššie), alebo ručne Play Console → Interné testovanie → Propagovať vydanie.
-- R8/ProGuard nie je zapnutý (Capacitor release bez minifikácie), preto `mapping.txt` neexistuje – upozornenie Play na chýbajúci súbor je len informačné (pády v Android vitals budú čitateľné aj bez neho).
+- **R8 (zmenšenie kódu) je zapnutý od 1.7.6**: `scripts/mhd/android-project.sh`, vlastné pravidlá `android-native/proguard-rules.pro` (pluginy majú svoje v knižnici Capacitor). Mapovanie názvov je v AAB, pády v Android vitals ostanú čitateľné. Zmenu natívnej časti vyskúša na emulátore workflow „Android – skúška zmenšenej appky“ (`scripts/mhd/test-android-r8.mjs`) v každom PR, ktorý sa jej týka.
+- **APK v GitHub Releases má od 1.7.6 vlastný balíček** `sk.operatorsystem.mhdpresov.github` a názov „Odkiaľ Kam APK“. Appku z Play podpisuje Google, APK náš kľúč – s rovnakým ID sa jedna cez druhú nedala nainštalovať. Dôsledky: APK je samostatná appka vedľa verzie z Play, staršie APK (do 1.7.5) neaktualizuje a uložené ciele neprenesie, a **Plus sa v nej kúpiť nedá** (nákupy patria k balíčku v Play).
 - `assetlinks.json` netreba – appka je natívna (Capacitor), nie TWA.
 
 ## Čaká
