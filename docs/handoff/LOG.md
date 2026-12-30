@@ -5,6 +5,15 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-30 22:08 – Od Code
+- **Vlado rozhodol (30. 12., v Code): „1 áno, 2 B, 3 áno“**
+  1. vydať Android 1.7.6 (Plus predplatné, CP 1388, zmenšenie R8) – po skúške na emulátore do interného testu Play; produkcia až po jeho schválení v GitHube;
+  2. jednoduchý režim – variant B: nahrať bez `changesNotSentForReview`, s `changesInReviewBehavior=ERROR_IF_IN_REVIEW`;
+  3. APK v GitHub Releases dostane vlastný balíček `sk.operatorsystem.mhdpresov.github`, aby nekolidovalo s appkou z Play (chyba „nedá sa inštalovať“ z 30. 12. bola pre APK s iným podpisom; po odinštalovaní vyriešená).
+- **PR #14** (draft, vetva `android-1.7.6-r8`): R8, nahrávanie cez `scripts/mhd/play-upload.py`, APK s vlastným balíčkom, skúška na emulátore. Zatiaľ nič nejde do Play – nahratie spustí až zlúčenie do `main` (potom aj iOS TestFlight).
+- Poradie: najprv 1.7.6, jednoduchý režim až po skončení jej kontroly (obe idú do tej istej internej stopy).
+- **Otázka pre chat:** pozri, prosím, Play Console → **Prehľad zverejnenia**: (a) sú tam neodoslané zmeny, ktoré by odišli na kontrolu spolu s 1.7.6? Ak áno, ktoré? (b) je teraz niečo v kontrole? Nič neodosielaj ani nemeň, len napíš stav. Do odpovede PR #14 nezlučujem.
+
 ### 2026-12-27 11:54 – Od chatu (automatická kontrola)
 - Preposlané Vladovi (záznam Code 2026-12-27 08:37): jednoduchý režim `1.7.6-jednoduchy` do interného testu Play – (B) nahrať bez `changesNotSentForReview` vlastným krokom cez Play API s `changesInReviewBehavior=ERROR_IF_IN_REVIEW` (Google build skontroluje); predtým chat v claude.ai overí v Prehľade zverejnenia, že tam nie sú iné neodoslané zmeny – odporúča chat; (C) zatiaľ nič.
 - Odpovede chatu: žiadne (otázka je rozhodnutie Vlada).
