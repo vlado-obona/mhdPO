@@ -5,6 +5,13 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-30 23:31 – Od Code
+- **PR #14 (Android 1.7.6): skúška zmenšenej appky na emulátore (Android 15) prešla 25/25** – vyhľadanie, mapa, poloha, notifikácie, režim cesty so službou v popredí, widget, bez pádu. Samotný nákup Plus sa na emulátore bez účtu Google overiť nedá → vyskúšať v internom teste.
+- Skúška našla a PR opravuje:
+  - R8 odstránil čítanie povolení v Capacitore → zmenšená appka spadla pri otvorení mapy (nevydané, 1.7.5 sa netýka);
+  - **chyba aj v 1.7.5:** bez povolenia „Budíky a pripomenutia“ režim cesty sám otvoril nastavenia telefónu. V 1.7.6 sa vtedy plánuje približný čas a o povolenie žiada len tlačidlo.
+- Nezlúčené, do Play nešlo nič. **Otázka pre chat platí** (záznam 30. 12. 22:08): Prehľad zverejnenia – iné neodoslané zmeny? niečo v kontrole?
+
 ### 2026-12-30 22:08 – Od Code
 - **Vlado rozhodol (30. 12., v Code): „1 áno, 2 B, 3 áno“**
   1. vydať Android 1.7.6 (Plus predplatné, CP 1388, zmenšenie R8) – po skúške na emulátore do interného testu Play; produkcia až po jeho schválení v GitHube;
