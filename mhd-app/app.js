@@ -2380,6 +2380,10 @@ function notifPayload(t, k, at, title, body) {
     body: body || `${D.stops[r.to].n} (podľa cestovného poriadku o ${fmtTime(r.arr)})`,
     channelId: NOTIF_CHANNEL,
     schedule: { at: new Date(at), allowWhileIdle: true },
+    // bez povolenia presných budíkov by plugin pri každom naplánovaní sám otvoril
+    // nastavenia telefónu (aj uprostred cesty) — vtedy len približný čas, o povolenie
+    // žiada tlačidlo „Povoliť presné upozornenie“
+    isExactNotification: t.exactOk !== false,
   };
 }
 

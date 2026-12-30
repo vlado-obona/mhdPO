@@ -101,11 +101,6 @@ r = await call('Geolocation', 'checkPermissions'); ck(okCall(r), 'Geolocation.ch
 r = await call('Geolocation', 'getCurrentPosition', { timeout: 20000, enableHighAccuracy: true });
 ck(okCall(r), `Geolocation.getCurrentPosition (${okCall(r) ? `${r.ok.coords.latitude.toFixed(3)}, ${r.ok.coords.longitude.toFixed(3)}` : r?.err})`, r);
 r = await call('LocalNotifications', 'createChannel', { id: 'mhd-vystup', name: 'Upozornenie na výstup', importance: 5, vibration: true }); ck(okCall(r), 'LocalNotifications.createChannel', r);
-r = await ev(`(async () => { try { await Capacitor.Plugins.LocalNotifications.schedule({ notifications: [{ id: 7301, title: 'Skúška R8', body: 'Vystúp na ďalšej', channelId: 'mhd-vystup', schedule: { at: new Date(Date.now() + 4000), allowWhileIdle: true } }] });
-  const pending = (await Capacitor.Plugins.LocalNotifications.getPending()).notifications.length; await new Promise((x) => setTimeout(x, 15000));
-  return { pending, delivered: (await Capacitor.Plugins.LocalNotifications.getDeliveredNotifications()).notifications.map((x) => x.id) }; } catch (e) { return { err: String(e) }; } })()`);
-ck(r?.pending >= 1, 'LocalNotifications.schedule + getPending', r);
-ck(r?.delivered?.includes(7301), 'naplánovaná notifikácia prišla', r);
 r = await call('Haptics', 'impact', { style: 'HEAVY' }); ck(okCall(r), 'Haptics.impact', r);
 r = await call('KeepAwake', 'keepAwake'); ck(okCall(r), 'KeepAwake.keepAwake', r);
 r = await call('TextToSpeech', 'getSupportedLanguages'); ck(okCall(r), 'TextToSpeech.getSupportedLanguages', r);
@@ -116,7 +111,7 @@ r = await call('TripTracker', 'getState'); ck(okCall(r), 'TripTracker.getState',
 ck(adb('shell', 'dumpsys', 'appwidget').includes(`${pkg}/sk.operatorsystem.mhdpresov.NextBusWidget`), 'widget je v systéme zaregistrovaný');
 
 // režim cesty (služba v popredí): ťuknutie na cieľ v appke
-r = await ev(`(async () => { localStorage.setItem('mhd-presov.favs.v1', ${JSON.stringify(JSON.stringify([{ icon: '🏠', label: 'Domov', target: { kind: 'group', name: 'Sídlisko III', lat: 49.02335, lon: 21.22843 } }]))}); location.reload(); return 1; })()`);
+r = await ev(`(async () => { localStorage.setItem('mhd-presov.favs.v1', ${JSON.stringify(JSON.stringify([{ icon: '🏠', label: 'Domov', target: { kind: 'group', name: 'Sídlisko III', lat: 49.02335, lon: 21.22843 } }, { icon: '🏫', label: 'Škola', target: null }]))}); location.reload(); return 1; })()`);
 await sleep(7000);
 r = await ev(`(async () => { document.querySelector('#favs .fav').click(); await new Promise((x) => setTimeout(x, 20000)); return { trip: !document.getElementById('trip').hidden, txt: document.getElementById('trip').textContent.replace(/\\s+/g, ' ').slice(0, 200) }; })()`);
 ck(r?.trip === true, 'režim cesty sa otvoril', r);
@@ -124,7 +119,19 @@ console.log('  cesta:', r?.txt);
 const svc = adb('shell', 'dumpsys', 'activity', 'services', pkg);
 ck(/TripTrackerService/.test(svc) && /isForeground=true/.test(svc), 'sledovanie cesty beží ako služba v popredí', svc.slice(0, 200));
 
-const shot = await cdp('Page.captureScreenshot', { format: 'png' });
+const naObrazovke = () => adb('shell', 'dumpsys', 'activity', 'activities').split('\n').find((l) => /topResumedActivity|ResumedActivity:/.test(l)) || '';
+const top = naObrazovke();
+ck(top.includes(`${pkg}/`), 'bez povolenia presných budíkov režim cesty neotvoril nastavenia telefónu', top.trim());
+
+// s povolením presných budíkov musí naplánovaná notifikácia prísť načas
+adb('shell', 'appops', 'set', pkg, 'SCHEDULE_EXACT_ALARM', 'allow');
+r = await ev(`(async () => { try { await Capacitor.Plugins.LocalNotifications.schedule({ notifications: [{ id: 7301, title: 'Skúška R8', body: 'Vystúp na ďalšej', channelId: 'mhd-vystup', schedule: { at: new Date(Date.now() + 4000), allowWhileIdle: true } }] });
+  const pending = (await Capacitor.Plugins.LocalNotifications.getPending()).notifications.length; await new Promise((x) => setTimeout(x, 15000));
+  return { pending, delivered: (await Capacitor.Plugins.LocalNotifications.getDeliveredNotifications()).notifications.map((x) => x.id) }; } catch (e) { return { err: String(e) }; } })()`);
+ck(r?.pending >= 1, 'LocalNotifications.schedule + getPending', r);
+ck(r?.delivered?.includes(7301), 'naplánovaná notifikácia prišla', r);
+
+const shot = await Promise.race([cdp('Page.captureScreenshot', { format: 'png' }), sleep(20000).then(() => ({}))]);
 if (shot.result?.data) writeFileSync('r8-appka.png', Buffer.from(shot.result.data, 'base64'));
 ck(spadla === 0, `appka počas skúšky ani raz neskončila (${spadla}×)`);
 ck(jsErrs.length === 0, 'žiadna chyba JavaScriptu', jsErrs);

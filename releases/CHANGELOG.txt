@@ -31,7 +31,8 @@ v1.7.6  (30. 12. 2026)
   a Spravovať predplatné.
 - Najnovšie cestovné poriadky DPMP (od 19. 12. 2026, bežný CP do
   30. 6. 2027).
-- Android: appka je menšia.
+- Android: appka je menšia a režim cesty už sám neotvára nastavenia
+  telefónu, keď nie je povolené presné upozornenie na výstup.
 
 ----------------------------------------------------------------
 v1.7.5  (25. 11. 2026)
