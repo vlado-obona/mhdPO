@@ -58,7 +58,7 @@ function dumpCrash() {
 const ev = async (expression) => {
   if (sock.readyState !== 1 && !(await connect())) return { __err: 'appka sa nedá znovu spustiť' };
   const r = await Promise.race([cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }), sleep(45000).then(() => ({ timeout: 1 }))]);
-  if (r.timeout) return { __err: 'timeout' };
+  if (r.timeout) { console.log(logcat().split('\n').filter((l) => /Capacitor|chromium|AndroidRuntime/i.test(l)).slice(-25).join('\n')); return { __err: 'timeout' }; }
   if (r.closed) { spadla++; dumpCrash(); return { __err: 'appka počas volania skončila' }; }
   return r.result?.exceptionDetails ? { __err: r.result.exceptionDetails.exception?.description || 'výnimka' } : r.result?.result?.value;
 };
@@ -99,7 +99,7 @@ let r;
 r = await call('App', 'getInfo'); ck(okCall(r) && r.ok.id === pkg, 'App.getInfo – balíček', r);
 r = await call('Geolocation', 'checkPermissions'); ck(okCall(r), 'Geolocation.checkPermissions', r);
 r = await call('Geolocation', 'getCurrentPosition', { timeout: 20000, enableHighAccuracy: true });
-ck(okCall(r) || /location|timeout|obtain|disabled|settings|time/i.test(r?.err || ''), `Geolocation.getCurrentPosition (${okCall(r) ? `${r.ok.coords.latitude.toFixed(3)}, ${r.ok.coords.longitude.toFixed(3)}` : r?.err})`, r);
+ck(okCall(r), `Geolocation.getCurrentPosition (${okCall(r) ? `${r.ok.coords.latitude.toFixed(3)}, ${r.ok.coords.longitude.toFixed(3)}` : r?.err})`, r);
 r = await call('LocalNotifications', 'createChannel', { id: 'mhd-vystup', name: 'Upozornenie na výstup', importance: 5, vibration: true }); ck(okCall(r), 'LocalNotifications.createChannel', r);
 r = await ev(`(async () => { try { await Capacitor.Plugins.LocalNotifications.schedule({ notifications: [{ id: 7301, title: 'Skúška R8', body: 'Vystúp na ďalšej', channelId: 'mhd-vystup', schedule: { at: new Date(Date.now() + 4000), allowWhileIdle: true } }] });
   const pending = (await Capacitor.Plugins.LocalNotifications.getPending()).notifications.length; await new Promise((x) => setTimeout(x, 15000));
