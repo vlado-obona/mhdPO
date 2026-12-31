@@ -3,6 +3,7 @@
 
 Použitie: play-upload.py <súbor.aab> <versionCode> <názov verzie> [verzia v CHANGELOG]
 Servisný účet: JSON v premennej PLAY_JSON (secret PLAY_SERVICE_ACCOUNT_JSON).
+Poznámky k vydaniu: PLAY_NOTES, inak z releases/CHANGELOG.txt.
 
 - Len stopa „internal“ — do produkcie vydáva play-release.py po schválení.
 - Commit s changesInReviewBehavior=ERROR_IF_IN_REVIEW: keď je v Play niečo v kontrole,
@@ -28,7 +29,7 @@ UPLOAD = pr.API.replace('/androidpublisher/v3/', '/upload/androidpublisher/v3/')
 
 def main():
     aab, code, name = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-    notes = pr.whatsnew(sys.argv[4] if len(sys.argv) > 4 else name)
+    notes = os.environ.get('PLAY_NOTES') or pr.whatsnew(sys.argv[4] if len(sys.argv) > 4 else name)
     creds = service_account.Credentials.from_service_account_info(
         json.loads(os.environ['PLAY_JSON']), scopes=['https://www.googleapis.com/auth/androidpublisher'])
     creds.refresh(Request())
