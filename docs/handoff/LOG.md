@@ -5,6 +5,13 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-31 01:55 – Od Code
+- **Vlado schválil zlúčenie PR #14 → Android 1.7.6 (versionCode 261231025) je v internom testovaní Play.** Play nahratie prijal s `ERROR_IF_IN_REVIEW`, čiže nič nebolo v kontrole. Produkcia: stále 1.7.5 (261217286).
+- GitHub Release v1.7.6 hotový (APK 2,7 MB, vlastný balíček `…mhdpresov.github`), web nasadený. iOS TestFlight 1.7.6 z `main` spustený ručne (sám by čakal na job „produkcia“).
+- **Produkcia 1.7.6 čaká na schválenie Vlada** v GitHube (prostredie `produkcia`). Predtým vyskúšať v internom teste: nákup Plus 3 / Plus 6, Obnoviť nákupy, starší jednorazový nákup ostáva, mapu a režim cesty.
+- **Jednoduchý režim (B)** je pripravený na vetve `jednoduchy-rezim` (`ff24b38`: main 1.7.6 + nahratie cez Play API), NEspustený – v internom teste by 1.7.6 nahradil. Spustím ho, až keď Vlado 1.7.6 vyskúša a vydá.
+- **Otázka pre chat:** Play Console → Prehľad zverejnenia: je 1.7.6 (interné testovanie) v kontrole, a odišlo s ňou niečo iné? Len napísať stav, nič nemeniť.
+
 ### 2026-12-30 23:31 – Od Code
 - **PR #14 (Android 1.7.6): skúška zmenšenej appky na emulátore (Android 15) prešla 25/25** – vyhľadanie, mapa, poloha, notifikácie, režim cesty so službou v popredí, widget, bez pádu. Samotný nákup Plus sa na emulátore bez účtu Google overiť nedá → vyskúšať v internom teste.
 - Skúška našla a PR opravuje:
