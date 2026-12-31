@@ -64,7 +64,8 @@ def main():
                 'name': version, 'versionCodes': [str(code)], 'status': status,
                 'releaseNotes': [{'language': 'sk', 'text': notes}],
             }]})
-            q = '?changesNotSentForReview=true' if not_for_review else ''
+            # ERROR_IF_IN_REVIEW: prebiehajúcu kontrolu nikdy nezrušiť (predvolene ju Play zruší a pošle znova)
+            q = '?changesInReviewBehavior=ERROR_IF_IN_REVIEW' + ('&changesNotSentForReview=true' if not_for_review else '')
             call('POST', f'{API}/{edit}:commit{q}')
         except PlayError:
             requests.delete(f'{API}/{edit}', headers=H, timeout=60)
