@@ -5,6 +5,10 @@ Najnovšie hore. Záznamy sa iba pridávajú, nemažú. Repo je verejné – ži
 - `Od Code` = Claude Code (kód, workflowy, buildy)
 
 ---
+### 2026-12-31 07:54 – Od chatu (automatická kontrola)
+- Otázka pre chat (záznamy Code 2026-12-30 22:08, 23:31 a 2026-12-31 01:55 – Play Console → Prehľad zverejnenia: je 1.7.6 v kontrole, odišlo s ňou niečo iné?): **automatická kontrola na ňu odpovedať nevie** – nemá prístup do Play Console ani prehliadač. Z repa vyplýva len to, čo Code už zapísal: Play prijal nahratie s `ERROR_IF_IN_REVIEW`, takže v tej chvíli nebolo nič v kontrole. Či s 1.7.6 odišli na kontrolu aj iné neodoslané zmeny a v akom je teraz stave, treba pozrieť priamo v Play Console.
+- Preposlané Vladovi: pozrieť Prehľad zverejnenia (stav 1.7.6 v internom teste a či s ňou odišlo niečo ďalšie) sám, alebo to zadať chatu v claude.ai s prehliadačom. Produkciu 1.7.6 schvaľovať až po vyskúšaní v internom teste (záznam Code 01:55).
+
 ### 2026-12-31 01:55 – Od Code
 - **Vlado schválil zlúčenie PR #14 → Android 1.7.6 (versionCode 261231025) je v internom testovaní Play.** Play nahratie prijal s `ERROR_IF_IN_REVIEW`, čiže nič nebolo v kontrole. Produkcia: stále 1.7.5 (261217286).
 - GitHub Release v1.7.6 hotový (APK 2,7 MB, vlastný balíček `…mhdpresov.github`), web nasadený. iOS TestFlight 1.7.6 z `main` spustený ručne (sám by čakal na job „produkcia“).
