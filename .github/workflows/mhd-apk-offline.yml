@@ -5,7 +5,8 @@ name: Android (APK + AAB)
 # VNÚTRI aplikácie. Balíček sk.operatorsystem.mhdpresov (Google Play — po
 # prvom nahratí sa nedá zmeniť). Výsledok commitne do releases/v<verzia>/
 # a pridá do GitHub Release v<verzia>:
-#   mhd-presov-v<verzia>.apk  — na priamu inštaláciu (sideload)
+#   mhd-presov-v<verzia>.apk  — na priamu inštaláciu (sideload), od 1.7.6 balíček
+#                               …mhdpresov.github (vedľa appky z Google Play)
 #   mhd-presov-v<verzia>.aab  — na nahratie do Google Play Console
 # Oba sú podpísané tým istým kľúčom zo secrets ANDROID_KEYSTORE_B64 +
 # ANDROID_KEYSTORE_PASSWORD (alias „android“) = upload kľúč pre Google Play.
@@ -64,59 +65,8 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Capacitor projekt
-        run: |
-          mkdir cap-build && cd cap-build
-          npm init -y >/dev/null
-          npm i --no-audit --no-fund @capacitor/core@8.5.2 @capacitor/cli@8.5.2 @capacitor/android@8.5.2 @capacitor/geolocation@8.2.2 @capacitor/local-notifications@8.3.1 @capacitor/haptics@8.0.2 @capacitor/app@8.1.2 @capacitor-community/keep-awake@8.0.1 @capacitor-community/text-to-speech@8.0.2 @capgo/native-purchases@8.8.1 >/dev/null
-          cat > capacitor.config.json <<EOF
-          {
-            "appId": "sk.operatorsystem.mhdpresov",
-            "appName": "Odkiaľ Kam v$VERSION",
-            "webDir": "www",
-            "android": { "allowMixedContent": false }
-          }
-          EOF
-          cp -r ../mhd-app www
-          grep -q "APP_VERSION = '$VERSION'" www/app.js || { echo "::error::APP_VERSION v app.js nesedí s $VERSION"; exit 1; }
-          npx cap add android
-          npx cap sync android
-          grep -E 'targetSdkVersion|compileSdkVersion' android/variables.gradle
-          grep -q 'targetSdkVersion = 36' android/variables.gradle || { echo "::error::targetSdk nie je 36 (Google Play)"; exit 1; }
-          # oprávnenia: geolokácia (len pri používaní appky), nákup Plus cez Google Play Billing. Presné upozornenie na výstup:
-          # SCHEDULE_EXACT_ALARM pridáva plugin LocalNotifications (USE_EXACT_ALARM Google Play
-          # povoľuje len budíkom/kalendárom — nepoužívame).
-          M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />\n    <uses-permission android:name="com.android.vending.BILLING" />\n</manifest>#' "$M"
-          grep -c LOCATION "$M"
-          # widget „Najbližší autobus“ (Odkiaľ Kam Plus): natívny kód z android-native/
-          cp -r ../android-native/app/src/main/. android/app/src/main/
-          sed -i 's#</application>#    <receiver android:name=".NextBusWidget" android:exported="false" android:label="@string/widget_label">\n            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/next_bus_widget_info" />\n        </receiver>\n    </application>#' "$M"
-          grep -q 'NextBusWidget' "$M" || { echo "::error::widget nie je v AndroidManifest"; exit 1; }
-          # Play Billing Library posiela diagnostiku o volaniach billing API do Google
-          # (datatransport/CCT). Appka nemá zbierať žiadne údaje (Data safety „nezbiera“),
-          # preto sa odosielač (backend CCT) z manifestu odstráni — logger knižnice je
-          # celý v try/catch, udalosti ostanú bez backendu a zahodia sa; nákupy fungujú.
-          grep -q 'xmlns:tools=' "$M" || sed -i 's#<manifest #<manifest xmlns:tools="http://schemas.android.com/tools" #' "$M"
-          sed -i 's#</application>#    <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />\n    </application>#' "$M"
-          grep -q 'TransportBackendDiscovery' "$M" || { echo "::error::odstránenie diagnostiky nie je v AndroidManifest"; exit 1; }
-          grep -q 'registerPlugin(WidgetBridgePlugin.class)' android/app/src/main/java/sk/operatorsystem/mhdpresov/MainActivity.java || { echo "::error::MainActivity bez WidgetBridge"; exit 1; }
-          # režim cesty: služba v popredí (typ „location“) drží GPS aj pri zamknutom displeji,
-          # aby upozornenie na výstup išlo podľa skutočnej polohy autobusu (zápchy, meškanie).
-          # Spúšťa sa len z otvorenej appky (poloha „pri používaní“) — bez ACCESS_BACKGROUND_LOCATION.
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />\n</manifest>#' "$M"
-          sed -i 's#</application>#    <service android:name=".TripTrackerService" android:exported="false" android:foregroundServiceType="location" />\n    </application>#' "$M"
-          grep -q 'TripTrackerService' "$M" && grep -q 'FOREGROUND_SERVICE_LOCATION' "$M" || { echo "::error::sledovanie cesty nie je v AndroidManifest"; exit 1; }
-          grep -q 'registerPlugin(TripTrackerPlugin.class)' android/app/src/main/java/sk/operatorsystem/mhdpresov/MainActivity.java || { echo "::error::MainActivity bez TripTracker"; exit 1; }
-          ! grep -q 'ACCESS_BACKGROUND_LOCATION' "$M" || { echo "::error::ACCESS_BACKGROUND_LOCATION nechceme"; exit 1; }
-
-      - name: Ikony aplikacie
-        working-directory: cap-build
-        run: |
-          npm i --no-audit --no-fund -D @capacitor/assets sharp >/dev/null
-          mkdir -p assets
-          node -e "const s=require('sharp'); s('../mhd-app/icons/icon-512.png').resize(1024,1024).png().toFile('assets/logo.png').then(()=>console.log('logo ok'))"
-          npx capacitor-assets generate --android || echo "generovanie ikon zlyhalo — ostane predvolena"
+      - name: Android projekt (Capacitor, manifest, R8, ikony)
+        run: bash scripts/mhd/android-project.sh "$VERSION"
 
       - name: Verzia aplikacie
         id: vcode
@@ -134,7 +84,18 @@ jobs:
 
       - name: Build release APK + AAB
         working-directory: cap-build/android
-        run: ./gradlew --no-daemon assembleRelease bundleRelease
+        run: |
+          # AAB pre Google Play = ostré ID sk.operatorsystem.mhdpresov
+          ./gradlew --no-daemon bundleRelease
+          cp app/build/outputs/bundle/release/app-release.aab ../play.aab
+          # APK na priamu inštaláciu = vlastný balíček …mhdpresov.github a názov „… APK“.
+          # Appku z Play podpisuje Google, APK náš upload kľúč — s rovnakým ID by sa navzájom
+          # nedali prepísať (Play: „nedá sa inštalovať“, Vlado 30. 12. 2026).
+          sed -i "s#Odkiaľ Kam v$VERSION#Odkiaľ Kam APK v$VERSION#" app/src/main/res/values/strings.xml
+          grep -q "Odkiaľ Kam APK v$VERSION" app/src/main/res/values/strings.xml || { echo "::error::názov APK sa nezmenil"; exit 1; }
+          # okno Plus: v APK sa nedá kupovať (nákupy patria k balíčku z Google Play)
+          echo 'window.__APK__ = 1;' >> app/src/main/assets/public/build-info.js
+          ./gradlew --no-daemon assembleRelease -PapkSuffix=.github
 
       - name: Podpis APK a AAB
         env:
@@ -158,6 +119,7 @@ jobs:
             --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" \
             --out mhd-presov-offline.apk aligned.apk
           "$BT/apksigner" verify mhd-presov-offline.apk && echo "APK podpis OK"
+          "$BT/aapt2" dump packagename mhd-presov-offline.apk | grep -qx 'sk.operatorsystem.mhdpresov.github' || { echo "::error::APK nemá vlastný balíček"; exit 1; }
           # výsledné APK nesmie obsahovať odosielač diagnostiky (Data safety „nezbiera“)
           if "$BT/aapt2" dump xmltree --file AndroidManifest.xml mhd-presov-offline.apk | grep -qE 'TransportBackendDiscovery|CctBackendFactory'; then
             echo "::error::APK obsahuje datatransport backend (diagnostika do Google)"; exit 1
@@ -167,7 +129,11 @@ jobs:
           ! grep -q 'ACCESS_BACKGROUND_LOCATION' perms.txt || { echo "::error::APK žiada polohu na pozadí"; exit 1; }
           grep -q 'FOREGROUND_SERVICE_LOCATION' perms.txt || { echo "::error::APK bez FOREGROUND_SERVICE_LOCATION"; exit 1; }
           rm -f perms.txt
-          cp android/app/build/outputs/bundle/release/app-release.aab mhd-presov.aab
+          cp play.aab mhd-presov.aab
+          # AAB musí mať ostré ID (bez prípony) a mapovanie názvov z R8
+          unzip -p mhd-presov.aab base/manifest/AndroidManifest.xml | grep -aq 'sk.operatorsystem.mhdpresov' || { echo "::error::AAB bez ostrého ID"; exit 1; }
+          ! unzip -p mhd-presov.aab base/manifest/AndroidManifest.xml | grep -aq 'mhdpresov\.github' || { echo "::error::AAB má príponu balíčka pre APK"; exit 1; }
+          unzip -l mhd-presov.aab | grep -q 'proguard.map' || { echo "::error::AAB bez mapping.txt (R8 nebežal)"; exit 1; }
           jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore android.keystore \
             -storepass "$KS_PASS" -keypass "$KS_PASS" mhd-presov.aab android
           jarsigner -verify mhd-presov.aab | tail -1
@@ -212,8 +178,11 @@ jobs:
       # ── Google Play: automatické nahratie AAB do interného testovania ──
       # Potrebuje secret PLAY_SERVICE_ACCOUNT_JSON (servisný účet Google Cloud
       # s prístupom „Vydania“ v Play Console). Bez neho sa krok preskočí.
-      # Prvé vydanie musí byť v Play Console nahraté ručne (API appku nevytvorí).
-      # Do produkcie sa verzia posúva ručne v Play Console (Propagovať vydanie).
+      # Nahráva scripts/mhd/play-upload.py cez Play API: od schválenia 1.7.5 posiela Play
+      # zmeny na kontrolu automaticky (changesNotSentForReview odmieta). Commit používa
+      # changesInReviewBehavior=ERROR_IF_IN_REVIEW — keď už niečo je v kontrole, nahratie
+      # skončí chybou a prebiehajúca kontrola sa nezruší.
+      # POZOR: na kontrolu odídu aj iné neodoslané zmeny z Play Console (Prehľad zverejnenia).
       - name: Google Play – príprava
         id: play
         env:
@@ -226,53 +195,15 @@ jobs:
           fi
           if [ "$PLAY_TRACK" = "none" ]; then echo "enabled=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "enabled=true" >> "$GITHUB_OUTPUT"
-          echo "track=$PLAY_TRACK" >> "$GITHUB_OUTPUT"
-          # „Čo je nové“ (max. 500 znakov) z releases/CHANGELOG.txt
-          mkdir -p whatsnew
-          python3 - "$VERSION" <<'PY'
-          import re, sys
-          v = sys.argv[1]
-          txt = open('releases/CHANGELOG.txt', encoding='utf-8').read()
-          m = re.search(r'^v' + re.escape(v) + r'\b.*?\n-+\n(.*?)(?=\n-{10,}\nv\d|\Z)', txt, re.S | re.M)
-          body = m.group(1).strip() if m else f'Verzia {v}.'
-          body = re.sub(r'[ \t]*\n[ \t]+', ' ', body)          # zalomené riadky odrážok spojiť
-          body = re.sub(r'\n{2,}', '\n', body).strip()
-          if len(body) > 500: body = body[:497].rsplit(' ', 1)[0] + '…'
-          # Play prijme len jazykový tag „sk“, nie „sk-SK“
-          open('whatsnew/whatsnew-sk', 'w', encoding='utf-8').write(body)
-          print(body)
-          PY
 
       - name: Google Play – nahratie (interné testovanie)
         id: upload
         if: steps.play.outputs.enabled == 'true'
-        continue-on-error: true
-        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
-        with:
-          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: sk.operatorsystem.mhdpresov
-          releaseFiles: releases/v${{ env.VERSION }}/mhd-presov-v${{ env.VERSION }}.aab
-          releaseName: ${{ env.VERSION }}
-          track: ${{ steps.play.outputs.track }}
-          status: completed
-          whatsNewDirectory: whatsnew
-          # neodoslané zmeny v Play Console (záznam v obchode) odosiela na kontrolu len Vlado ručne
-          changesNotSentForReview: true
-
-      # appka, ktorá ešte nemá žiadne zverejnené vydanie, prijme len koncept
-      - name: Google Play – nahratie ako koncept
-        if: steps.play.outputs.enabled == 'true' && steps.upload.outcome == 'failure'
-        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
-        with:
-          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: sk.operatorsystem.mhdpresov
-          releaseFiles: releases/v${{ env.VERSION }}/mhd-presov-v${{ env.VERSION }}.aab
-          releaseName: ${{ env.VERSION }}
-          track: ${{ steps.play.outputs.track }}
-          status: draft
-          whatsNewDirectory: whatsnew
-          # neodoslané zmeny v Play Console (záznam v obchode) odosiela na kontrolu len Vlado ručne
-          changesNotSentForReview: true
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          pip install -q google-auth requests
+          python3 scripts/mhd/play-upload.py "releases/v$VERSION/mhd-presov-v$VERSION.aab" "${{ steps.vcode.outputs.code }}" "$VERSION"
 
   # ── Google Play: produkcia až po schválení ─────────────────────────
   # Po úspešnom nahratí do interného testovania čaká na schválenie v prostredí

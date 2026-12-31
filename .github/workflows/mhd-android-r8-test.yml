@@ -1,0 +1,96 @@
+name: Android – skúška zmenšenej appky (R8, emulátor)
+
+# Zostaví appku ROVNAKÝM skriptom ako vydanie (scripts/mhd/android-project.sh, R8 zapnuté),
+# podpíše ju jednorazovým ladiacim kľúčom a vyskúša na emulátore (scripts/mhd/test-android-r8.mjs).
+# Žiadne secrets, žiadny commit, GitHub Release ani Google Play — len artefakt na 14 dní.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mhd-android-r8-test.yml'
+      - '.github/workflows/mhd-apk-offline.yml'
+      - 'scripts/mhd/android-project.sh'
+      - 'scripts/mhd/test-android-r8.mjs'
+      - 'android-native/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mhd-android-r8-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  r8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Android projekt (rovnaký skript ako vydanie)
+        env:
+          WEBVIEW_DEBUG: '1'
+        run: |
+          V=$(sed -n "s/^const APP_VERSION = '\([0-9.]*\)';/\1/p" mhd-app/app.js)
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+          bash scripts/mhd/android-project.sh "$V"
+
+      - name: Build AAB (ostré ID) a APK (vlastný balíček)
+        working-directory: cap-build/android
+        run: |
+          ./gradlew --no-daemon bundleRelease assembleRelease
+          cp app/build/outputs/bundle/release/app-release.aab ../play.aab
+          cp app/build/outputs/apk/release/app-release-unsigned.apk ../play-unsigned.apk
+          ./gradlew --no-daemon assembleRelease -PapkSuffix=.github
+          cp app/build/outputs/apk/release/app-release-unsigned.apk ../github-unsigned.apk
+
+      - name: Podpis ladiacim kľúčom a kontrola balíčkov
+        working-directory: cap-build
+        run: |
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          keytool -genkeypair -keystore dbg.keystore -storepass android -keypass android -alias dbg -keyalg RSA -keysize 2048 -validity 30 -dname "CN=R8 test"
+          for v in play github; do
+            "$BT/zipalign" -f 4 $v-unsigned.apk $v-al.apk
+            "$BT/apksigner" sign --ks dbg.keystore --ks-key-alias dbg --ks-pass pass:android --key-pass pass:android --out $v.apk $v-al.apk
+            echo "$v: $("$BT/aapt2" dump packagename $v.apk), $(stat -c %s $v.apk) B, dex $(unzip -l $v.apk | awk '/classes.*dex/{s+=$1} END{print s}') B"
+          done
+          [ "$("$BT/aapt2" dump packagename play.apk)" = sk.operatorsystem.mhdpresov ]
+          [ "$("$BT/aapt2" dump packagename github.apk)" = sk.operatorsystem.mhdpresov.github ]
+          unzip -l play.aab | grep proguard.map
+          ! unzip -p play.aab base/manifest/AndroidManifest.xml | grep -aq 'mhdpresov\.github'
+          M=android/app/build/outputs/mapping/release/mapping.txt
+          echo "triedy: $(grep -c '^[^ #].* -> .*:$' $M), premenované: $(grep '^[^ #].* -> .*:$' $M | awk '{gsub(":","",$3); if ($1!=$3) n++} END{print n+0}')"
+
+      - name: KVM pre emulátor
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Skúška na emulátore (Android 15)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: |
+            node scripts/mhd/test-android-r8.mjs cap-build/play.apk sk.operatorsystem.mhdpresov
+            adb install cap-build/github.apk && adb shell pm list packages | grep mhdpresov
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-r8-skuska
+          path: |
+            r8-appka.png
+            cap-build/android/app/build/outputs/mapping/release/mapping.txt
+          retention-days: 14
+          if-no-files-found: warn
